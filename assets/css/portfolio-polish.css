@@ -1,0 +1,119 @@
+/* Shared bilingual type scale — official portfolio and project directory. */
+:root {
+  --type-display: clamp(2rem, 3.1vw, 3rem);
+  --type-section: clamp(1.5rem, 2.1vw, 2.1rem);
+  --type-card: 1.2rem;
+  --type-body: 1rem;
+  --type-label: .875rem;
+  --type-small: .8125rem;
+  --type-line: 1.7;
+  --font-ar: Tajawal, Tahoma, Arial, sans-serif;
+  --font-en: Inter, Tajawal, system-ui, sans-serif;
+}
+html {font-size:16px}
+body[data-page-kind] {font-family:var(--font-ar);font-size:var(--type-body);line-height:var(--type-line)}
+html[lang="en"] body[data-page-kind] {font-family:var(--font-en)}
+body[data-page-kind] button,body[data-page-kind] input,body[data-page-kind] select {font-family:inherit}
+body[data-page-kind] h1 {font-size:var(--type-display);font-weight:800;line-height:1.24;letter-spacing:normal;overflow-wrap:break-word}
+body[data-page-kind] h2 {font-size:var(--type-section);font-weight:800;line-height:1.3;letter-spacing:normal}
+body[data-page-kind] h3 {font-size:var(--type-card);font-weight:700;line-height:1.4}
+body[data-page-kind] p {font-size:var(--type-body);line-height:var(--type-line)}
+body[data-page-kind] .btn,body[data-page-kind] .site-cta,body[data-page-kind] .card a {font-size:var(--type-label);font-weight:700;line-height:1.5}
+body[data-page-kind] .btn {min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px}
+body[data-page-kind] .btn-outline {background:transparent}
+body[data-page-kind="home"] .container {width:min(1280px,calc(100% - 48px))}
+body[data-page-kind="home"] .brand-copy strong {font-size:1.18rem;line-height:1.3}
+body[data-page-kind="home"] .brand-copy span {font:500 var(--type-small)/1.4 var(--font-en)}
+body[data-page-kind="home"] .nav {gap:16px}
+body[data-page-kind="home"] .nav-links {gap:14px}
+body[data-page-kind="home"] .nav-links a,body[data-page-kind="home"] .top-contact,body[data-page-kind="home"] .lang-btn {font-size:var(--type-label);font-weight:700;line-height:1.5}
+body[data-page-kind="home"] .hero-grid {grid-template-columns:minmax(0, .75fr) minmax(0, 1.5fr) minmax(0,.75fr);min-height:440px;align-items:center}
+body[data-page-kind="home"] .hero-copy {padding:30px 14px}
+body[data-page-kind="home"] .hero-copy>p {font-size:var(--type-body);line-height:var(--type-line);margin:0 auto;max-width:660px}
+body[data-page-kind="home"] .hero-copy h1 {margin:0 0 16px}
+body[data-page-kind="home"] .portrait-wrap,body[data-page-kind="home"] .workspace {height:400px}
+body[data-page-kind="home"] .stat strong {font-family:inherit;font-size:var(--type-label);font-weight:800}
+body[data-page-kind="home"] .stat span,body[data-page-kind="home"] .about-tags span,body[data-page-kind="home"] .game-tip span,body[data-page-kind="home"] .game-stat span,body[data-page-kind="home"] .game-stat small {font-size:var(--type-small)}
+body[data-page-kind="home"] .about-card p {font-size:var(--type-body);line-height:var(--type-line)}
+body[data-page-kind="home"] .section-title {margin-bottom:20px}
+body[data-page-kind="home"] .project-group-title {font-size:var(--type-card);line-height:1.4}
+body[data-page-kind="home"] .project-grid,body[data-page-kind="home"] .apps-grid {gap:20px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+body[data-page-kind="home"] #mobileAppsGrid {grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-page-kind="home"] .app-card {display:flex;flex-direction:column;min-width:0;overflow:hidden}
+body[data-page-kind="home"] .app-img,body[data-page-kind="home"] .accounting-preview {height:auto;aspect-ratio:16/10;flex-shrink:0}
+body[data-page-kind="home"] .app-img img {display:block}
+body[data-page-kind="home"] .app-info {padding:18px;display:flex;flex-direction:column;flex:1}
+body[data-page-kind="home"] .app-info h3 {font-size:var(--type-card);margin-bottom:10px}
+body[data-page-kind="home"] .app-info p {font-size:var(--type-label);line-height:1.65;margin-bottom:12px;flex:1}
+body[data-page-kind="home"] .app-badge,body[data-page-kind="home"] .site-live-badge,body[data-page-kind="home"] .site-type,body[data-page-kind="home"] .lang-chip {font-size:var(--type-small);line-height:1.4}
+body[data-page-kind="home"] .site-type {align-self:flex-start}
+body[data-page-kind="home"] .site-cta {min-height:42px;margin-top:auto;align-items:center}
+body[data-page-kind="home"] .whatsapp-sticker-card {justify-content:flex-start}
+body[data-page-kind="home"] .whatsapp-sticker-card .app-img {aspect-ratio:2/1;height:auto}
+body[data-page-kind="home"] .whatsapp-sticker-card .app-img img {object-fit:contain;object-position:center}
+body[data-page-kind="home"] .film-title h2,body[data-page-kind="home"] .game-title h2 {font-size:var(--type-section);line-height:1.3}
+body[data-page-kind="home"] .film-title p,body[data-page-kind="home"] .game-title p {font-size:var(--type-body);line-height:var(--type-line)}
+body[data-page-kind="home"] .film-title small,body[data-page-kind="home"] .feature,body[data-page-kind="home"] .film-actions a,body[data-page-kind="home"] .film-actions .btn-gold,body[data-page-kind="home"] .footer nav,body[data-page-kind="home"] .footer small {font-size:var(--type-label);line-height:1.6}
+body[data-page-kind="home"] .start-game,body[data-page-kind="home"] .reset-game {font-size:var(--type-body);min-height:44px}
+body[data-page-kind="home"] .about,body[data-page-kind="home"] .apps,body[data-page-kind="home"] .film,body[data-page-kind="home"] .game,body[data-page-kind="home"] .mo-feature {padding-block:44px}
+body[data-page-kind="directory"] .container {max-width:1280px;padding-inline:24px}
+body[data-page-kind="directory"] header a {font-size:1.125rem}
+body[data-page-kind="directory"] header button {font-size:var(--type-label);font-weight:700}
+body[data-page-kind="directory"] .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+body[data-page-kind="directory"] .card-body {padding:20px}
+body[data-page-kind="directory"] .card h2 {font-size:var(--type-card);line-height:1.4}
+body[data-page-kind="directory"] .card p {font-size:var(--type-label);line-height:1.65}
+body[data-page-kind="directory"] footer {font-size:var(--type-label)}
+/* Mortal Order — use the actual approved game logo and in-game action screenshot. */
+.mo-feature-card {display:grid;grid-template-columns:minmax(0, .95fr) minmax(0, 1.2fr);align-items:center;gap:32px;padding:30px;border:1px solid rgba(240,196,108,.36);border-radius:22px;background:radial-gradient(ellipse at 95% 0,rgba(210,160,71,.11),transparent 48%),linear-gradient(145deg,#0d1c28,#07111b);overflow:hidden}
+.mo-feature-copy {min-width:0}
+.mo-feature-logo {max-width:min(100%,330px);height:auto;display:block;margin-bottom:18px}
+.mo-feature-copy h2 {margin:0 0 12px;color:var(--gold2)}
+.mo-feature-copy p {margin:0 0 20px;color:#d3dae0}
+.mo-feature-actions {display:flex;gap:10px;flex-wrap:wrap}
+.mo-feature-note {font-size:var(--type-small);line-height:1.6;color:#c8d1d9;display:block;margin-top:14px}
+.mo-preview {display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(240,196,108,.3);background:#050b11}
+.mo-preview img {display:block;width:100%;height:auto}
+.mo-embed {margin-top:18px;scroll-margin-top:88px;border:1px solid rgba(240,196,108,.3);border-radius:14px;overflow:hidden;background:#030910}
+.mo-embed[hidden] {display:none}
+.mo-embed iframe {display:block;border:0;width:100%;height:clamp(660px,82vh,1000px)}
+@media(max-width:1190px) {
+  body[data-page-kind="home"] .hero-grid {grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+  body[data-page-kind="home"] .workspace {display:none}
+  body[data-page-kind="home"] .project-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1060px) {
+  body[data-page-kind="home"] .nav-links {gap:10px}
+  body[data-page-kind="home"] .nav-links a {font-size:var(--type-small)}
+}
+@media(max-width:900px) {
+  body[data-page-kind="home"] .project-grid,body[data-page-kind="home"] #mobileAppsGrid,body[data-page-kind="directory"] .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mo-feature-card {grid-template-columns:1fr;gap:20px;padding:24px}
+  .mo-feature-copy {order:2}
+  .mo-preview {order:1}
+}
+@media(max-width:700px) {
+  body[data-page-kind="home"] .container {width:calc(100% - 32px)}
+  body[data-page-kind="home"] .hero-grid {grid-template-columns:1fr;min-height:0}
+  body[data-page-kind="home"] .hero-copy {padding:24px 0 12px}
+  body[data-page-kind="home"] .portrait-wrap {height:200px;padding:10px}
+  body[data-page-kind="home"] .portrait {max-height:170px;max-width:70%}
+  body[data-page-kind="home"] .about,body[data-page-kind="home"] .apps,body[data-page-kind="home"] .film,body[data-page-kind="home"] .game,body[data-page-kind="home"] .mo-feature {padding-block:28px}
+  body[data-page-kind="home"] .nav-links a {font-size:var(--type-label)}
+  body[data-page-kind="home"] .app-info {padding:14px}
+  body[data-page-kind="home"] .project-grid,body[data-page-kind="home"] #mobileAppsGrid,body[data-page-kind="directory"] .grid {gap:14px}
+  body[data-page-kind="directory"] .container {padding-inline:16px}
+  .mo-feature-card {padding:16px;border-radius:16px;gap:16px}
+  .mo-embed iframe {height:clamp(650px,92vh,900px)}
+}
+@media(max-width:500px) {
+  body[data-page-kind="home"] .project-grid,body[data-page-kind="home"] #mobileAppsGrid,body[data-page-kind="directory"] .grid {grid-template-columns:1fr}
+  body[data-page-kind="home"] .hero-copy h1 {font-size:1.875rem}
+  body[data-page-kind="home"] .brand-copy strong {font-size:1.05rem}
+  body[data-page-kind="home"] .brand-copy span {font-size:.75rem}
+  .mo-feature-actions .btn {flex:1 1 100%}
+}
+
+/* News is injected by the existing portfolio enhancement script. */
+body[data-page-kind="home"] .updates-head h2 {font-size:var(--type-section);line-height:1.3}
+body[data-page-kind="home"] .news-live {font-size:var(--type-small)}
