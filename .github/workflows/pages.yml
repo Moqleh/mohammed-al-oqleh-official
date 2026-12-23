@@ -45,6 +45,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # Allow the uploaded artifact to become visible to the Pages deployment API.
+      - name: Wait for Pages artifact indexing
+        run: sleep 12
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Verify published SEO files
