@@ -14,3 +14,13 @@ Offline access is supported after the service worker caches assets.
 Engine validation: 60 generated levels, 49 trajectory cases, match/drop,
 power-ups, scoring, end states and pause. Complete playtesting of every level
 and cross-device testing are still required.
+
+
+## V3 — motion and level variety
+Five seeded ceiling-connected layout profiles introduce curved, wave, tapered and stepped boards.
+The visual layer uses cached glossy bubble sprites, a high-DPI canvas, animated regional backdrops,
+live trajectory/landing preview, faster projectiles, recoil, impact rings, particles,
+animated falling clusters, point popups and victory effects. Swap once per shot with the
+Swap button or S; the existing three powers and local progress are preserved. The progress
+meter is always visible, and reduced-motion preferences disable decorative animation.
+Service worker v3 prefers network-first documents while keeping an offline fallback.

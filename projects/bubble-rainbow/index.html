@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b131b">
 <title>Bubble Rainbow · Jordan Edition</title><meta name="description" content="Bubble Rainbow: Jordan Edition — a free, original bubble shooter adventure across Jordan. Play on your phone or computer.">
 <link rel="canonical" href="https://moqleh.github.io/mohammed-al-oqleh-official/projects/bubble-rainbow/">
-<link rel="icon" href="assets/icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="assets/icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="topbar">
@@ -24,24 +24,27 @@
 </aside>
 <section class="game-shell" aria-label="Bubble Rainbow gameplay">
 <div class="game-top"><div><span class="eyebrow" data-i="level">Level</span><strong id="level">1</strong></div><div><span class="eyebrow" data-i="score">Score</span><strong id="score">0</strong></div><div><span class="eyebrow" data-i="shots">Shots</span><strong id="shots">32</strong></div><button class="icon-button" id="pause" aria-label="Pause">Ⅱ</button></div>
-<div class="board-wrap" id="board-wrap">
+<div class="game-progress"><span data-i="cleared">Cleared</span><div class="meter" role="progressbar" id="progress-meter" aria-label="Bubbles cleared" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar"></span></div><b id="progress-value">0%</b></div>
+<div class="board-wrap" id="board-wrap"><div id="scene-bg" class="scene-bg" aria-hidden="true"></div>
 <canvas id="game" width="400" height="560" tabindex="0" aria-label="Game board. Aim with pointer or arrow keys and shoot with space."></canvas>
 <div class="place-tag"><span id="location-name">Petra</span><small id="location-sub">JORDAN</small></div>
-<div class="toast" id="toast" aria-live="polite"></div>
+<div class="toast" id="toast" aria-live="polite"></div><div class="aim-tip" id="aim-tip" data-i="shoothelp">Drag to aim · release to shoot</div>
 <div class="overlay" id="overlay" hidden><div class="modal"><div id="modal-emoji" class="modal-emoji"></div><h2 id="modal-title"></h2><p id="modal-message"></p><div class="modal-stars" id="modal-stars"></div><button id="modal-main" class="primary"></button><button id="modal-second" class="soft"></button></div></div>
 </div>
 <div class="powers">
 <button id="bomb" class="power"><span class="power-orb bomb-orb">✹</span><b data-i="bomb">Bomb</b><small id="bomb-count">2</small></button>
 <button id="rainbow" class="power"><span class="power-orb rainbow-orb"></span><b data-i="rainbow">Rainbow</b><small id="rainbow-count">2</small></button>
 <button id="aim" class="power"><span class="power-orb aim-orb">✦</span><b data-i="guide">Guide</b><small id="aim-count">2</small></button>
+<button id="swap" class="power" title="Swap the current and next bubble"><span class="power-orb swap-orb" aria-hidden="true">⇄</span><b data-i="swap">Swap</b></button>
 </div>
 </section>
 <aside class="details">
-<section class="mission"><h2 data-i="objective">Mission</h2><p data-i="clear">Clear all the bubbles before your shots run out.</p><div class="meter"><span id="progress-bar"></span></div><div class="between"><span data-i="cleared">Cleared</span><b id="progress-value">0%</b></div><div class="stat"><span data-i="combo">Combo</span><b id="combo">×0</b></div><div class="stat"><span data-i="best">Best score</span><b id="best">0</b></div><div class="stat"><span data-i="stars">Total stars</span><b id="stars">0 / 180</b></div></section>
-<section class="guide"><h2 data-i="how">How to play</h2><ol><li data-i="how1">Aim with your mouse or touch.</li><li data-i="how2">Match three or more bubbles of the same color.</li><li data-i="how3">Drop hanging bubbles to earn extra points.</li></ol><p class="keys"><kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd> <span data-i="keyboard">Keyboard controls</span></p><button class="soft full" id="levels2" data-i="map">Explore levels</button></section>
+<section class="mission"><h2 data-i="objective">Mission</h2><p data-i="clear">Clear all the bubbles before your shots run out.</p><div class="stat"><span data-i="combo">Combo</span><b id="combo">×0</b></div><div class="stat"><span data-i="best">Best score</span><b id="best">0</b></div><div class="stat"><span data-i="stars">Total stars</span><b id="stars">0 / 180</b></div></section>
+<section class="guide"><h2 data-i="how">How to play</h2><ol><li data-i="how1">Aim with your mouse or touch.</li><li data-i="how2">Match three or more bubbles of the same color.</li><li data-i="how3">Drop hanging bubbles to earn extra points.</li><li data-i="swaphelp">Swap the current and next bubble once per shot.</li></ol><p class="keys"><kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd> <kbd>S</kbd> <span data-i="keyboard">Keyboard controls</span></p><button class="soft full" id="levels2" data-i="map">Explore levels</button></section>
 </aside>
 </main>
 <footer class="game-footer"><div class="credit"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" class="designer-credit">Designed by Mohammed Al-Oqleh</a><span>© 2026 Mohammed Al-Oqleh</span></div><nav aria-label="Game information"><a href="about.html" data-i="about" target="_blank" rel="noopener">About</a><a href="legal.html" data-i="legal" target="_blank" rel="noopener">Legal</a><a href="privacy.html" data-i="privacy" target="_blank" rel="noopener">Privacy</a><a href="https://moqleh.github.io/mohammed-al-oqleh-official/#contact" data-i="contact" target="_blank" rel="noopener">Contact</a></nav></footer>
 <dialog id="level-dialog"><div class="dialog-top"><div><h2 data-i="map">Explore levels</h2><p data-i="mapdesc">Six destinations · 60 levels</p></div><button class="icon-button" id="close-map" aria-label="Close">×</button></div><div id="level-map"></div></dialog>
-<script type="module" src="game.js?v=2"></script>
+<script type="module" src="game.js?v=3"></script>
 </body></html>
+
