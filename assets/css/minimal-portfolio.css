@@ -131,3 +131,9 @@ body[data-page-kind] .development-section>h2{font-size:clamp(1.25rem,2vw,1.6rem)
 body.directory-redesign #projectTiles:has(+.development-section:not([hidden])){padding-bottom:0}
 .tile-accounting button.tile-media,.tile-fitness button.tile-media{padding:0}
 @media(max-width:600px){.development-section{margin-block-start:24px;padding-block-start:18px}body[data-page-kind] .development-section>h2{margin-bottom:12px}}
+
+/* All view: group the released cards by category, in the tab order. */
+body[data-page-kind] #projectTiles>.project-category-title{grid-column:1/-1;color:var(--gold2);font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.4;font-weight:800;text-align:start;margin:21px 0 0;padding-block-start:20px;border-block-start:1px solid var(--rule)}
+body[data-page-kind] #projectTiles>.project-category-title[data-project-group="apps"]{margin:0;padding:0;border:0}
+#projectTiles>.project-category-title[hidden]{display:none!important}
+@media(max-width:600px){body[data-page-kind] #projectTiles>.project-category-title{margin-block-start:12px;padding-block-start:14px}}
