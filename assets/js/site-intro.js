@@ -3,18 +3,18 @@
   if (document.body?.dataset.pageKind !== 'home') return;
   if (location.hash && location.hash !== '#home') return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-  const key = 'mo-home-intro:20261223-v1';
+  const key = 'mo-home-intro:20261223-v2';
   try { if (sessionStorage.getItem(key)) return; } catch (_) {}
   if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
 
   const ar = document.documentElement.lang === 'ar';
   const wording = ar
-    ? { title: 'فيديو تعريفي', skip: 'تخطي', soundOff: 'الصوت: مغلق', soundOn: 'الصوت: مفتوح', play: 'تشغيل الفيديو', loading: 'جارٍ تحميل الفيديو…' }
-    : { title: 'Website introduction', skip: 'Skip', soundOff: 'Sound: off', soundOn: 'Sound: on', play: 'Play intro', loading: 'Loading video…' };
+    ? { title: 'فيديو تعريفي', skip: 'تخطي', soundOff: 'الصوت: مغلق', soundOn: 'الصوت: مفتوح', play: 'تشغيل الفيديو بالصوت', loading: 'جارٍ تحميل الفيديو…' }
+    : { title: 'Website introduction', skip: 'Skip', soundOff: 'Sound: off', soundOn: 'Sound: on', play: 'Play with sound', loading: 'Loading video…' };
   const dialog = document.createElement('dialog');
   dialog.id = 'siteIntro';
   dialog.setAttribute('aria-label', wording.title);
-  dialog.innerHTML = '<video playsinline muted preload="none" aria-label=""></video><div class="intro-loading" role="status"></div><div class="intro-controls"><button type="button" class="intro-sound" aria-pressed="false"></button><button type="button" class="intro-skip" autofocus></button></div><button type="button" class="intro-play" hidden></button>';
+  dialog.innerHTML = '<video playsinline preload="metadata" aria-label=""></video><div class="intro-loading" role="status"></div><div class="intro-controls"><button type="button" class="intro-sound" aria-pressed="true"></button><button type="button" class="intro-skip" autofocus></button></div><button type="button" class="intro-play" hidden></button>';
   const video = dialog.querySelector('video');
   const skip = dialog.querySelector('.intro-skip');
   const sound = dialog.querySelector('.intro-sound');
@@ -22,7 +22,7 @@
   const loading = dialog.querySelector('.intro-loading');
   video.setAttribute('aria-label', wording.title);
   skip.textContent = wording.skip;
-  sound.textContent = wording.soundOff;
+  sound.textContent = wording.soundOn;
   play.textContent = wording.play;
   loading.textContent = wording.loading;
 
@@ -76,8 +76,8 @@
     document.documentElement.classList.add('site-intro-open');
     try { sessionStorage.setItem(key, '1'); } catch (_) {}
     window.addEventListener('pagehide', dismiss);
-    video.defaultMuted = true;
-    video.muted = true;
+    video.defaultMuted = false;
+    video.muted = false;
     video.src = 'assets/video/site-intro.mp4';
     start();
   }
