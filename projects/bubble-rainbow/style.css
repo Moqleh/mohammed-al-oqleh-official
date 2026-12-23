@@ -45,3 +45,9 @@ canvas{position:relative;z-index:1;cursor:crosshair;display:block}
 
 .aim-tip{position:absolute;z-index:2;left:50%;bottom:26%;transform:translateX(-50%);padding:6px 11px;background:#15112593;border:1px solid #f2c78738;border-radius:20px;font-size:10px;font-weight:650;color:#fff1d4;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px #000}
 .aim-tip[hidden]{display:none}
+
+/* Direct touch target on the waiting bubble; intentionally transparent over the rendered orb. */
+.next-swap{position:absolute;left:64.25%;top:93.2142857%;transform:translate(-50%,-50%);width:max(44px,10.5%);height:max(44px,7.5%);border:2px solid transparent;border-radius:50%;background:transparent;padding:0;z-index:3;cursor:pointer;touch-action:manipulation;transition:border-color .15s,background .15s}
+.next-swap:not(:disabled):hover,.next-swap:focus-visible{border-color:#ffe0a9b0;background:#ffdfa510;outline-offset:2px}
+.next-swap:disabled{opacity:1;cursor:default}
+@media(prefers-reduced-motion:reduce){.next-swap{transition:none}}
