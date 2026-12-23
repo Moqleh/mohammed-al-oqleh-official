@@ -122,3 +122,12 @@ body[data-page-kind] .preview-head h2{font-size:1.15rem;line-height:1.4;margin:0
 html:has(.image-preview-dialog[open]){overflow:hidden}
 @media(max-width:600px){button.tile-media{aspect-ratio:5/4;padding:10px}button.portrait-preview{width:138px;height:195px}.tile-copy .tile-visit{font-size:.875rem}.image-zoom-icon{width:34px;height:34px}body.home-redesign .logo-mo{width:56px;height:36px}}
 @media(max-width:360px){body.home-redesign .logo-mo{width:48px}.home-redesign .brand{gap:7px}.home-redesign .nav-actions{gap:5px}}
+
+/* Keep unreleased projects in their own section, with the same card layout. */
+.tile-grid[hidden],.development-section[hidden]{display:none!important}
+.development-section{margin-block-start:34px;padding-block-start:25px;border-block-start:1px solid var(--rule)}
+body[data-page-kind] .development-section>h2{font-size:clamp(1.25rem,2vw,1.6rem);font-weight:800;color:var(--gold2);margin:0 0 18px;text-align:start}
+#projectTiles[hidden]+.development-section{margin-block-start:0;padding-block-start:0;border-block-start:0}
+body.directory-redesign #projectTiles:has(+.development-section:not([hidden])){padding-bottom:0}
+.tile-accounting button.tile-media,.tile-fitness button.tile-media{padding:0}
+@media(max-width:600px){.development-section{margin-block-start:24px;padding-block-start:18px}body[data-page-kind] .development-section>h2{margin-bottom:12px}}
