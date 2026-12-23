@@ -51,3 +51,76 @@ canvas{position:relative;z-index:1;cursor:crosshair;display:block}
 .next-swap:not(:disabled):hover,.next-swap:focus-visible{border-color:#ffe0a9b0;background:#ffdfa510;outline-offset:2px}
 .next-swap:disabled{opacity:1;cursor:default}
 @media(prefers-reduced-motion:reduce){.next-swap{transition:none}}
+
+/* v5 — keep the entire playable area inside the visible mobile viewport.
+   Use a conservative small-viewport fallback until the actual chrome is measured. */
+@media (max-width:650px), (max-height:550px) and (orientation:landscape) {
+  body:not(.info-body) .topbar {
+    width:100%; padding: max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));
+    gap:5px;
+  }
+  body:not(.info-body) .brand {font-size:14px;gap:6px}
+  body:not(.info-body) .brand img {width:32px;height:32px}
+  body:not(.info-body) .brand small {font-size:8px;margin-top:4px;letter-spacing:1px}
+  body:not(.info-body) .top-actions {gap:3px;flex-wrap:nowrap}
+  body:not(.info-body) .top-actions .soft {font-size:11px;padding:6px;min-height:34px}
+  body:not(.info-body) .top-actions #install {display:none}
+  .layout {display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px auto 0;
+    padding:0 max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));}
+  .sidebar {width:100%;max-width:450px}
+  .intro {padding:5px 8px;gap:7px;min-height:38px}
+  .intro h1 {font-size:13px;line-height:1.2}
+  .intro .primary {font-size:11px;padding:7px 9px;min-height:30px}
+  .game-shell {
+    width:100%; min-width:0;
+    max-width:min(450px,var(--fitted-game-width,max(216px,calc((100vh - 225px)*.7142857))));
+    border-radius:14px;
+  }
+  @supports(height:100svh) {
+    .game-shell {max-width:min(450px,var(--fitted-game-width,max(216px,calc((100svh - 225px)*.7142857))))}
+  }
+  .game-top {padding:5px 9px;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr)) 40px}
+  .game-top .eyebrow {font-size:9px;letter-spacing:.6px}
+  .game-top strong {font-size:19px;line-height:1.05}
+  .game-top #pause {min-width:40px;min-height:40px;padding:4px;font-size:19px;line-height:1}
+  .game-progress {padding:5px 9px;gap:6px;min-height:20px}
+  .game-progress .meter {height:4px}
+  .powers {padding:5px 5px 6px;gap:4px}
+  .power {min-height:46px;padding:4px 2px;gap:2px;border-radius:8px}
+  .power b {font-size:10px}
+  .power-orb {width:19px;height:19px;flex-basis:19px}
+  .power small {font-size:9px;top:3px;right:3px;padding:2px 4px}
+  .place-tag {font-size:12px;bottom:7px;left:9px}
+  .place-tag small {font-size:7px}
+  .overlay {padding:9px}
+  .modal {padding:13px;max-height:100%;overflow:auto}
+  .modal h2 {font-size:21px}
+  .modal p {margin:6px 0 10px}
+  .modal button {margin-top:8px;padding:10px}
+  .modal-emoji {font-size:28px}
+  .game-footer {padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media (max-width:370px) {
+  body:not(.info-body) .brand {font-size:13px}
+  body:not(.info-body) .brand small {display:none}
+  body:not(.info-body) .brand img {width:29px;height:29px}
+  body:not(.info-body) .top-actions .soft {font-size:10px;padding:5px}
+}
+@media (max-height:550px) and (orientation:landscape) {
+  .layout {gap:4px;margin-top:4px}
+  .sidebar,.details {display:none}
+  .game-shell {max-width:min(400px,var(--fitted-game-width,calc((100vh - 166px)*.7142857)))}
+}
+/* In landscape there is more horizontal room: place the HUD and power-ups
+   beside the board rather than using precious vertical space. */
+@media (max-height:550px) and (orientation:landscape) {
+  .game-shell {
+    display:grid;grid-template-columns:minmax(0,1fr) 174px;grid-template-rows:auto auto 1fr;
+    max-width:min(574px,var(--fitted-game-width,calc((100vh - 65px)*.7142857 + 174px)));
+  }
+  .board-wrap {grid-column:1;grid-row:1 / span 3;align-self:start}
+  .game-top {grid-column:2;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 8px;gap:4px}
+  .game-top #pause {min-height:32px}
+  .game-progress {grid-column:2;grid-row:2}
+  .powers {grid-column:2;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;padding:5px;gap:5px}
+}
