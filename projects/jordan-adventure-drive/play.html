@@ -202,7 +202,7 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="auto-drive" aria-pressed="false" aria-label="Automatic accelerator">AUTO OFF</button><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small id="token-label">ALL GOLD</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="missionbar" aria-label="Challenge goals"><span id="mission-sector">Sector 1/6</span><span id="mission-gold">L ○ · R ○</span><span id="mission-gates" hidden>Gates 0/2</span><span id="mission-hits">CLEAN RUN</span><span id="mission-resets" hidden>Resets 0/3</span></div><div id="route-guide" aria-label="Upcoming route objects"><span class="guide-item"></span><span class="guide-item"></span><span class="guide-item"></span></div><div id="hint" role="status" aria-live="polite"></div><div id="drive-help" role="status">Hold DRIVE · touch arrows to steer</div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Retry checkpoint">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.5.5</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.5.6</span></div></footer>
 </main>
 
 
@@ -380,7 +380,7 @@ if(typeof module!=='undefined')module.exports=JAD;
 <script>
 'use strict';
 const JADSave=(()=>{
- const DB='jad-campaign-v1', KEY='jad.campaign.v1', blank=()=>({version:1,stages:{},paints:[0],tunes:[0],vehicle:0,paint:0,tune:0,lang:'en',quality:'auto',sound:true,rev:0});
+ const DB='jad-campaign-v1', KEY='jad.campaign.v1', blank=()=>({version:1,stages:{},paints:[0],tunes:[0],vehicle:0,paint:0,tune:0,lang:'en',quality:'auto',sound:true,checkpoint:null,checkpointRev:0,rev:0});
  const clone=v=>JSON.parse(JSON.stringify(v));
  let db=null, backend='memory', durable=false, current=blank(), queue=Promise.resolve(), listeners=[];
  const bounded=(x,a,b)=>Number.isFinite(Number(x))?Math.max(a,Math.min(b,Number(x))):a;
@@ -391,9 +391,18 @@ const JADSave=(()=>{
   b.tunes=[...new Set([0,...(Array.isArray(s.tunes)?s.tunes:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<=2)])];
   b.paint=b.paints.includes(s.paint)?s.paint:0;b.tune=b.tunes.includes(s.tune)?s.tune:0;
   b.lang=s.lang==='ar'?'ar':'en';b.sound=s.sound!==false;b.quality=['auto','low','high'].includes(s.quality)?s.quality:'auto';b.rev=Math.floor(bounded(s.rev,0,1e10));b.vehicle=vehicleAvailable(b,s.vehicle)?s.vehicle:0;
+  // Preserve a validated current run, independently of completed stage rewards.
+  b.checkpointRev=Math.floor(bounded(s.checkpointRev,0,1e14));b.checkpoint=validCheckpoint(b,s.checkpoint);
   // Recover an inconsistent/corrupt purchase list without manufacturing currency.
   if(balance(b)<0){b.paints=[0];b.tunes=[0];b.paint=b.tune=0}return b
  }
+ function validCheckpoint(s,c){
+  if(!c||!Number.isInteger(c.stage)||!allowed(s,c.stage))return null;
+  const l=JAD.config(c.stage);
+  if(!l.cps.includes(c.cp)||!Number.isFinite(c.time)||c.time<0||c.time>l.deadline||!Array.isArray(c.tokens)||!Array.isArray(c.gates))return null;
+  return {stage:c.stage,cp:c.cp,time:c.time,tokens:l.tokens.map((o,i)=>o.s<c.cp+1.66&&c.tokens[i]===true),gates:l.gates.map((o,i)=>o.s<=c.cp+.5&&c.gates[i]===true),hits:Math.floor(bounded(c.hits,0,99999)),resets:Math.floor(bounded(c.resets,0,99999))};
+ }
+ function setCheckpoint(s,c){s.checkpoint=c;s.checkpointRev=Math.max(Date.now(),s.checkpointRev+1)}
  function stats(s){let records=Object.values(s.stages),stars=records.reduce((a,r)=>a+r.stars,0),tokens=records.reduce((a,r)=>a+r.tokens.filter(Boolean).length,0);let next=1;while(next<60&&s.stages[next]?.completed)next++;return {completed:records.length,stars,tokens,next,coins:balance(s)}}
  const tuneCost=[0,110,180];
  function balance(s){let total=0;for(let r of Object.values(s.stages))total+=30+r.stars*10+r.tokens.filter(Boolean).length*5;return total-s.paints.reduce((a,x)=>a+JAD.paints[x].cost,0)-s.tunes.reduce((a,x)=>a+tuneCost[x],0)}
@@ -401,7 +410,7 @@ const JADSave=(()=>{
  function allowed(s,id){return Number.isInteger(id)&&id>=1&&id<=60&&(id===1||!!s.stages[id-1]?.completed||!!s.stages[id]?.completed)}
  function publish(s){current=sanitize(s);listeners.forEach(fn=>fn(current));return clone(current)}
  function localRead(){try{return sanitize(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){return blank()}}
- function merge(a,b){let out=clone(a.rev>=b.rev?a:b);for(let n=1;n<=60;n++){let x=a.stages[n],y=b.stages[n];if(x&&y)out.stages[n]={completed:true,stars:Math.max(x.stars,y.stars),best:x.stars>y.stars?x.best:y.stars>x.stars?y.best:x.best<60&&y.best>=60?y.best:y.best<60&&x.best>=60?x.best:Math.min(x.best,y.best),tokens:x.tokens.map((v,i)=>v||y.tokens[i])};else if(x||y)out.stages[n]=clone(x||y)}out.paints=[...new Set([...a.paints,...b.paints])];out.tunes=[...new Set([...a.tunes,...b.tunes])];return sanitize(out)}
+ function merge(a,b){let out=clone(a.rev>=b.rev?a:b);for(let n=1;n<=60;n++){let x=a.stages[n],y=b.stages[n];if(x&&y)out.stages[n]={completed:true,stars:Math.max(x.stars,y.stars),best:x.stars>y.stars?x.best:y.stars>x.stars?y.best:x.best<60&&y.best>=60?y.best:y.best<60&&x.best>=60?x.best:Math.min(x.best,y.best),tokens:x.tokens.map((v,i)=>v||y.tokens[i])};else if(x||y)out.stages[n]=clone(x||y)}out.paints=[...new Set([...a.paints,...b.paints])];out.tunes=[...new Set([...a.tunes,...b.tunes])];const cpSource=a.checkpointRev>=b.checkpointRev?a:b;out.checkpointRev=cpSource.checkpointRev;out.checkpoint=clone(cpSource.checkpoint);return sanitize(out)}
  // The UI never waits for storage permission or an IndexedDB request. Mirror the
  // current record synchronously where possible; use the original DB to reconcile.
  let pendingPrefs={},opened=false,initTask=null;
@@ -416,12 +425,12 @@ const JADSave=(()=>{
   req.onsuccess=()=>resolve(req.result);req.onerror=req.onblocked=()=>reject(req.error||Error('IDB unavailable'))})}
  function readDB(){return new Promise((resolve,reject)=>{let r=db.transaction('campaign').objectStore('campaign').get('state');r.onsuccess=()=>resolve(sanitize(r.result));r.onerror=()=>reject(r.error)})}
  function persist(snapshot=current){if(!db)return Promise.resolve(false);let job=async()=>{try{const out=await timed(transact(snapshot));backend='IndexedDB';durable=true;let merged=merge(out,current);if(current.rev>=out.rev)for(let k of ['vehicle','paint','tune','lang','sound','quality'])merged[k]=current[k];mirror(merged);publish(merged);return true}catch(_){db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory';return durable}};queue=queue.then(job,job);return queue}
- function init(){if(initTask)return initTask;initTask=(async()=>{try{let found=await timed(openDB(),950);db=found;db.onversionchange=()=>{try{db.close()}catch(_){}db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory'};let old=await timed(readDB(),950);let out=merge(old,current);if(Object.keys(pendingPrefs).length){Object.assign(out,pendingPrefs);out.rev=Math.max(out.rev,current.rev)+1}opened=true;backend='IndexedDB';durable=true;mirror(out);publish(out);persist(out)}catch(_){db=null;opened=true;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory';publish(current)}
+ function init(){if(opened)return Promise.resolve(clone(current));if(initTask)return initTask;initTask=(async()=>{try{let found=await timed(openDB(),950);db=found;db.onversionchange=()=>{try{db.close()}catch(_){}db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory'};let old=await timed(readDB(),950);let out=merge(old,current);if(Object.keys(pendingPrefs).length){Object.assign(out,pendingPrefs);out.rev=Math.max(out.rev,current.rev)+1}opened=true;backend='IndexedDB';durable=true;mirror(out);publish(out);persist(out)}catch(_){db=null;opened=true;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory';publish(current)}
  return clone(current)})();return initTask}
  function update(change,awaitDurability=false){try{let out=merge(localRead(),current),before=clone(out);change(out);for(let k of ['vehicle','paint','tune','lang','sound','quality'])if(!opened&&before[k]!==out[k])pendingPrefs[k]=out[k];out.rev=Math.max(out.rev,current.rev)+1;
   const writable=mirror(out);if(!writable&&!db){backend='memory';durable=false}const result={state:publish(out),durable:writable,backend:writable?backend:'memory'};const committed=persist(out);if(awaitDurability&&!writable)return committed.then(ok=>({state:clone(current),durable:!!ok,backend:ok?backend:'memory'}));return Promise.resolve(result)
  }catch(e){return Promise.reject(e)}}
- function finish(id,r){return update(s=>{if(!r.completed||!allowed(s,id))throw Error('RULE:Invalid stage result');let old=s.stages[id]||{stars:0,best:Infinity,tokens:r.tokens.map(()=>false)};s.stages[id]={completed:true,stars:Math.max(old.stars,r.stars),best:r.stars>old.stars?r.time:r.stars<old.stars?old.best:old.best<60&&r.time>=60?r.time:Math.min(old.best,r.time),tokens:r.tokens.map((v,i)=>v||!!old.tokens[i])}},true)}
+ function finish(id,r){return update(s=>{if(!r.completed||!allowed(s,id))throw Error('RULE:Invalid stage result');let old=s.stages[id]||{stars:0,best:Infinity,tokens:r.tokens.map(()=>false)};s.stages[id]={completed:true,stars:Math.max(old.stars,r.stars),best:r.stars>old.stars?r.time:r.stars<old.stars?old.best:old.best<60&&r.time>=60?r.time:Math.min(old.best,r.time),tokens:r.tokens.map((v,i)=>v||!!old.tokens[i])};if(s.checkpoint?.stage===id)setCheckpoint(s,null)},true)}
  function selectVehicle(n){return update(s=>{if(!vehicleAvailable(s,n))throw Error('RULE:Vehicle locked');s.vehicle=n})}
  function applyPurchase(s,kind,n){
   if(!['paint','tune'].includes(kind)||!Number.isInteger(n))throw Error('RULE:Invalid item');
@@ -446,10 +455,29 @@ const JADSave=(()=>{
   };
   const promise=queue.then(job,job);queue=promise.then(()=>true,()=>false);return promise;
  }
+ function noteCheckpoint(id,p){
+  const snapshot={stage:id,cp:p.cp,time:p.cpTime,tokens:p.cpTokens.slice(),gates:p.cpGates.slice(),hits:p.hits,resets:p.resets};
+  return update(s=>{const cp=validCheckpoint(s,snapshot);if(cp)setCheckpoint(s,cp)},true);
+ }
+ function clearCheckpoint(id){return update(s=>{if(s.checkpoint?.stage===id)setCheckpoint(s,null)},true)}
+ function backup(){return {game:'Jordan Adventure Drive',schema:1,data:clone(current)}}
+ function restoreBackup(doc){
+  if(!doc||doc.game!=='Jordan Adventure Drive'||doc.schema!==1||doc.data?.version!==1||typeof doc.data.stages!=='object'||doc.data.stages===null)return Promise.reject(Error('RULE:Invalid backup'));
+  const incoming=sanitize(doc.data);
+  return update(s=>{
+   const fresh=Object.keys(s.stages).length===0;
+   const joined=merge(s,{...incoming,paints:[0],tunes:[0],paint:0,tune:0,vehicle:0,rev:0});
+   s.stages=joined.stages;s.checkpoint=joined.checkpoint;s.checkpointRev=joined.checkpointRev;
+   // Never delete existing purchases or create a negative balance.
+   for(const i of incoming.paints){if(!s.paints.includes(i)&&balance(s)>=JAD.paints[i].cost)s.paints.push(i)}
+   for(const i of incoming.tunes){if(!s.tunes.includes(i)&&balance(s)>=tuneCost[i])s.tunes.push(i)}
+   if(fresh){for(const k of ['lang','vehicle','sound','quality'])s[k]=incoming[k];s.paint=s.paints.includes(incoming.paint)?incoming.paint:0;s.tune=s.tunes.includes(incoming.tune)?incoming.tune:0}
+  },true);
+ }
  function prefs(p){return update(s=>{if(typeof p.sound==='boolean')s.sound=p.sound;if(p.lang)s.lang=p.lang==='ar'?'ar':'en';if(['auto','low','high'].includes(p.quality))s.quality=p.quality})}
  async function refresh(){try{let local=merge(current,localRead());if(db){let got=await timed(readDB(),600);local=merge(local,got)}mirror(local);return publish(local)}catch(_){return clone(current)}}
  addEventListener('storage',e=>{if(e.key===KEY&&backend==='localStorage')refresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
- return {init,finish,selectVehicle,buy,prefs,refresh,stats,allowed,vehicleAvailable,tuneCost,get:()=>clone(current),status:()=>({backend,durable}),subscribe:fn=>listeners.push(fn)};
+ return {init,finish,selectVehicle,buy,prefs,noteCheckpoint,clearCheckpoint,backup,restoreBackup,refresh,stats,allowed,vehicleAvailable,tuneCost,get:()=>clone(current),status:()=>({backend,durable}),subscribe:fn=>listeners.push(fn)};
 })();
 
 </script>
@@ -461,7 +489,7 @@ const JADRenderer=(()=>{
  const canvas=document.getElementById('view');let ctx=null;try{ctx=canvas.getContext('2d',{alpha:false})}catch(e){try{ctx=canvas.getContext('2d')}catch(_){}}
  const {clamp,mix,surface,obstacleOff,platformOff}=JAD;
  let level=null,quality='auto',W=1,H=1,D=1,cam=null,lastKey='',dirty=true,draws=0,triangles=0,lastMs=0,assetCount=0,loadErrors=0;
- let bg=null,cars=null,terrain=null,tex=[],fallbackCars=[],images=[],frameCount=0,slowFrames=0,adaptive=1;
+ let bg=null,cars=null,terrain=null,tex=[],fallbackCars=[],images=[],frameCount=0,slowFrames=0,fastFrames=0,adaptive=1;
  const asset=(url,fn)=>{if(typeof Image==='undefined')return null;let im=new Image();im.decoding='async';im.onload=()=>{assetCount++;dirty=true;try{fn&&fn(im)}catch(e){loadErrors++}};im.onerror=()=>{loadErrors++;dirty=true};im.src=url;images.push(im);return im};
  const valid=im=>im&&im.complete&&im.naturalWidth>0;
  const colors=a=>'rgb('+a.map(v=>Math.round(v*255)).join(',')+')';
@@ -472,7 +500,8 @@ const JADRenderer=(()=>{
  const rect=(x,y,w,h,c)=>{if(w<=0||h<=0)return;ctx.fillStyle=c;ctx.fillRect(x,y,w,h);draws++};
  const poly=(pts,c)=>{if(pts.some(v=>!Number.isFinite(v)))return;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1]);ctx.closePath();ctx.fill();draws++;triangles+=Math.max(1,pts.length/2-2)};
  const line=(x1,y1,x2,y2,w,c)=>{ctx.strokeStyle=c;ctx.lineWidth=Math.max(.7,w);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();draws++};
- function load(l,q){level=l;quality=q||'auto';dirty=true;cam=null;adaptive=1}
+ function load(l,q){level=l;const next=q||'auto';if(next!==quality){adaptive=next==='low'?.88:1;slowFrames=fastFrames=0}quality=next;dirty=true;cam=null}
+ function reducedDetail(){return quality==='low'||(quality==='auto'&&adaptive<.84)}
  function resetCamera(){cam=null;dirty=true}
  // Artwork comes after the first controllable frame. Missing images cannot block play.
  function startAssets(){
@@ -494,7 +523,7 @@ const JADRenderer=(()=>{
   const ww=canvas.clientWidth||window.innerWidth||360,hh=canvas.clientHeight||window.innerHeight||640;
   const dpr=Math.min(window.devicePixelRatio||1,quality==='high'?1.6:quality==='low'?1:1.25);
   const d=Math.min(dpr*adaptive,1080/ww,900/hh);let w=Math.max(1,Math.round(ww*d)),h=Math.max(1,Math.round(hh*d));
-  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;W=w;H=h;dirty=true} D=d;
+  if(canvas.width!==w||canvas.height!==h||W!==w||H!==h){if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;W=w;H=h;dirty=true} D=d;
  }
  function camera(l,p,mode,dt){
   let portrait=W/H<.87,menu=mode==='menu',rtl=document.body.dir==='rtl';
@@ -541,7 +570,7 @@ const JADRenderer=(()=>{
   ctx.globalAlpha=groundAlpha;
   if(!q||q.type==='water'){poly([0,far,W,far,W,near,0,near],land)}
   else{poly([0,far,W,far,W,near,0,near],tint(l.theme.land,.48));poly([0,far,left1[0],far,left0[0],near,0,near],land);poly([right1[0],far,W,far,W,near,right0[0],near],land)}
-  if(tex[tile]&&quality!=='low'&&z<60&&(!q||q.type==='water')){projectTexture(tex[tile],g0,g1,s0,s1);ctx.globalAlpha=groundAlpha*.72*smooth((60-z)/35);poly([0,far,W,far,W,near,0,near],tex[tile])}ctx.globalAlpha=1;
+  if(tex[tile]&&z<(reducedDetail()?36:60)&&(!q||q.type==='water')){projectTexture(tex[tile],g0,g1,s0,s1);ctx.globalAlpha=groundAlpha*.72*smooth((60-z)/35);poly([0,far,W,far,W,near,0,near],tex[tile])}ctx.globalAlpha=1;
   // The path is completely transparent as it meets the photographic horizon.
   const roadAlpha=smooth((86-(mid-p.s))/42)*smooth((Math.max(near,far)-cam.hz-H*.023)/(H*.095))*(valid(bg)?(.46+.54*groundAlpha):1);if(roadAlpha<=.01)return;ctx.globalAlpha=roadAlpha;
   const width=q?.type==='platform'?l.road*.77:q?.type==='water'?l.road*.78:l.road;
@@ -559,7 +588,7 @@ const JADRenderer=(()=>{
   // suggesting a suspended bridge on an open desert/forest route.
   if(!wood&&!wet){let b0=.33+.08*Math.sin(s0*.6),b1=.33+.08*Math.sin(s1*.6),e0=groundPoint(s0,c0-width-b0,y0),e1=groundPoint(s0,c0+width+b0,y0),e2=groundPoint(s1,c1+width+b1,y1),e3=groundPoint(s1,c1-width-b1,y1);ctx.globalAlpha=roadAlpha*.53;poly([e0[0],e0[1],e1[0],e1[1],e2[0],e2[1],e3[0],e3[1]],tint(roadColor,.94));ctx.globalAlpha=roadAlpha}
   poly(pxy,rc);
-  if(tex[tile]&&!wood&&!wet&&quality!=='low'&&z<50){projectTexture(tex[tile],g0,g1,s0,s1);ctx.globalAlpha=.47*roadAlpha*smooth((50-z)/30);poly(pxy,tex[tile]);ctx.globalAlpha=roadAlpha}
+  if(tex[tile]&&!wood&&!wet&&!reducedDetail()&&z<50){projectTexture(tex[tile],g0,g1,s0,s1);ctx.globalAlpha=.47*roadAlpha*smooth((50-z)/30);poly(pxy,tex[tile]);ctx.globalAlpha=roadAlpha}
   const w=Math.max(.7,Math.min(3.3,r0[2]*.035));
   if(wood||wet){line(r0[0],r0[1],r3[0],r3[1],w,wood?'#b09c79':'rgba(211,227,219,.5)');line(r1[0],r1[1],r2[0],r2[1],w,wood?'#b09c79':'rgba(211,227,219,.5)')}
   if(wood){line(r0[0],r0[1],r1[0],r1[1],Math.max(1,r0[2]*.045),'#422c20');for(let k of [-1,1]){let a=groundPoint(s0,c0+offset+k*width,y0+.48),b=groundPoint(s1,c1+offset+k*width,y1+.48),g=groundPoint(s0,c0+offset+k*width,y0);line(g[0],g[1],a[0],a[1],w*1.6,'#463225');line(a[0],a[1],b[0],b[1],w*1.6,'#57412f')}}
@@ -677,7 +706,7 @@ const JADRenderer=(()=>{
   // Do not draw decorative rocks in the skyline. All props sit on the actual surface.
   for(let s=Math.floor((p.s-2)/5)*5;s<p.s+40;s+=5){if(s<4||s>l.end+4||l.structures.some(q=>s>q.a-1&&s<q.b+1))continue;for(let k of [-1,1]){const x=l.C(s)+k*(l.road+.36);add(s,()=>{let y=surface(l,s,x,p.time),g=anchored(s,x,y);if(!g)return;let h=point(s,x,y+.45),w=Math.max(.5,g[2]*.075);h[1]+=g[1]-point(s,x,y)[1];line(g[0],g[1],h[0],h[1],w*1.5,'#292c29');line(h[0]-w*.3,h[1],h[0]+w*.3,h[1],w*1.5,'#f1ca73')})}}
   // Landmark-specific roadside detail, always below the horizon and beyond the driveable edge.
-  if(quality!=='low')for(let s=Math.ceil((p.s+2)/13)*13;s<p.s+42;s+=13){
+  if(!reducedDetail())for(let s=Math.ceil((p.s+2)/13)*13;s<p.s+42;s+=13){
    if(s<9||s>l.end-10||l.structures.some(q=>s>q.a-3&&s<q.b+3))continue;
    const side=Math.sin(s*.31+l.id)>0?1:-1,x=l.C(s)+side*(l.road+1.3+Math.abs(Math.sin(s*.71))*1.1);
    add(s,()=>{const y=surface(l,s,x,p.time),g=anchored(s,x,y);if(!g)return;
@@ -826,19 +855,19 @@ const JADRenderer=(()=>{
  function render(l,p,mode,dt,paint,time){
   if(!ctx)return;let started=performance.now();size();const key=W+'|'+H+'|'+l.id+'|'+p.vehicle+'|'+paint+'|'+mode+'|'+document.body.dir;if(mode==='menu'&&!dirty&&key===lastKey)return;lastKey=key;dirty=false;draws=triangles=0;
   const portrait=camera(l,p,mode,dt);drawBackdrop(l,p);
-  const far=Math.min(l.end+19,p.s+90),near=cam.s+.85;let cuts=[near,far];for(let s=near+1.3;s<Math.min(far,p.s+32);s+=1.3)cuts.push(s);for(let s=Math.max(near+1.3,p.s+32);s<far;s+=3.4)cuts.push(s);for(let o of l.structures)for(let s of [o.a,o.b,o.a-7])if(s>near&&s<far)cuts.push(s);cuts.sort((a,b)=>a-b);
+  const far=Math.min(l.end+19,p.s+90),near=cam.s+.85,low=reducedDetail(),nearStep=low?2.0:1.3,farStep=low?5.0:3.4;let cuts=[near,far];for(let s=near+nearStep;s<Math.min(far,p.s+32);s+=nearStep)cuts.push(s);for(let s=Math.max(near+nearStep,p.s+32);s<far;s+=farStep)cuts.push(s);for(let o of l.structures)for(let s of [o.a,o.b,o.a-7])if(s>near&&s<far)cuts.push(s);cuts.sort((a,b)=>a-b);
   // Painter order: a nearer terrain strip hides props behind a crest. This eliminates the disconnected sky props.
   const props=roadObjects(l,p);let j=0;
   for(let i=cuts.length-2;i>=0;i--){strip(l,p,cuts[i],cuts[i+1]);while(j<props.length&&props[j].s>=cuts[i])props[j++].fn()}
-  if(mode==='play'&&p.speed>9&&!p.air&&quality!=='low'){let g=point(p.s,p.x,p.y),strength=clamp(p.speed/28,0,1);for(let i=0;i<4;i++){let w=H*(.025+i*.015),dy=H*.015*i;ell(g[0]+Math.sin(p.time*8+i*2)*w*.8,g[1]+dy,w,w*.22,'rgba(213,166,112,'+(strength*.075*(1-i*.15))+')')}}
+  if(mode==='play'&&p.speed>9&&!p.air&&!reducedDetail()){let g=point(p.s,p.x,p.y),strength=clamp(p.speed/28,0,1);for(let i=0;i<4;i++){let w=H*(.025+i*.015),dy=H*.015*i;ell(g[0]+Math.sin(p.time*8+i*2)*w*.8,g[1]+dy,w,w*.22,'rgba(213,166,112,'+(strength*.075*(1-i*.15))+')')}}
   if(mode!=='crash'||(p.blastAge||0)<.32)drawCar(l,p,portrait,mode,paint);if(mode==='crash')drawBlast(l,p);
   if(l.weather==='night'){rect(0,0,W,H,'rgba(15,32,56,.43)');if(mode==='play'){const g=point(p.s,p.x,p.y),lamp=ctx.createRadialGradient(g[0],g[1]-H*.24,0,g[0],g[1]-H*.24,H*.36);lamp.addColorStop(0,'rgba(255,234,174,.13)');lamp.addColorStop(1,'rgba(255,234,174,0)');rect(0,0,W,H,lamp)}}
   else if(l.weather==='dust')rect(0,0,W,H,'rgba(191,142,83,.14)');
-  else if(l.weather==='rain'){rect(0,0,W,H,'rgba(32,65,77,.13)');if(mode==='play'&&quality!=='low')for(let i=0;i<38;i++){const x=((i*139+time*173)%W+W)%W,y=((i*89+time*421)%H+H)%H;line(x,y,x-6,y+15,1,'rgba(215,239,244,.20)')}}
+  else if(l.weather==='rain'){rect(0,0,W,H,'rgba(32,65,77,.13)');if(mode==='play'&&!reducedDetail())for(let i=0;i<38;i++){const x=((i*139+time*173)%W+W)%W,y=((i*89+time*421)%H+H)%H;line(x,y,x-6,y+15,1,'rgba(215,239,244,.20)')}}
   let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
-  lastMs=performance.now()-started;frameCount++;if(mode==='play'){slowFrames=lastMs>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=12&&adaptive>.66){adaptive=Math.max(.66,adaptive*.84);slowFrames=0}}
+  lastMs=performance.now()-started;frameCount++;if(mode==='play'&&quality==='auto'){const slow=lastMs>24||dt>.052;slowFrames=slow?slowFrames+1:Math.max(0,slowFrames-2);fastFrames=!slow&&lastMs<12&&dt<.025?fastFrames+1:0;if(slowFrames>=9&&adaptive>.66){adaptive=Math.max(.66,adaptive*.83);slowFrames=fastFrames=0}else if(fastFrames>=300&&adaptive<1){adaptive=Math.min(1,adaptive+.08);fastFrames=0}}
  }
- return {available:!!ctx,renderer:'Canvas perspective 3.5.5',load,render,resetCamera,startAssets,paintPreview,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
+ return {available:!!ctx,renderer:'Canvas perspective 3.5.6',load,render,resetCamera,startAssets,paintPreview,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive,detail:reducedDetail()?'reduced':'full'})}
 })();
 
 </script>
@@ -847,11 +876,11 @@ const JADRenderer=(()=>{
 /* Generated sound recordings. No synthesized or streamed music. Audio starts on a player gesture. */
 const JADAudio=(()=>{
  const files=['idle','rev','gravel','brake','impact','landing','ignition','token','complete'];
- const loops=['idle','rev','gravel'];let ac=null,master=null,enabled=true,buf={},sources={},loading=null,active=false,brake=false,vehicle=0;
+ const loops=['idle','rev','gravel'];let ac=null,master=null,enabled=true,buf={},sources={},loading=null,lastLoad=0,active=false,brake=false,vehicle=0;
  let last={};const smooth=(x,y,a)=>x+(y-x)*a;
- function prepare(){if(loading)return loading; if(!ac)return Promise.resolve();loading=Promise.all(files.map(async n=>{try{let res=await fetch('./'+n+'.mp3');if(!res.ok)throw Error('audio '+n);buf[n]=await ac.decodeAudioData(await res.arrayBuffer())}catch(e){console.warn('Sound unavailable:',n)}}));return loading}
+ function prepare(){if(loading)return loading;if(!ac||files.every(n=>buf[n])||Date.now()-lastLoad<4000)return Promise.resolve();lastLoad=Date.now();loading=Promise.all(files.filter(n=>!buf[n]).map(async n=>{try{let res=await fetch('./'+n+'.mp3');if(!res.ok)throw Error('audio '+n);buf[n]=await ac.decodeAudioData(await res.arrayBuffer())}catch(e){console.warn('Sound unavailable:',n)}})).finally(()=>{loading=null});return loading}
  function enable(on,gesture=true){enabled=!!on;if(!on){stop();return}if(!gesture)return;
- try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();master=ac.createGain();master.gain.value=.61;if(ac.createDynamicsCompressor){const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-12;limiter.knee.value=12;limiter.ratio.value=5;limiter.attack.value=.006;limiter.release.value=.15;master.connect(limiter);limiter.connect(ac.destination)}else master.connect(ac.destination);prepare()}if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){console.warn('Audio unavailable')}}
+ try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();master=ac.createGain();master.gain.value=.61;if(ac.createDynamicsCompressor){const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-12;limiter.knee.value=12;limiter.ratio.value=5;limiter.attack.value=.006;limiter.release.value=.15;master.connect(limiter);limiter.connect(ac.destination)}else master.connect(ac.destination)}prepare();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){console.warn('Audio unavailable')}}
  function makeLoop(n){if(!ac||!buf[n]||sources[n])return;let s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[n];s.loop=true;g.gain.value=0;s.connect(g);g.connect(master);s.start();sources[n]={s,g}}
  function stop(){active=false;brake=false;for(const {s,g} of Object.values(sources)){try{g.gain.setTargetAtTime(0,ac.currentTime,.035);s.stop(ac.currentTime+.15)}catch(e){}}sources={}}
  function cue(n){if(!enabled||!ac||ac.state!=='running')return;if(!buf[n]){if(n==='ignition'&&loading)loading.then(()=>{if(active&&buf[n])cue(n)});return}const now=ac.currentTime;if(now-(last[n]??-99)<.22)return;last[n]=now;try{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[n];g.gain.value=n==='impact'?.85:n==='landing'?.75:n==='token'||n==='complete'?.55:.68;s.connect(g);g.connect(master);s.start()}catch(e){}}
@@ -866,7 +895,7 @@ const $=id=>document.getElementById(id),{config,state,step,reset,result,worlds,v
 let data=JADSave.get(),lang=data.lang,mode='menu',level=config(1),p=state(level),quality=data.quality,activeWorld=0,ready=true,session=0,noticeTime=0,lastNotice='',lastFrame=performance.now(),acc=0,metricsTimer=0,runTrace=[],runReports=[],frameCount=0,firstFrameMs=null,startMark=0,inputMark=0,inputTimes=[],lost=false;
 const keys={gas:false,brake:false,left:false,right:false},pressedPointers=new Map(),keyboard=new Set(),touchTargets=new Map();
 const mobileTouch=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(innerWidth,innerHeight)<950);
-let autoDrive=mobileTouch(),autoOverride=false,missedNotice=-1,lastGuide='',lastSector=1;
+let autoDrive=mobileTouch(),autoOverride=false,raceStarted=false,missedNotice=-1,lastGuide='',lastSector=1;
 const driveInput=()=>({...keys,gas:!keys.brake&&(autoDrive||keys.gas)});
 
 const tr=(en,ar)=>lang==='ar'?ar:en,worldName=w=>tr(w.name,w.ar),stageName=l=>tr(l.name,l.ar),vehicleName=v=>tr(v.name,v.ar),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'),pad=n=>String(n).padStart(2,'0');
@@ -878,7 +907,9 @@ $('sound-toggle').onclick=toggleSound;$('race-sound').onclick=toggleSound;
 function quickVehicles(){const grid=$('quick-vehicles');const k=lang+'-'+data.vehicle;if(grid.dataset.key===k)return;grid.dataset.key=k;grid.replaceChildren();vehicles.forEach((v,i)=>{let b=button(grid,'',async()=>{try{await JADSave.selectVehicle(i);updateMenu(true);cue('token')}catch(e){console.warn(e)}},'quick-car'+(data.vehicle===i?' selected':''));b.setAttribute('aria-pressed',String(data.vehicle===i));let img=add(b,'img');img.src='./vehicle-card-'+i+'-v300.webp';img.alt='';img.draggable=false;add(b,'b','',vehicleName(v));add(b,'small','',tr(['SUV','Pickup','Rally buggy'][i],['دفع رباعي','بيك أب','باغي رالي'][i]));});}
 function langApply(){document.documentElement.lang=lang;document.body.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('lang').textContent=lang==='ar'?'EN':'عربي'}
 function showWarning(){const s=JADSave.status();$('storage-warning').hidden=s.durable;$('storage-warning').textContent=tr('Storage unavailable: progress is held for this session only.','الحفظ غير متاح: التقدم لهذه الجلسة فقط.')}
-function updateMenu(rebuild=false){data=JADSave.get();lang=data.lang;quality=data.quality;langApply();syncSound();quickVehicles();let st=JADSave.stats(data),n=st.next;let l=config(n);$('continue-label').textContent=st.completed===60?tr('CAMPAIGN COMPLETE · REPLAY','اكتملت الحملة · أعد اللعب'):tr('NEXT STAGE','المرحلة التالية');$('continue-name').textContent=pad(n)+' · '+stageName(l);$('continue-info').textContent=vehicleName(vehicles[data.vehicle])+' · '+worldName(l.theme);$('location').textContent=worldName(l.theme).toUpperCase()+' · '+tr('JORDAN','الأردن');$('stage-number').textContent=pad(n);$('stage-progress').textContent=st.completed+'/60';$('star-count').textContent=st.stars;$('coin-count').textContent=st.coins;showWarning();if(mode==='menu'&&(rebuild||level.id!==n||p.vehicle!==data.vehicle)){level=l;p=state(level,data.vehicle,data.tune);JADRenderer.load(level,quality);$('weather').className=level.weather;JADRenderer.resetCamera()}}
+function continueStage(){return data.checkpoint&&JADSave.allowed(data,data.checkpoint.stage)?data.checkpoint.stage:JADSave.stats(data).next}
+function quickStart(){data=JADSave.get();const id=continueStage();start(id,data.checkpoint?.stage===id)}
+function updateMenu(rebuild=false){data=JADSave.get();lang=data.lang;quality=data.quality;langApply();syncSound();quickVehicles();let st=JADSave.stats(data),n=continueStage();let l=config(n),saved=data.checkpoint?.stage===n,cpNo=saved?l.cps.indexOf(data.checkpoint.cp)+1:0;$('continue-label').textContent=saved?tr('RESUME CHECKPOINT ','تابع نقطة الحفظ ')+cpNo:st.completed===60?tr('CAMPAIGN COMPLETE · REPLAY','اكتملت الحملة · أعد اللعب'):tr('NEXT STAGE','المرحلة التالية');$('continue-name').textContent=pad(n)+' · '+stageName(l);$('continue-info').textContent=vehicleName(vehicles[data.vehicle])+' · '+worldName(l.theme);$('start').textContent=saved?tr('Continue · CP ','متابعة · نقطة حفظ ')+cpNo:tr('Play Now','العب الآن');$('location').textContent=worldName(l.theme).toUpperCase()+' · '+tr('JORDAN','الأردن');$('stage-number').textContent=pad(n);$('stage-progress').textContent=st.completed+'/60';$('star-count').textContent=st.stars;$('coin-count').textContent=st.coins;showWarning();if(mode==='menu'&&(rebuild||level.id!==n||p.vehicle!==data.vehicle)){level=l;p=state(level,data.vehicle,data.tune);JADRenderer.load(level,quality);$('weather').className=level.weather;JADRenderer.resetCamera()}}
 JADSave.subscribe(d=>{data=d;if(mode==='menu'&&ready)updateMenu(false)});
 let returnFocus=null,closeAction=null,dialogKey='';
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
@@ -899,14 +930,14 @@ function info(title,lines){modal(title,box=>{for(const s of lines)add(box,'p',''
 $('how').onclick=()=>info(tr('How to play','طريقة اللعب'),[
  tr('Mobile: AUTO drives forward automatically. Touch the left or right side of the road, or hold the arrow buttons, to steer. Hold BRAKE to slow down. Switch AUTO off for manual DRIVE. Keyboard: W / ↑, A/D, S / ↓; R resets.','على الجوال: القيادة التلقائية تشغّل السيارة وتسرّع مباشرة. المس يسار أو يمين الطريق أو اضغط الأسهم للتوجيه. اضغط الفرامل للإبطاء. أوقف الوضع التلقائي للتحكم بدواسة البنزين يدوياً. لوحة المفاتيح: W / ↑ و A/D و S / ↓ و R للإعادة.'),
  tr('Cross the finish before time expires to unlock the next stage. Collect all gold and pass the required gates for bonus stars. A mine or collision returns you to the last checkpoint, restoring its gold, gates and timer.','اعبر خط النهاية قبل انتهاء الوقت لفتح المرحلة التالية. اجمع كل الذهب واعبر البوابات المطلوبة للنجوم الإضافية. عند الاصطدام أو اللغم تعود لآخر نقطة حفظ مع الذهب والبوابات والوقت عندها.'),
- tr('The route preview shows the next three objects: gold and gate arrows point toward them, red warnings point to the safer side. If you miss gold, hold BRAKE to reverse or retry the checkpoint. Every reached checkpoint saves progress.','يعرض دليل المسار العناصر الثلاثة القادمة: أسهم الذهب والبوابات باتجاهها، والتحذير الأحمر باتجاه الجانب الأكثر أماناً. إذا فاتك الذهب اضغط الفرامل للرجوع أو أعد من نقطة الحفظ السابقة. تُحفظ كل نقطة تقدم تصل إليها.'),
+ tr('The route preview shows the next three objects: gold and gate arrows point toward them, red warnings point to the safer side. If you miss gold, hold BRAKE to reverse or retry the checkpoint. Every reached checkpoint saves progress. Close the game and use Continue to return to it.','يعرض دليل المسار العناصر الثلاثة القادمة: أسهم الذهب والبوابات باتجاهها، والتحذير الأحمر باتجاه الجانب الأكثر أماناً. إذا فاتك الذهب اضغط الفرامل للرجوع أو أعد من نقطة الحفظ السابقة. تُحفظ كل نقطة تقدم تصل إليها، ويمكنك إغلاق اللعبة ثم المتابعة من تلك النقطة.'),
  tr('Road signs: drive THROUGH the blue GATE; the green CHECKPOINT saves your progress; steer AROUND red-and-white barricades.','إشارات الطريق: اعبر البوابة الزرقاء، نقطة الحفظ الخضراء تحفظ تقدمك، وتجنب الحاجز الأحمر والأبيض.'),
  tr('Finish in time: one star. All gold and required gates: two stars. Complete all goals without a crash or retry: three stars. Every successful finish advances automatically after saving.','النهاية ضمن الوقت: نجمة. كل الذهب والبوابات المطلوبة: نجمتان. تحقيق الأهداف دون اصطدام أو إعادة: ثلاث نجوم. كل فوز ينقلك تلقائياً بعد حفظ النتيجة.'),
  tr('Six challenge sectors per stage. Finish in time to unlock the next. Replay to improve your stars and gold. All stages can be completed with Explorer; garage tuning only changes steering response.','ستة قطاعات تحدٍ في كل مرحلة، أنه المسار ضمن الوقت لتفتح التالية. أعد اللعب لتحسين النجوم والذهب. يمكن إكمال جميع المراحل بسيارة إكسبلورر؛ التعديلات تغير استجابة التوجيه فقط.')
 ]);
 $('about').onclick=()=>modal(tr('About & Legal','حول اللعبة والخصوصية'),box=>{
  add(box,'p','',tr('Jordan Adventure Drive is an original fictional off-road adventure inspired by Jordan. 60 stages across Wadi Rum, Petra, Ajloun, the Dead Sea, Karak and Aqaba. The routes and monuments are stylized, not real driving directions.','لعبة قيادة خيالية أصلية مستوحاة من الأردن. 60 مرحلة في وادي رم والبتراء وعجلون والبحر الميت والكرك والعقبة. المسارات والمعالم تمثيل فني وليست إرشادات قيادة حقيقية.'));
- add(box,'p','',tr('Privacy: no accounts, ads, analytics, paid purchases or external gameplay services. Progress and preferences are kept in this browser (IndexedDB, localStorage or session memory). Clearing site data or browser privacy policies can remove them. No cross-device synchronization. GitHub Pages hosts the site.','الخصوصية: لا حسابات أو إعلانات أو تحليلات أو مدفوعات أو خدمات خارجية للعب. يُحفظ التقدم والإعدادات في المتصفح عبر IndexedDB أو localStorage أو ذاكرة الجلسة. قد تحذف إعدادات الخصوصية أو مسح البيانات التقدم. لا مزامنة بين الأجهزة. تستضيف GitHub Pages الموقع.'));
+ add(box,'p','',tr('Privacy: no accounts, ads, analytics, paid purchases or external gameplay services. Progress and preferences are kept in this browser (IndexedDB, localStorage or session memory). Clearing site data or browser privacy policies can remove them. No cross-device synchronization. GitHub Pages hosts the site.','الخصوصية: لا حسابات أو إعلانات أو تحليلات أو مدفوعات أو خدمات خارجية للعب. يُحفظ التقدم والإعدادات في المتصفح عبر IndexedDB أو localStorage أو ذاكرة الجلسة. قد تحذف إعدادات الخصوصية أو مسح البيانات التقدم. لا مزامنة تلقائية بين الأجهزة؛ يمكنك تصدير واستيراد نسخة تقدم محلية. تستضيف GitHub Pages الموقع.'));
  add(box,'p','',tr('Original vehicle artwork and game sound effects. © 2026 Mohammed Al-Oqleh. Do not attempt these fictional obstacles in real life.','رسومات المركبات ومؤثرات اللعبة الصوتية أصلية. © 2026 محمد العقلة. لا تحاول تنفيذ العقبات الخيالية في الواقع.'));
  let a=add(box,'a','',tr('Designed by Mohammed Al-Oqleh','تصميم محمد العقلة'));a.href='https://moqleh.github.io/mohammed-al-oqleh-official/';
 },[[tr('Back','رجوع'),hideModal]]);
@@ -915,7 +946,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  add(box,'p','',tr(worlds[w].subtitle,worlds[w].arabic));const grid=add(box,'div','level-grid');
  for(let id=w*10+1;id<=w*10+10;id++){const l=config(id),r=data.stages[id],ok=JADSave.allowed(data,id),b=button(grid,'',()=>stageDetails(id),'level-card'+(id===st.next?' next':''),!ok);add(b,'b','',pad(id));add(b,'span','',stageName(l));add(b,'em','',ok?'★'.repeat(r?.stars||0)+'☆'.repeat(3-(r?.stars||0)):tr('Locked','مقفل'));if(r)add(b,'span','',r.best<60?tr('Earlier record','سجل سابق'):fmt(r.best))}
  },[[tr('Back','رجوع'),hideModal,true]],{wide:true,key:'worlds'})}
- function stageDetails(id){const l=config(id),r=data.stages[id];modal(pad(id)+' · '+stageName(l),box=>{add(box,'p','',worldName(l.theme)+' · '+tr('Par time: ','الزمن المستهدف: ')+fmt(l.par));for(let f of l.flags.filter(x=>mechanics[x]))add(box,'p','',tr(...mechanics[f]));if(l.deadline)add(box,'p','',tr('Deadline: ','الوقت المحدد: ')+fmt(l.deadline));add(box,'p','',tr('Avoid mines · checkpoints available','تجنب الألغام · نقاط حفظ متاحة'));add(box,'p','',tr('Bonus gold: ','الذهب الإضافي: ')+l.requiredTokens+'/'+l.tokens.length+' · '+tr('both sides','من الجهتين')+(l.requiredGates?' · '+tr('Gates: ','البوابات: ')+l.requiredGates+'/'+l.gates.length:''));if(r)add(box,'p','',tr('Best: ','الأفضل: ')+(r.best<60?tr('Earlier route','المسار السابق'):fmt(r.best))+' · '+'★'.repeat(r.stars))},[[tr('Play','العب'),()=>start(id)],[tr('Worlds','العوالم'),()=>worldMenu(l.world),true]],{close:()=>worldMenu(l.world),key:'stage'})}
+ function stageDetails(id){const l=config(id),r=data.stages[id];modal(pad(id)+' · '+stageName(l),box=>{add(box,'p','',worldName(l.theme)+' · '+tr('Par time: ','الزمن المستهدف: ')+fmt(l.par));for(let f of l.flags.filter(x=>mechanics[x]))add(box,'p','',tr(...mechanics[f]));if(l.deadline)add(box,'p','',tr('Deadline: ','الوقت المحدد: ')+fmt(l.deadline));add(box,'p','',tr('Avoid mines · checkpoints available','تجنب الألغام · نقاط حفظ متاحة'));add(box,'p','',tr('Bonus gold: ','الذهب الإضافي: ')+l.requiredTokens+'/'+l.tokens.length+' · '+tr('both sides','من الجهتين')+(l.requiredGates?' · '+tr('Gates: ','البوابات: ')+l.requiredGates+'/'+l.gates.length:''));if(r)add(box,'p','',tr('Best: ','الأفضل: ')+(r.best<60?tr('Earlier route','المسار السابق'):fmt(r.best))+' · '+'★'.repeat(r.stars));if(data.checkpoint?.stage===id)add(box,'p','notice',tr('Saved checkpoint ','نقطة حفظ محفوظة ')+(l.cps.indexOf(data.checkpoint.cp)+1));},[...(data.checkpoint?.stage===id?[[tr('Continue checkpoint','متابعة نقطة الحفظ'),()=>start(id,true)],[tr('Restart stage','إعادة المرحلة من البداية'),()=>start(id),true]]:[[tr('Play','العب'),()=>start(id)]]),[tr('Worlds','العوالم'),()=>worldMenu(l.world),true]],{close:()=>worldMenu(l.world),key:'stage'})}
  $('worlds').onclick=()=>worldMenu(Math.floor((JADSave.stats(data).next-1)/10));
  const tuneNames=['Standard','Firm','Precision'],tuneAr=['قياسي','ثابت','دقيق'];
  let garageBusy=false;
@@ -962,7 +993,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
    });
    add(box,'p','result-rule',tr('Response changes how quickly the car reacts to steering; maximum speed is unchanged. All three cars are free.','الاستجابة تغيّر سرعة تجاوب السيارة مع التوجيه؛ السرعة القصوى ثابتة. المركبات الثلاث مجانية.'));
    if(!JADSave.status().durable)add(box,'p','notice',tr('Storage unavailable · session-only progress.','الحفظ غير متاح · التقدم لهذه الجلسة فقط.'));
-  },[[tr('PLAY NOW · Level ','العب الآن · مرحلة ')+pad(JADSave.stats(data).next),()=>start(JADSave.stats(JADSave.get()).next)],[tr('Back','رجوع'),hideModal,true]],{wide:true,key:'garage'});
+  },[[tr(data.checkpoint?'CONTINUE · Level ':'PLAY NOW · Level ',data.checkpoint?'متابعة · مرحلة ':'العب الآن · مرحلة ')+pad(continueStage()),quickStart],[tr('Back','رجوع'),hideModal,true]],{wide:true,key:'garage'});
   $('dialog').classList.add('garage-dialog');updateGaragePreview()
  }
  function buyItem(kind,i,name,cost){
@@ -989,11 +1020,24 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  row=add(box,'div','settings-row');add(row,'span','',tr('Graphics quality','جودة الرسومات'));let sel=add(row,'select');sel.setAttribute('aria-label',tr('Graphics quality','جودة الرسومات'));for(let [v,e,a] of [['auto','Auto','تلقائي'],['low','Low','منخفض'],['high','High','مرتفع']]){let o=add(sel,'option','',tr(e,a));o.value=v}sel.value=data.quality;sel.onchange=async()=>{await JADSave.prefs({quality:sel.value});updateMenu(true);settingsMenu()};
  add(box,'p','result-rule',JADRenderer.renderer+' · '+tr('Storage: ','الحفظ: ')+JADSave.status().backend);
  row=add(box,'div','settings-row');add(row,'span','',tr('Device diagnostics','تشخيص الجهاز'));button(row,tr('View','عرض'),diagnosticsMenu);
+ row=add(box,'div','settings-row');add(row,'span','',tr('Progress backup','نسخة احتياطية للتقدم'));button(row,tr('Export','تصدير'),exportProgress);button(row,tr('Import','استيراد'),()=>importProgress(box));
+ add(box,'p','result-rule',tr('Backups are local files. Import merges completed stages and purchased items without erasing your current progress.','النسخ الاحتياطية ملفات محلية. الاستيراد يدمج المراحل المكتملة والمشتريات دون مسح تقدمك الحالي.'));
  },[[tr('Back','رجوع'),hideModal,true]],{key:'settings'})}
+ function exportProgress(){
+  const blob=new Blob([JSON.stringify(JADSave.backup(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Adventure-Drive-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ }
+ function importProgress(box){
+  const input=add(box,'input');input.type='file';input.accept='.json,application/json';input.hidden=true;
+  input.onchange=async()=>{const file=input.files?.[0];input.remove();if(!file)return;
+   try{if(file.size>2000000)throw Error('size');const doc=JSON.parse(await file.text());if(doc.game!=='Jordan Adventure Drive'||doc.schema!==1||doc.data?.version!==1||!doc.data.stages||typeof doc.data.stages!=='object')throw Error('format');
+    modal(tr('Restore progress backup','استعادة نسخة التقدم'),tr('Merge this backup with your current progress? It will not erase completed levels or existing purchases.','دمج هذه النسخة مع تقدمك الحالي؟ لن تُحذف المراحل المكتملة أو المشتريات الحالية.'),[[tr('Merge backup','دمج النسخة'),async()=>{try{const r=await JADSave.restoreBackup(doc);data=r.state;updateMenu(true);info(tr('Backup imported','تم استيراد النسخة'),[tr('Completed stages: ','المراحل المكتملة: ')+JADSave.stats(data).completed+'/60',r.durable?tr('Progress saved.','تم حفظ التقدم.'):tr('Session only.','لهذه الجلسة فقط.')])}catch(e){info(tr('Import failed','تعذر الاستيراد'),[tr('Invalid backup or unavailable storage.','نسخة غير صالحة أو حفظ غير متاح.')])}}],[tr('Cancel','إلغاء'),settingsMenu,true]],{close:settingsMenu})
+   }catch(e){info(tr('Import failed','تعذر الاستيراد'),[tr('Choose a valid Jordan Adventure Drive backup JSON file.','اختر ملف JSON احتياطياً صالحاً للعبة.')])}
+  };input.click();
+ }
  $('settings').onclick=settingsMenu;
  async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
  $('lang').onclick=toggleLang;
- function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.5.5',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.5.6',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
  function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
  function updateAuto(){const b=$('auto-drive');b.textContent=autoDrive?tr('AUTO ON','تلقائي ✓'):tr('AUTO OFF','يدوي');b.setAttribute('aria-pressed',String(autoDrive));b.setAttribute('aria-label',tr('Automatic accelerator','التسارع التلقائي'));$('hud').classList.toggle('auto-running',autoDrive);$('drive-help').textContent=autoDrive?tr('Touch either side to steer · Brake to slow','المس يمين أو يسار الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه');}
  $('auto-drive').onclick=()=>{autoOverride=true;autoDrive=!autoDrive;updateAuto();markInput()};
@@ -1025,12 +1069,12 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  addEventListener('keyup',e=>{let k=km[e.key.toLowerCase()];if(k){keyboard.delete(k);syncKey(k);markInput()}});addEventListener('blur',()=>{clearInput();if(mode==='play')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(mode==='play')pause();else if(transitionTimer&&dialogKey!=='perfect')cancelTransition()}});
  const noticeMap={jump:['Build speed for the jump!','تسارع قبل القفزة!'],fall:['Off the trail','خارج المسار'],rail:['Keep inside the bridge rails','ابقَ داخل حواجز الجسر'],wall:['Stay inside the canyon lane','ابقَ داخل الممر'],hit:['Collision · slow down','اصطدام · خفف السرعة'],gate:['Gate passed','تم عبور البوابة'],token:['Gold collected','تم جمع الذهب'],checkpoint:['Checkpoint saved ✓','تم حفظ نقطة التقدم ✓'],'checkpoint-blocked':['Checkpoint not saved · recover missed goals','نقطة الحفظ غير مفعلة · استرجع الأهداف الناقصة']};
  function say(en,ar,t=2.1){$('hint').textContent=tr(en,ar);$('hint').classList.add('show');noticeTime=t}
- function start(id=JADSave.stats(data).next){data=JADSave.get();if(!Number.isInteger(id)||id<1||id>60||!ready||lost||!JADRenderer.available||!JADSave.allowed(data,id))return;try{unlockSound();JADAudio.cue('ignition')}catch(e){console.warn('Audio:',e)};clearTransition();session++;mode='play';let next=config(id);if(level.id!==id||quality!==data.quality){level=next;JADRenderer.load(level,data.quality)}else level=next;quality=data.quality;p=state(level,data.vehicle,data.tune);runTrace=[];inputTimes=[];firstFrameMs=null;inputMark=0;startMark=performance.now();acc=0;lastFrame=performance.now();lastNotice='';missedNotice=-1;lastGuide='';lastSector=1;clearInput();hideModal();document.body.classList.add('playing');$('menu').hidden=true;$('hud').hidden=false;$('weather').className=level.weather;JADRenderer.resetCamera();updateAuto();say('Finish in time · '+level.requiredTokens+' bonus gold · '+fmt(level.deadline),'أنهِ ضمن الوقت · '+level.requiredTokens+' ذهب إضافي · '+fmt(level.deadline),3.4);updateHUD()}
- $('start').onclick=()=>start();$('pause').onclick=pause;$('reset').onclick=restore;
+ function start(id=continueStage(),useSaved=false){data=JADSave.get();if(!Number.isInteger(id)||id<1||id>60||!ready||lost||!JADRenderer.available||!JADSave.allowed(data,id))return;try{unlockSound();JADAudio.cue('ignition')}catch(e){console.warn('Audio:',e)};clearTransition();session++;mode='play';let next=config(id);if(level.id!==id||quality!==data.quality){level=next;JADRenderer.load(level,data.quality)}else level=next;quality=data.quality;p=state(level,data.vehicle,data.tune);const saved=useSaved&&data.checkpoint?.stage===id?data.checkpoint:null;if(saved){p.cp=saved.cp;p.cpTime=saved.time;p.cpTokens=saved.tokens.slice();p.cpGates=saved.gates.slice();p.hits=saved.hits;p.resets=saved.resets;JAD.restoreCheckpoint(level,p)}else if(data.checkpoint?.stage===id)JADSave.clearCheckpoint(id).catch(console.warn);raceStarted=autoDrive;runTrace=[];inputTimes=[];firstFrameMs=null;inputMark=0;startMark=performance.now();acc=0;lastFrame=performance.now();lastNotice='';missedNotice=-1;lastGuide='';lastSector=saved?Math.max(1,Math.min(6,1+Math.floor(p.s/level.end*6))):1;clearInput();hideModal();document.body.classList.add('playing');$('menu').hidden=true;$('hud').hidden=false;$('weather').className=level.weather;JADRenderer.resetCamera();updateAuto();if(saved)say('Checkpoint restored ✓','تمت استعادة نقطة الحفظ ✓',3.4);else say('Finish in time · '+level.requiredTokens+' bonus gold · '+fmt(level.deadline),'أنهِ ضمن الوقت · '+level.requiredTokens+' ذهب إضافي · '+fmt(level.deadline),3.4);updateHUD()}
+ $('start').onclick=quickStart;$('pause').onclick=pause;$('reset').onclick=restore;
  function restore(){if(mode!=='play')return;resumeCheckpoint()}
  function resumeCheckpoint(){
   if(!['play','finish','crash','pause'].includes(mode))return;
-  clearTransition();session++;JAD.restoreCheckpoint(level,p);clearInput();hideModal();mode='play';
+  clearTransition();session++;JAD.restoreCheckpoint(level,p);clearInput();hideModal();mode='play';raceStarted=autoDrive;
   lastFrame=performance.now();acc=0;inputMark=0;lastGuide='';missedNotice=-1;lastNotice='';lastSector=Math.max(1,Math.min(6,1+Math.floor(p.s/level.end*6)));
   JADRenderer.resetCamera();unlockSound();cue('ignition');updateAuto();updateHUD();
   say(p.cp>4?'Checkpoint restored ✓':'Start restored','تمت العودة لنقطة الحفظ ✓',2.3);
@@ -1059,19 +1103,18 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  const targets=[...level.tokens.map((o,i)=>({...o,kind:'gold',collected:p.tokens[i]})),...level.gates.map((o,i)=>({...o,kind:'gate',collected:p.gates[i]}))].filter(o=>!o.collected&&o.s>=p.s-1).sort((a,b)=>a.s-b.s);
  const target=targets[0];let objective;
  const cpAhead=level.cps.find(s=>s>p.cp&&s>=p.s-1&&s-p.s<=28);
- const missed=level.tokens.findIndex((o,i)=>!p.tokens[i]&&p.s>o.s+2.2);
- if(missed>=0&&missed!==missedNotice){missedNotice=missed;say('Gold missed! Brake to reverse or retry checkpoint.','فاتك الذهب! اضغط الفرامل للرجوع أو أعد من نقطة الحفظ.',2.8)}
+ const missed=level.tokens.findIndex((o,i)=>!p.tokens[i]&&p.s>o.s+2.2&&p.s-o.s<18&&o.s>=p.cp);
+ if(missed>=0&&missed!==missedNotice){missedNotice=missed;say('Bonus gold missed · continue or reverse.','فاتك ذهب إضافي · تابع أو ارجع بالفرامل.',2.8)}
  if(missed<0)missedNotice=-1;
- $('drive-help').textContent=missed>=0?tr('Gold behind · hold BRAKE to reverse','ذهب خلفك · اضغط الفرامل للرجوع'):p.time<8?(autoDrive?tr('Touch either side to steer · Brake to slow','المس جانبي الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه')):'';
+ $('drive-help').textContent=missed>=0?tr('Optional gold behind · continue or reverse','ذهب اختياري خلفك · تابع أو ارجع'):p.time<8?(autoDrive?tr('Touch either side to steer · Brake to slow','المس جانبي الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه')):'';
  $('drive-help').classList.toggle('missed',missed>=0);$('drive-help').classList.toggle('quiet-help',missed<0&&p.time>=8);
  updateGuide();
  if(mine){let off=JAD.obstacleOff(mine,p.time),safe=off>.05?'←':off<-.05?'→':p.x-level.C(p.s)<0?'←':'→';objective=tr('⚠ MINE ','⚠ لغم ')+safe+' '+Math.max(0,Math.round(mine.s-p.s))+' m'}
  else if(next)objective=next.type==='gap'?tr('Jump ahead','قفزة أمامك'):next.type==='platform'?tr('Moving platform','منصة متحركة'):next.type==='water'?tr('Shallow water','مياه ضحلة'):tr('Cross the bridge','اعبر الجسر');
  else if(hazard)objective=tr('Avoid obstacle!','تجنب العقبة!');
  else if(cpAhead!==undefined)objective=tr('✓ CHECKPOINT ','✓ نقطة حفظ ')+(level.cps.indexOf(cpAhead)+1)+' · '+Math.max(0,Math.round(cpAhead-p.s))+' m';
- else if(missed>=0)objective=tr('Gold behind ↓','ذهب خلفك ↓')+' '+Math.round(p.s-level.tokens[missed].s)+' m';
  else if(target){let d=target.off-(p.x-level.C(p.s)),arrow=d<-.45?'←':d>.45?'→':'↑';objective=(target.kind==='gold'?tr('Gold','ذهب'):tr('Gate','بوابة'))+' '+arrow+' '+Math.max(0,Math.round(target.s-p.s))+' m'}
- else objective=tr('FINISH ','النهاية ')+Math.max(0,Math.round(level.end-p.s))+' m';
+ else objective=p.s>=level.end&&Math.abs(p.x-level.C(p.s))>level.road?tr('Steer through FINISH','وجّه السيارة عبر النهاية'):tr('FINISH ','النهاية ')+Math.max(0,Math.round(level.end-p.s))+' m';
  $('objective').textContent=objective;$('objective').classList.toggle('mine-alert',!!mine);$('objective').classList.toggle('missed-alert',missed>=0&&!mine);
  let extra=$('extra-metric');extra.hidden=!(level.deadline||level.has('cargo'));if(level.deadline){$('extra-label').textContent=tr('LEFT','المتبقي');$('extra-value').textContent=fmt(Math.max(0,Math.ceil(level.deadline-p.time)));$('extra-value').classList.toggle('urgent',level.deadline-p.time<=20)}else if(level.has('cargo')){$('extra-label').textContent=tr('CARGO','الحمولة');$('extra-value').textContent=Math.max(0,100-Math.round(p.damage))+'%'}
  }
@@ -1109,7 +1152,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  }
  function crashResult(){if(mode!=='crash')return;recoveryResult('mine',true)}
  function frame(t){requestAnimationFrame(frame);let raw=t-lastFrame;lastFrame=t;let dt=clamp(raw/1000,0,.25);
- if(mode==='play'){if(raw>0&&runTrace.length<18000)runTrace.push(raw);if(noticeTime>0){noticeTime-=dt;if(noticeTime<=0)$('hint').classList.remove('show')}acc=Math.min(acc+dt,.25);while(acc>=1/120&&mode==='play'){let old=p.resets,oldAir=p.air;step(level,p,driveInput(),1/120);if(oldAir&&!p.air&&p.resets===old)cue('landing');acc-=1/120;if(p.resets>old){JADRenderer.resetCamera();clearInput()}if(p.notice){let n=noticeMap[p.notice];if(n)say(...n);if(p.notice==='token'||p.notice==='gate')cue('token');if(['hit','wall','rail','fall'].includes(p.notice))cue('impact');p.notice=''}if(p.done||p.failed){finish();break}}try{if(mode==='play')JADAudio.update(p,driveInput(),dt)}catch(e){console.warn('Audio:',e);JADAudio.stop()};metricsTimer+=dt;if(metricsTimer>.065){updateHUD();metricsTimer=0}}
+ if(mode==='play'){if(!raceStarted&&(driveInput().gas||driveInput().brake))raceStarted=true;if(raw>0&&runTrace.length<18000)runTrace.push(raw);if(noticeTime>0){noticeTime-=dt;if(noticeTime<=0)$('hint').classList.remove('show')}acc=raceStarted?Math.min(acc+dt,.25):0;while(acc>=1/120&&mode==='play'){let old=p.resets,oldAir=p.air;step(level,p,driveInput(),1/120);if(oldAir&&!p.air&&p.resets===old)cue('landing');acc-=1/120;if(p.resets>old){JADRenderer.resetCamera();clearInput()}if(p.notice){let n=noticeMap[p.notice];if(n)say(...n);if(p.notice==='token'||p.notice==='gate')cue('token');if(p.notice==='checkpoint'){cue('token');JADSave.noteCheckpoint(level.id,p).catch(e=>console.warn('Checkpoint storage:',e))}if(['hit','wall','rail','fall'].includes(p.notice))cue('impact');p.notice=''}if(p.done||p.failed){finish();break}}try{if(mode==='play')JADAudio.update(p,driveInput(),dt)}catch(e){console.warn('Audio:',e);JADAudio.stop()};metricsTimer+=dt;if(metricsTimer>.065){updateHUD();metricsTimer=0}}
  if(mode==='crash'){p.blastAge+=Math.min(.2,Math.max(0,raw/1000));if(p.blastAge>=1.25)crashResult()}
  if(dialogKey==='garage'||dialogKey==='garage-purchase')updateGaragePreview();
  if(mode==='play'||mode==='crash'||mode==='menu'||firstFrameMs===null&&mode==='finish'){try{JADRenderer.render(level,p,mode,dt,data.paint,t/1000)}catch(e){console.error('Render:',e);if(mode==='play'){pause();say('Drawing error. Resume or restart.','خطأ في العرض، تابع أو أعد التشغيل.')}return};if(mode==='play'&&startMark){if(firstFrameMs===null)firstFrameMs=performance.now()-startMark;if(inputMark){inputTimes.push(performance.now()-inputMark);inputMark=0}}}
