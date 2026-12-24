@@ -132,7 +132,7 @@ def export(i):
  print('VEHICLE',i,'triangles',len(buf)//36,flush=True)
  return base64.b64encode(buf).decode()
 def setup():
- s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=28;s.cycles.use_denoising=False;s.cycles.max_bounces=4;s.render.film_transparent=True;s.render.resolution_x=560;s.render.resolution_y=560;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';s.render.threads_mode='FIXED';s.render.threads=6
+ s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=96;s.cycles.use_denoising=False;s.cycles.max_bounces=4;s.render.film_transparent=True;s.render.resolution_x=720;s.render.resolution_y=720;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';s.render.threads_mode='FIXED';s.render.threads=6
  s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';world=s.world or bpy.data.worlds.new('Studio');s.world=world;world.use_nodes=True;world.node_tree.nodes.get('Background').inputs[0].default_value=(.56,.68,.81,1);world.node_tree.nodes.get('Background').inputs[1].default_value=.6
  for loc,energy,size in [((-4,-4,6),1150,5),((4,1,5),850,5),((0,5,3),600,4)]:
   bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.data.energy=energy;o.data.shape='DISK';o.data.size=size;o.rotation_euler=(Vector((0,0,1))-o.location).to_track_quat('-Z','Y').to_euler()

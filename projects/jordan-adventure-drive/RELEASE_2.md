@@ -6,3 +6,5 @@
 - Previous 60-stage progress, reward ledger, localization and scoped offline cache retained.
 - Simulation: 180/180 clean completions, original save test passed. Physical Android/iOS GPU, playback and performance not certified.
 - Graphics remain stylized original 3D game models, not photorealistic AAA assets.
+
+2.1 visual refinement: original photographic-style terrain atlas with four texture materials, Canvas terrain pattern overlay and WebGL world-coordinate material sampling, more irregular sandstone formations, softer contact shadow and 720px higher-sample vehicle assets. No change to level physics.
