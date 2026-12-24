@@ -143,8 +143,9 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="auto-drive" aria-pressed="false" aria-label="Automatic accelerator">AUTO OFF</button><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small id="token-label">ALL GOLD</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="missionbar" aria-label="Challenge goals"><span id="mission-sector">Sector 1/6</span><span id="mission-gold">L ○ · R ○</span><span id="mission-gates" hidden>Gates 0/2</span><span id="mission-hits">CLEAN RUN</span><span id="mission-resets" hidden>Resets 0/3</span></div><div id="hint" role="status" aria-live="polite"></div><div id="drive-help" role="status">Hold DRIVE · touch arrows to steer</div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Restart stage">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.3.0</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.4.0</span></div></footer>
 </main>
+
 
 
 
@@ -334,6 +335,8 @@ const JADRenderer=(()=>{
  const valid=im=>im&&im.complete&&im.naturalWidth>0;
  const colors=a=>'rgb('+a.map(v=>Math.round(v*255)).join(',')+')';
  const tint=(a,f)=>colors(a.map(v=>clamp(v*f,0,1)));
+ const smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
+ const seamByWorld=[.475,.505,.485,.505,.495,.505];
  const ell=(x,y,rx,ry,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,Math.PI*2);ctx.fill();draws++};
  const rect=(x,y,w,h,c)=>{if(w<=0||h<=0)return;ctx.fillStyle=c;ctx.fillRect(x,y,w,h);draws++};
  const poly=(pts,c)=>{if(pts.some(v=>!Number.isFinite(v)))return;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1]);ctx.closePath();ctx.fill();draws++;triangles+=Math.max(1,pts.length/2-2)};
@@ -364,38 +367,52 @@ const JADRenderer=(()=>{
  }
  function camera(l,p,mode,dt){
   let portrait=W/H<.87,menu=mode==='menu',rtl=document.body.dir==='rtl';
-  const shift=menu&&!portrait?(rtl?-.19:.19)*W:0;
-  const desired={x:p.x,y:p.y+2.52,s:p.s-6.0,hz:H*(portrait?.40:.41),f:H*(portrait?.80:.82),cx:W/2+shift};
+  const shift=menu&&!portrait?(rtl?-.19:.19)*W:0,seam=seamByWorld[l.world]||.49;
+  // A shared photographic ground plane and camera vanishing point; keep the
+  // tyre contact point at ~74% of the viewport on both phones and desktop.
+  const back=6.8,f=H*.79,vertical=(.743-seam)*back/.79;
+  const desired={x:p.x,y:p.y+vertical,s:p.s-back,hz:H*seam,f,cx:W/2+shift};
   if(!cam||menu||Math.abs(desired.s-cam.s)>6)cam=desired;else{let k=clamp(dt*12,.08,.70);for(let key of ['x','y','hz','f','cx'])cam[key]=mix(cam[key],desired[key],k);cam.s=desired.s}
   return portrait
  }
  function point(s,x,y){let z=Math.max(.74,s-cam.s),a=cam.f/z;return [clamp(cam.cx+(x-cam.x)*a,-W*6,W*7),clamp(cam.hz+(cam.y-y)*a,-H*6,H*7),a,z]}
- // Keep far road geometry below the photographed skyline.
- // Ground anchors, not screen-relative coordinates, position every road object.
- function groundPoint(s,x,y){let g=point(s,x,y);if(g[3]>22)g[1]=Math.max(g[1],H*.435);return g}
- function anchored(s,x,y){let g=groundPoint(s,x,y);return g[1]>=H*.445&&g[1]<H*1.45&&g[3]>1?g:null}
+ // All visible terrain samples project below the same land/sky seam.
+ // Crests flatten gently into the horizon instead of creating a sky ribbon.
+ function groundPoint(s,x,y){let g=point(s,x,y);g[1]=Math.max(g[1],cam.hz+H*.006);return g}
+ function anchored(s,x,y){let g=groundPoint(s,x,y);return g[1]>=cam.hz+H*.019&&g[1]<H*1.45&&g[3]>1?g:null}
  function drawBackdrop(l,p){
-  const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,l.theme.sky);grad.addColorStop(.43,l.theme.horizon);grad.addColorStop(.55,tint(l.theme.land,.85));grad.addColorStop(1,tint(l.theme.land,1.08));rect(0,0,W,H,grad);
+  const seam=cam.hz/H,bottom=seam+.066;
+  const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,l.theme.sky);grad.addColorStop(seam-.035,l.theme.horizon);grad.addColorStop(bottom,tint(l.theme.land,.96));grad.addColorStop(1,tint(l.theme.land,1.03));rect(0,0,W,H,grad);
   if(valid(bg)){let sw=bg.naturalWidth/2,sh=bg.naturalHeight/3;let sx=(l.world%2)*sw,sy=Math.floor(l.world/2)*sh;
-   // Wide artwork is a distant sky/landscape, never a pre-rendered road.
-   let dh=H*.66,aspect=W/dh,cutW=sw,cutH=sh;if(sw/sh>aspect)cutW=sh*aspect;else cutH=sw/aspect;
-   let pano=clamp((l.C(p.s+20)-p.x)*.005,-.09,.09);let offX=(sw-cutW)*(.5+pano);
-   ctx.drawImage(bg,sx+offX,sy+(sh-cutH)*.45,cutW,cutH,0,0,W,dh);draws++;
-   let fog=ctx.createLinearGradient(0,H*.49,0,H*.66);fog.addColorStop(0,'rgba(0,0,0,0)');fog.addColorStop(1,tint(l.theme.land,.97));rect(0,H*.49,W,H*.17,fog)
+   // Full-height photographic landscape, fixed to the simulated horizon.
+   // Never extend a road over the photograph's sky, cliffs or sea.
+   let dh=H*bottom,aspect=W/dh,cutW=sw,cutH=sh;if(sw/sh>aspect)cutW=sh*aspect;else cutH=sw/aspect;
+   let pano=clamp((l.C(p.s+20)-p.x)*.005,-.08,.08);let offX=(sw-cutW)*(.5+pano);
+   ctx.drawImage(bg,sx+offX,sy+(sh-cutH)*.6,cutW,cutH,0,0,W,dh);draws++;
+   const fadeStart=H*(seam-.046),fadeEnd=H*(bottom+.009),fog=ctx.createLinearGradient(0,fadeStart,0,fadeEnd);fog.addColorStop(0,'rgba(0,0,0,0)');fog.addColorStop(.58,colors(l.theme.land.map(v=>clamp(v*.98,0,1))).replace('rgb','rgba').replace(')',',0.60)'));fog.addColorStop(1,tint(l.theme.land,.96));rect(0,fadeStart,W,fadeEnd-fadeStart,fog)
   }
+ }
+ // The terrain atlas is projected in metres, not slid across the screen.
+ // Scale and phase change with depth, so nearby stones grow naturally.
+ function projectTexture(pattern,g0,g1,s0,s1){
+  if(!pattern?.setTransform||typeof DOMMatrix==='undefined')return;
+  const meters=3.8,ax=(g0[2]+g1[2])*.5,sx=clamp(ax*meters/256,.025,2.8),sy=clamp(Math.abs(g0[1]-g1[1])/Math.max(.15,s1-s0)*meters/256,.018,2.1);
+  const tx=cam.cx-(cam.x%meters)*256*sx,ty=g0[1]+(s0%meters)*256*sy;
+  try{pattern.setTransform(new DOMMatrix([sx,0,0,-sy,tx,ty]))}catch(_){}
  }
  function strip(l,p,s0,s1){
   const mid=(s0+s1)/2,z=mid-cam.s;const q=l.structures.find(o=>mid>=o.a&&mid<o.b);let c0=l.C(s0),c1=l.C(s1);
   let y0=l.base(s0),y1=l.base(s1),g0=groundPoint(s0,c0,y0),g1=groundPoint(s1,c1,y1);const near=g0[1],far=g1[1];
   // Continuous ground, then narrower rideable surface (elevation, bridges, water and ramps).
   const left0=groundPoint(s0,c0-l.road*2.5,y0),right0=groundPoint(s0,c0+l.road*2.5,y0),left1=groundPoint(s1,c1-l.road*2.5,y1),right1=groundPoint(s1,c1+l.road*2.5,y1);
-  let lit=.94+Math.sin(mid*.17)*.014,land=tint(l.theme.land,lit);
-  const tile=l.world===2?2:l.world===3?3:1, groundAlpha=valid(bg)?clamp((far/H-.435)/.19,0,1):1;
+  let grade=clamp((y1-y0)/Math.max(.15,s1-s0),-.4,.4),lit=.96+grade*.14+Math.sin(mid*.15)*.010,land=tint(l.theme.land,lit);
+  const tile=l.world===2||l.world===4?2:l.world===3||l.world===5?3:1,groundAlpha=valid(bg)?smooth(((near+far)*.5-cam.hz-H*.006)/(H*.14)):1;
   ctx.globalAlpha=groundAlpha;
   if(!q||q.type==='water'){poly([0,far,W,far,W,near,0,near],land)}
   else{poly([0,far,W,far,W,near,0,near],tint(l.theme.land,.48));poly([0,far,left1[0],far,left0[0],near,0,near],land);poly([right1[0],far,W,far,W,near,right0[0],near],land)}
-  if(tex[tile]&&quality!=='low'&&z<70&&(!q||q.type==='water')){ctx.globalAlpha=groundAlpha*clamp(.23+(near/H-.4)*.90,.23,.67);poly([0,far,W,far,W,near,0,near],tex[tile])}ctx.globalAlpha=1;
-  const roadAlpha=clamp((90-(mid-p.s))/36,0,1)*clamp((Math.max(near,far)/H-.43)/.045,0,1);if(roadAlpha<=.01)return;ctx.globalAlpha=roadAlpha;
+  if(tex[tile]&&quality!=='low'&&z<60&&(!q||q.type==='water')){projectTexture(tex[tile],g0,g1,s0,s1);ctx.globalAlpha=groundAlpha*.72*smooth((60-z)/35);poly([0,far,W,far,W,near,0,near],tex[tile])}ctx.globalAlpha=1;
+  // The path is completely transparent as it meets the photographic horizon.
+  const roadAlpha=smooth((86-(mid-p.s))/42)*smooth((Math.max(near,far)-cam.hz-H*.023)/(H*.095))*(valid(bg)?(.46+.54*groundAlpha):1);if(roadAlpha<=.01)return;ctx.globalAlpha=roadAlpha;
   const width=q?.type==='platform'?l.road*.77:q?.type==='water'?l.road*.78:l.road;
   const offset=q?.type==='platform'?platformOff(q,p.time):0;
   const r0=groundPoint(s0,c0+offset-width, q?.type==='gap'?y0:surface(l,s0+.003,c0+offset,p.time));
@@ -404,13 +421,18 @@ const JADRenderer=(()=>{
   const r3=groundPoint(s1,c1+offset-width, q?.type==='gap'?y1:surface(l,s1-.003,c1+offset,p.time));
   if(q?.type==='gap'){poly([r0[0],r0[1],r1[0],r1[1],r2[0],r2[1],r3[0],r3[1]],'#392920');ctx.globalAlpha=1;return}
   const zone=l.slow.find(o=>mid>=o.a&&mid<o.b),wood=q?.type==='bridge'||q?.type==='platform',wet=q?.type==='water';
-  let rc=wood?'#81634d':wet?'#6797a0':tint(l.theme.road,zone?.type==='grip'?.87:.96+Math.sin(mid*.42)*.025);
-  const pxy=[r0[0],r0[1],r1[0],r1[1],r2[0],r2[1],r3[0],r3[1]];poly(pxy,rc);
-  // One low-cost, clipped texture pass on the nearest road strips only.
-  if(tex[tile]&&!wood&&!wet&&quality!=='low'&&z<28){ctx.globalAlpha=.39*roadAlpha;poly(pxy,tex[tile]);ctx.globalAlpha=roadAlpha}
-  const w=Math.max(.8,Math.min(3.3,r0[2]*.035));line(r0[0],r0[1],r3[0],r3[1],w,wood?'#b09c79':'rgba(248,216,164,.61)');line(r1[0],r1[1],r2[0],r2[1],w,wood?'#b09c79':'rgba(248,216,164,.61)');
+  const roadColor=l.theme.road.map((v,i)=>mix(l.theme.land[i],v,.72));
+  let rc=wood?'#81634d':wet?'#6797a0':tint(roadColor,zone?.type==='grip'?.87:.99+grade*.12+Math.sin(mid*.42)*.016);
+  const pxy=[r0[0],r0[1],r1[0],r1[1],r2[0],r2[1],r3[0],r3[1]];
+  // Irregular, graded dirt shoulders blend road and ground; no white rails
+  // suggesting a suspended bridge on an open desert/forest route.
+  if(!wood&&!wet){let b0=.33+.08*Math.sin(s0*.6),b1=.33+.08*Math.sin(s1*.6),e0=groundPoint(s0,c0-width-b0,y0),e1=groundPoint(s0,c0+width+b0,y0),e2=groundPoint(s1,c1+width+b1,y1),e3=groundPoint(s1,c1-width-b1,y1);ctx.globalAlpha=roadAlpha*.53;poly([e0[0],e0[1],e1[0],e1[1],e2[0],e2[1],e3[0],e3[1]],tint(roadColor,.94));ctx.globalAlpha=roadAlpha}
+  poly(pxy,rc);
+  if(tex[tile]&&!wood&&!wet&&quality!=='low'&&z<50){projectTexture(tex[tile],g0,g1,s0,s1);ctx.globalAlpha=.47*roadAlpha*smooth((50-z)/30);poly(pxy,tex[tile]);ctx.globalAlpha=roadAlpha}
+  const w=Math.max(.7,Math.min(3.3,r0[2]*.035));
+  if(wood||wet){line(r0[0],r0[1],r3[0],r3[1],w,wood?'#b09c79':'rgba(211,227,219,.5)');line(r1[0],r1[1],r2[0],r2[1],w,wood?'#b09c79':'rgba(211,227,219,.5)')}
   if(wood){line(r0[0],r0[1],r1[0],r1[1],Math.max(1,r0[2]*.045),'#422c20');for(let k of [-1,1]){let a=groundPoint(s0,c0+offset+k*width,y0+.48),b=groundPoint(s1,c1+offset+k*width,y1+.48),g=groundPoint(s0,c0+offset+k*width,y0);line(g[0],g[1],a[0],a[1],w*1.6,'#463225');line(a[0],a[1],b[0],b[1],w*1.6,'#57412f')}}
-  else if(!wet){for(let k of [-1,1]){let a=groundPoint(s0,c0+k*.86,surface(l,s0+.002,c0,p.time)+.013),b=groundPoint(s1,c1+k*.86,surface(l,s1-.002,c1,p.time)+.013);line(a[0],a[1],b[0],b[1],Math.max(.5,r0[2]*.10),'rgba(72,45,31,.14)')}}
+  else if(!wet){for(let k of [-1,1]){let a=groundPoint(s0,c0+k*.86,surface(l,s0+.002,c0,p.time)+.013),b=groundPoint(s1,c1+k*.86,surface(l,s1-.002,c1,p.time)+.013);line(a[0],a[1],b[0],b[1],Math.max(.5,r0[2]*.15),'rgba(61,42,29,.19)')}}
  ctx.globalAlpha=1;
  }
  function box(s,x,y,w,h,color,border){let g=anchored(s,x,y);if(!g)return;let a=groundPoint(s,x-w/2,y),b=point(s,x+w/2,y+h),dy=g[1]-point(s,x,y)[1];let x0=a[0],x1=b[0],y0=b[1]+dy,y1=a[1];rect(x0,y0,x1-x0,y1-y0,color);if(border)line(x0,y0,x1,y0,Math.max(1,a[2]*.022),border)}
@@ -418,12 +440,12 @@ const JADRenderer=(()=>{
   // Never draw a passed gate between the camera and the player's vehicle.
   if(s<p.s-.65)return;
   const y=surface(l,s,x,p.time),g=groundPoint(s,x,y);
-  if(g[1]<(finish?H*.435:H*.445)||g[1]>H*1.45||g[3]<=1)return;
+  if(g[1]<cam.hz+H*(finish?.013:.019)||g[1]>H*1.45||g[3]<=1)return;
   if(finish){
    // Full-scale finish gantry: clears the vehicle and spans the actual track.
    const width=l.road+.85,height=5.6,dy=g[1]-point(s,x,y)[1],a=groundPoint(s,x-width,y),b=groundPoint(s,x+width,y);
    let u=point(s,x-width,y+height),v=point(s,x+width,y+height);u[1]+=dy;v[1]+=dy;
-   const post=clamp(g[2]*.37,4,W*.09),bannerH=clamp(g[2]*1.24,15,H*.18),left=u[0]-post*.5,right=v[0]+post*.5,top=(u[1]+v[1])*.5-bannerH;
+   const post=clamp(g[2]*.37,1,W*.09),bannerH=clamp(g[2]*1.24,3,H*.18),left=u[0]-post*.5,right=v[0]+post*.5,top=(u[1]+v[1])*.5-bannerH;
    // A checkered finish stripe lies flat on the road rather than across the skyline.
    const z=s-.42,frontL=groundPoint(z,l.C(z)-l.road,surface(l,z,l.C(z),p.time)),frontR=groundPoint(z,l.C(z)+l.road,surface(l,z,l.C(z),p.time));
    const row=[a,b,frontL,frontR],n=10;
@@ -457,7 +479,7 @@ const JADRenderer=(()=>{
  function roadObjects(l,p){
   const a=[],add=(s,fn,range=44)=>{if(s>cam.s+1.0&&s<p.s+range)a.push({s,fn})};
   // Do not draw decorative rocks in the skyline. All props sit on the actual surface.
-  for(let s=Math.floor((p.s-2)/5)*5;s<p.s+40;s+=5){if(s<4||s>l.end+4||l.structures.some(q=>s>q.a-1&&s<q.b+1))continue;for(let k of [-1,1]){const x=l.C(s)+k*(l.road+.36);add(s,()=>{let y=surface(l,s,x,p.time),g=anchored(s,x,y);if(!g)return;let h=point(s,x,y+.45),w=Math.max(1,g[2]*.075);h[1]+=g[1]-point(s,x,y)[1];line(g[0],g[1],h[0],h[1],w*1.5,'#292c29');line(h[0]-w*.3,h[1],h[0]+w*.3,h[1],w*1.5,'#f1ca73')})}}
+  for(let s=Math.floor((p.s-2)/5)*5;s<p.s+40;s+=5){if(s<4||s>l.end+4||l.structures.some(q=>s>q.a-1&&s<q.b+1))continue;for(let k of [-1,1]){const x=l.C(s)+k*(l.road+.36);add(s,()=>{let y=surface(l,s,x,p.time),g=anchored(s,x,y);if(!g)return;let h=point(s,x,y+.45),w=Math.max(.5,g[2]*.075);h[1]+=g[1]-point(s,x,y)[1];line(g[0],g[1],h[0],h[1],w*1.5,'#292c29');line(h[0]-w*.3,h[1],h[0]+w*.3,h[1],w*1.5,'#f1ca73')})}}
   l.cps.forEach(s=>add(s,()=>gate(s,l.C(s),l,l.road*.93,'#4fc8b3',false,true,p)));
   l.gates.forEach(g=>add(g.s,()=>gate(g.s,l.C(g.s)+g.off,l,g.width,'#faca69',false,false,p)));
   add(l.end,()=>gate(l.end,l.C(l.end),l,l.road,'#f1c870',true,false,p),70);
@@ -506,7 +528,6 @@ const JADRenderer=(()=>{
   const portrait=camera(l,p,mode,dt);drawBackdrop(l,p);
   const far=Math.min(l.end+19,p.s+90),near=cam.s+.85;let cuts=[near,far];for(let s=near+1.3;s<Math.min(far,p.s+32);s+=1.3)cuts.push(s);for(let s=Math.max(near+1.3,p.s+32);s<far;s+=3.4)cuts.push(s);for(let o of l.structures)for(let s of [o.a,o.b,o.a-7])if(s>near&&s<far)cuts.push(s);cuts.sort((a,b)=>a-b);
   // Painter order: a nearer terrain strip hides props behind a crest. This eliminates the disconnected sky props.
-  if(typeof DOMMatrix!=='undefined')for(const pattern of tex)if(pattern?.setTransform){try{pattern.setTransform(new DOMMatrix().translate(-((p.x*9)%256),((p.s*18)%256)))}catch(_){}}
   const props=roadObjects(l,p);let j=0;
   for(let i=cuts.length-2;i>=0;i--){strip(l,p,cuts[i],cuts[i+1]);while(j<props.length&&props[j].s>=cuts[i])props[j++].fn()}
   if(mode==='play'&&p.speed>9&&!p.air&&quality!=='low'){let g=point(p.s,p.x,p.y),strength=clamp(p.speed/28,0,1);for(let i=0;i<4;i++){let w=H*(.025+i*.015),dy=H*.015*i;ell(g[0]+Math.sin(p.time*8+i*2)*w*.8,g[1]+dy,w,w*.22,'rgba(213,166,112,'+(strength*.075*(1-i*.15))+')')}}
@@ -515,7 +536,7 @@ const JADRenderer=(()=>{
   let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
   lastMs=performance.now()-started;frameCount++;if(mode==='play'){slowFrames=lastMs>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=12&&adaptive>.66){adaptive=Math.max(.66,adaptive*.84);slowFrames=0}}
  }
- return {available:!!ctx,renderer:'Canvas perspective 3.3.0',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
+ return {available:!!ctx,renderer:'Canvas perspective 3.4.0',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
 })();
 
 </script>
@@ -613,7 +634,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  $('settings').onclick=settingsMenu;
  async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
  $('lang').onclick=toggleLang;
- function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.3.0',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.4.0',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
  function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
  function updateAuto(){const b=$('auto-drive');b.textContent=autoDrive?tr('AUTO ON','تلقائي ✓'):tr('AUTO OFF','يدوي');b.setAttribute('aria-pressed',String(autoDrive));b.setAttribute('aria-label',tr('Automatic accelerator','التسارع التلقائي'));$('hud').classList.toggle('auto-running',autoDrive);$('drive-help').textContent=autoDrive?tr('Touch either side to steer · Brake to slow','المس يمين أو يسار الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه');}
  $('auto-drive').onclick=()=>{autoOverride=true;autoDrive=!autoDrive;updateAuto();markInput()};

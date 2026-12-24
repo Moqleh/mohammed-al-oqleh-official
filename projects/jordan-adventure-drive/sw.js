@@ -1,6 +1,6 @@
 'use strict';
 // Only this game is cached. Fresh HTML always takes priority over cached builds.
-const CACHE='jad-campaign-3.3.0';
+const CACHE='jad-campaign-3.4.0';
 const CORE=['./play.html','./index.html','./vehicle-art-v300.webp','./world-art-v300.webp','./vehicle-card-0-v300.webp','./vehicle-card-1-v300.webp','./vehicle-card-2-v300.webp','./terrain-atlas.webp','./manifest.webmanifest','./icon.svg','./token.mp3','./complete.mp3','./idle.mp3','./rev.mp3','./gravel.mp3','./brake.mp3','./impact.mp3','./landing.mp3','./ignition.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(self.skipWaiting())});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('jad-campaign-')&&k!==CACHE).map(k=>caches.delete(k)))})()));
