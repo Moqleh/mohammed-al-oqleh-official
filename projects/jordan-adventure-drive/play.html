@@ -113,8 +113,9 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="auto-drive" aria-pressed="false" aria-label="Automatic accelerator">AUTO OFF</button><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small data-en="TOKENS" data-ar="الرموز">TOKENS</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="hint" role="status" aria-live="polite"></div><div id="drive-help" role="status">Hold DRIVE · touch arrows to steer</div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Reset to checkpoint">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.1.0</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.1.1</span></div></footer>
 </main>
+
 
 
 <script>
@@ -368,21 +369,53 @@ const JADRenderer=(()=>{
  }
  function box(s,x,y,w,h,color,border){let g=anchored(s,x,y);if(!g)return;let a=groundPoint(s,x-w/2,y),b=point(s,x+w/2,y+h),dy=g[1]-point(s,x,y)[1];let x0=a[0],x1=b[0],y0=b[1]+dy,y1=a[1];rect(x0,y0,x1-x0,y1-y0,color);if(border)line(x0,y0,x1,y0,Math.max(1,a[2]*.022),border)}
  function gate(s,x,l,w,c,finish=false,checkpoint=false,p){
-  const y=surface(l,s,x,p.time),g=anchored(s,x,y);if(!g)return;
-  let a=groundPoint(s,x-w,y),b=groundPoint(s,x+w,y),height=finish?2.2:checkpoint?.58:1.32,dy=g[1]-point(s,x,y)[1],u=point(s,x-w,y+height),v=point(s,x+w,y+height),rw=Math.max(2,a[2]*.10);u[1]+=dy;v[1]+=dy;
-  // A painted stripe and two grounded marker posts. Tall banner only at the finish.
+  // Never draw a passed gate between the camera and the player's vehicle.
+  if(s<p.s-.65)return;
+  const y=surface(l,s,x,p.time),g=groundPoint(s,x,y);
+  if(g[1]<(finish?H*.435:H*.445)||g[1]>H*1.45||g[3]<=1)return;
+  if(finish){
+   // Full-scale finish gantry: clears the vehicle and spans the actual track.
+   const width=l.road+.18,height=3.48,dy=g[1]-point(s,x,y)[1],a=groundPoint(s,x-width,y),b=groundPoint(s,x+width,y);
+   let u=point(s,x-width,y+height),v=point(s,x+width,y+height);u[1]+=dy;v[1]+=dy;
+   const post=clamp(g[2]*.24,3,W*.075),bannerH=clamp(g[2]*.85,10,H*.15),left=u[0]-post*.5,right=v[0]+post*.5,top=(u[1]+v[1])*.5-bannerH;
+   // A checkered finish stripe lies flat on the road rather than across the skyline.
+   const z=s-.42,frontL=groundPoint(z,l.C(z)-l.road,surface(l,z,l.C(z),p.time)),frontR=groundPoint(z,l.C(z)+l.road,surface(l,z,l.C(z),p.time));
+   const row=[a,b,frontL,frontR],n=10;
+   for(let i=0;i<n;i++)for(let j=0;j<2;j++){const f=i/n,t=(i+1)/n,yy=j/2,zz=(j+1)/2;const pt=(fx,fy)=>[mix(mix(row[0][0],row[1][0],fx),mix(row[2][0],row[3][0],fx),fy),mix(mix(row[0][1],row[1][1],fx),mix(row[2][1],row[3][1],fx),fy)];poly([...pt(f,yy),...pt(t,yy),...pt(t,zz),...pt(f,zz)],(i+j)%2?'#172027':'#f8eee0')}
+   // Substantial supports with gold edging and bases.
+   for(const [foot,head] of [[a,u],[b,v]]){ell(foot[0],foot[1]+1,post*.8,post*.24,'rgba(22,16,10,.32)');line(foot[0],foot[1],head[0],head[1],post+2,'#101b23');line(foot[0],foot[1],head[0],head[1],post*.73,'#e8b64c');line(foot[0],foot[1],head[0],head[1],post*.28,'#fff1bc')}
+   // Large high-contrast banner with checkered edge blocks and full-size title.
+   if(right-left>7){rect(left,top,right-left,bannerH,'#0c1921');rect(left,top,right-left,Math.max(2,bannerH*.10),'#ffd171');rect(left,top+bannerH*.91,right-left,Math.max(2,bannerH*.09),'#e5ad43');const sq=bannerH*.30;for(let side of [0,1])for(let i=0;i<2;i++)for(let j=0;j<2;j++){let bx=side?right-sq*(2-i)-sq*.20:left+sq*(i+.20);rect(bx,top+bannerH*.20+sq*j,sq,sq,(i+j)%2?'#293843':'#fff5dd')}
+    const font=Math.min(bannerH*.66,(right-left)*.134,W*.072);if(font>=7){ctx.fillStyle='#fff4d5';ctx.font='900 '+Math.round(font)+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(document.body.dir==='rtl'?'النهاية':'FINISH',clamp((left+right)/2,Math.min(W*.5,Math.max(30,font*2)),W-Math.min(W*.5,Math.max(30,font*2))),top+bannerH*.52);ctx.textBaseline='alphabetic'}}
+   return;
+  }
+  let a=groundPoint(s,x-w,y),b=groundPoint(s,x+w,y),height=checkpoint?.75:1.32,dy=g[1]-point(s,x,y)[1],u=point(s,x-w,y+height),v=point(s,x+w,y+height),rw=Math.max(2,a[2]*.10);u[1]+=dy;v[1]+=dy;
   line(a[0],a[1],b[0],b[1],rw*.85,c);
   line(a[0],a[1],u[0],u[1],rw+1,'#27302f');line(b[0],b[1],v[0],v[1],rw+1,'#27302f');line(a[0],a[1],u[0],u[1],rw*.68,c);line(b[0],b[1],v[0],v[1],rw*.68,c);
-  if(finish){line(u[0],u[1],v[0],v[1],rw*2.2,'#302920');line(u[0],u[1],v[0],v[1],rw*1.65,c);if(a[2]>5){ctx.fillStyle='#102127';ctx.font='bold '+Math.min(28,Math.max(8,a[2]*.14))+'px Arial';ctx.textAlign='center';ctx.fillText('FINISH',(u[0]+v[0])/2,u[1]+rw*.32)}}
+ }
+ function goldToken(l,p,o){
+  const x=l.C(o.s)+o.off,y=surface(l,o.s,x,p.time),base=anchored(o.s,x,y);if(!base||o.s<p.s-.15)return;
+  // Coin is a roughly 0.9 metre collectible relative to the 2–3 metre vehicle.
+  // Same depth scale as the road, with a readable minimum and a near-screen cap.
+  const z=point(o.s,x,y+1.16),r=clamp(z[2]*.46,3.5,Math.min(W*.115,H*.105)),cx=z[0],cy=z[1]+base[1]-point(o.s,x,y)[1];
+  if(cx+r<0||cx-r>W||cy-r>H)return;
+  // Ground contact shadow + multi-layered gold bevel, not a floating sky decoration.
+  ell(base[0],base[1],r*.82,r*.20,'rgba(38,22,10,.32)');
+  ell(cx,cy,r*.98,r,'#4c2c0b');
+  let shine=ctx.createRadialGradient(cx-r*.42,cy-r*.55,r*.07,cx,cy,r);shine.addColorStop(0,'#fff9b3');shine.addColorStop(.34,'#ffde62');shine.addColorStop(.72,'#eda417');shine.addColorStop(1,'#9c5310');
+  ell(cx,cy,r*.90,r*.93,shine);
+  ell(cx,cy,r*.70,r*.73,'#a96a12');ell(cx,cy,r*.64,r*.67,'#efbc32');
+  // Embossed five-point gold star gives the small token a readable identity.
+  if(r>=5){const pts=[];for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,rr=r*(i%2?.23:.49);pts.push(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}poly(pts,'#955409');const highlight=pts.map((v,i)=>v-(i%2? r*.045:0));poly(highlight,'#fff5a3');}
  }
  function roadObjects(l,p){
-  const a=[],add=(s,fn)=>{if(s>cam.s+1.0&&s<p.s+44)a.push({s,fn})};
+  const a=[],add=(s,fn,range=44)=>{if(s>cam.s+1.0&&s<p.s+range)a.push({s,fn})};
   // Do not draw decorative rocks in the skyline. All props sit on the actual surface.
   for(let s=Math.floor((p.s-2)/5)*5;s<p.s+40;s+=5){if(s<4||s>l.end+4||l.structures.some(q=>s>q.a-1&&s<q.b+1))continue;for(let k of [-1,1]){const x=l.C(s)+k*(l.road+.36);add(s,()=>{let y=surface(l,s,x,p.time),g=anchored(s,x,y);if(!g)return;let h=point(s,x,y+.45),w=Math.max(1,g[2]*.075);h[1]+=g[1]-point(s,x,y)[1];line(g[0],g[1],h[0],h[1],w*1.5,'#292c29');line(h[0]-w*.3,h[1],h[0]+w*.3,h[1],w*1.5,'#f1ca73')})}}
   l.cps.forEach(s=>add(s,()=>gate(s,l.C(s),l,l.road*.93,'#4fc8b3',false,true,p)));
   l.gates.forEach(g=>add(g.s,()=>gate(g.s,l.C(g.s)+g.off,l,g.width,'#faca69',false,false,p)));
-  add(l.end,()=>gate(l.end,l.C(l.end),l,l.road,'#f1c870',true,false,p));
-  l.tokens.forEach((o,i)=>{if(p.tokens[i])return;add(o.s,()=>{let x=l.C(o.s)+o.off,y=surface(l,o.s,x,p.time),base=anchored(o.s,x,y);if(!base)return;let g=point(o.s,x,y+.55),r=clamp(g[2]*.17,1,32);g[1]+=base[1]-point(o.s,x,y)[1];ell(base[0],base[1],r*.75,r*.20,'rgba(48,25,9,.32)');ell(g[0],g[1],r*.75,r,'#774b14');ell(g[0],g[1],r*.61,r*.87,'#ffcf4d');if(r>4){ell(g[0],g[1],r*.40,r*.65,'#e69520');ell(g[0],g[1],r*.28,r*.51,'#ffe083')}})});
+  add(l.end,()=>gate(l.end,l.C(l.end),l,l.road,'#f1c870',true,false,p),70);
+  l.tokens.forEach((o,i)=>{if(!p.tokens[i])add(o.s,()=>goldToken(l,p,o),55)});
   l.obstacles.forEach(o=>add(o.s,()=>{let x=l.C(o.s)+obstacleOff(o,p.time),y=surface(l,o.s,x,p.time),g=anchored(o.s,x,y);if(!g)return;let r=clamp(g[2]*o.width,1,160);
    ell(g[0],g[1],r,.23*r,'rgba(30,22,18,.3)');
    if(o.kind==='rock')poly([g[0]-r,g[1],g[0]-r*.8,g[1]-r*.7,g[0]-.15*r,g[1]-r,g[0]+r*.55,g[1]-r*.75,g[0]+r,g[1]],'#80614b');
@@ -421,7 +454,7 @@ const JADRenderer=(()=>{
   let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
   lastMs=performance.now()-started;frameCount++;if(mode==='play'){slowFrames=lastMs>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=12&&adaptive>.66){adaptive=Math.max(.66,adaptive*.84);slowFrames=0}}
  }
- return {available:!!ctx,renderer:'Canvas perspective 3.1',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
+ return {available:!!ctx,renderer:'Canvas perspective 3.1.1',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
 })();
 
 </script>
@@ -511,7 +544,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  $('settings').onclick=settingsMenu;
  async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
  $('lang').onclick=toggleLang;
- function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.1.0',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.1.1',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
  function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
  function updateAuto(){const b=$('auto-drive');b.textContent=autoDrive?tr('AUTO ON','تلقائي ✓'):tr('AUTO OFF','يدوي');b.setAttribute('aria-pressed',String(autoDrive));b.setAttribute('aria-label',tr('Automatic accelerator','التسارع التلقائي'));$('hud').classList.toggle('auto-running',autoDrive);$('drive-help').textContent=autoDrive?tr('Touch either side to steer · Brake to slow','المس يمين أو يسار الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه');}
  $('auto-drive').onclick=()=>{autoOverride=true;autoDrive=!autoDrive;updateAuto();markInput()};
