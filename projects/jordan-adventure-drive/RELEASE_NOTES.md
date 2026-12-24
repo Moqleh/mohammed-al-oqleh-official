@@ -19,3 +19,10 @@ Original free browser game, published without external paid services. The prior 
 
 ## Rollback
 Restore the preceding Git commit's index.html and sw.js (or open prototype.html). Keep the original prototype database separate from the campaign database. Existing campaign progress is not reset.
+
+## Live publication verification and 1.0.1 visual refinement
+- GitHub Pages published the 1.0 campaign. Portfolio quality-check workflow passed.
+- Live cloud-browser smoke test: Stage 01 finished in 00:11 game time, three tokens and three gates, 0 resets, 0 hits, three stars, +75 coins; Stage 02 opened, and the 75 coins/3 stars/Stage 02 remained after reload. Garage and Arabic UI opened.
+- 1.0.1 renders original high-detail Explorer car sprites from the existing Blender model in Canvas compatibility; WebGL still uses the original 3D mesh. Simplified compatibility terrain geometry remains.
+- Added versioned script names to prevent active old service workers from returning outdated scripts on a network navigation.
+- The cloud environment is not a reference mobile or laptop and timing observed there is not evidence of device performance. Physical-device benchmark acceptance remains open.
