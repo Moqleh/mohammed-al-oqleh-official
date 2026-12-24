@@ -162,7 +162,7 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="auto-drive" aria-pressed="false" aria-label="Automatic accelerator">AUTO OFF</button><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small id="token-label">ALL GOLD</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="missionbar" aria-label="Challenge goals"><span id="mission-sector">Sector 1/6</span><span id="mission-gold">L ○ · R ○</span><span id="mission-gates" hidden>Gates 0/2</span><span id="mission-hits">CLEAN RUN</span><span id="mission-resets" hidden>Resets 0/3</span></div><div id="route-guide" aria-label="Upcoming route objects"><span class="guide-item"></span><span class="guide-item"></span><span class="guide-item"></span></div><div id="hint" role="status" aria-live="polite"></div><div id="drive-help" role="status">Hold DRIVE · touch arrows to steer</div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Restart stage">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.5.0</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.5.1</span></div></footer>
 </main>
 
 
@@ -254,7 +254,7 @@ function surface(l,s,x,t){let off=x-l.C(s);for(const q of l.structures){if(s>=q.
  return l.base(s)+Math.max(0,Math.abs(off)-l.road)*.045}
 function goldSides(l,p){return {left:l.tokens.some((o,i)=>o.off<0&&p.tokens[i]),right:l.tokens.some((o,i)=>o.off>0&&p.tokens[i])}}
 function goldGoal(l,p){const sides=goldSides(l,p);return p.tokens.filter(Boolean).length>=l.requiredTokens&&(!l.tokens.some(o=>o.off<0)||sides.left)&&(!l.tokens.some(o=>o.off>0)||sides.right)}
-function state(level,vehicle=0,tune=0){const s=4,x=level.C(s);return {s,x,y:surface(level,s,x,0),speed:0,vx:0,vy:0,air:false,angle:0,pitch:0,time:0,cp:4,cpTokens:[],cpGates:[],tokens:level.tokens.map(()=>false),gates:level.gates.map(()=>false),resets:0,damage:0,hits:0,slide:0,notice:'',done:false,failed:false,failReason:'',vehicle,tune,cooldown:0}}
+function state(level,vehicle=0,tune=0){const s=4,x=level.C(s);return {s,x,y:surface(level,s,x,0),speed:0,vx:0,vy:0,air:false,angle:0,pitch:0,time:0,cp:4,cpTokens:[],cpGates:[],tokens:level.tokens.map(()=>false),gates:level.gates.map(()=>false),resets:0,damage:0,hits:0,slide:0,notice:'',done:false,failed:false,failReason:'',vehicle,tune,cooldown:0,wheelPhase:0,wheelBlend:0}}
 function reset(l,p,reason='checkpoint'){p.resets++;p.s=p.cp;p.x=l.C(p.s);p.y=surface(l,p.s,p.x,p.time);p.speed=p.vx=p.vy=p.pitch=p.angle=0;p.air=false;p.cooldown=1;p.notice=reason;p.failed=true;p.failReason='unclean';return p}
 function step(l,p,k,dt){
  if(p.done||p.failed)return;p.time+=dt;p.cooldown=Math.max(0,p.cooldown-dt);const oldS=p.s,oldY=p.y,oldOff=p.x-l.C(oldS),v=vehicles[p.vehicle];
@@ -266,6 +266,11 @@ function step(l,p,k,dt){
  for(const q of l.structures){let d=q.a-p.s;if(d>=-((q.b-q.a)+4)&&d<20){let safe=q.type==='gap'?16.4:q.type==='bridge'||q.type==='platform'?15.5:12;cap=Math.min(cap,Math.sqrt(safe*safe+2*18*Math.max(0,d-(q.type==='gap'?7:1))))}}
  for(const o of l.obstacles){let d=o.s-p.s;if(d>=-3&&d<24)cap=Math.min(cap,Math.sqrt(13.5*13.5+2*16*Math.max(0,d-7)))}
  p.speed=clamp(p.speed+accel*dt,-5,cap);
+ // Signed tread phase. Limit visual cadence to avoid strobing on 30 FPS phones.
+ // At rest the texture stops; braking and reverse use the actual signed velocity.
+ const wheelRate=clamp(p.speed/3.6,-7.5,7.5);
+ p.wheelPhase=((p.wheelPhase||0)+wheelRate*dt+1)%1;
+ p.wheelBlend=mix(p.wheelBlend||0,Math.min(1,Math.abs(p.speed)/1.8),Math.min(1,dt*10));
  if(Math.abs(p.speed)<.08&&!k.gas&&!k.brake)p.speed=0;
  const steer=(k.right?1:0)-(k.left?1:0),factor=(grip?.68:wet?.8:1);
  p.vx=mix(p.vx,steer*clamp(Math.abs(p.speed)*.48,0,7.1)*v.steer*factor,Math.min(1,dt*(v.damping+p.tune*.8)));
@@ -551,6 +556,56 @@ const JADRenderer=(()=>{
   }));
   return a.sort((x,y)=>y.s-x.s)
  }
+ // Source-pixel tread masks for the original vehicle sprite atlas.
+ // Each patch is photographed rubber from the corresponding tire. The scene's
+ // perspective, vehicle size and body artwork never change.
+ const atlasTreads=[
+  [
+   {mask:[44,443,81,460,107,485,111,546,103,572,54,573,45,557],sample:[49,490,53,64]},
+   {mask:[486,469,515,449,545,444,552,552,544,574,492,574,483,555],sample:[492,477,52,69]}
+  ],[
+   {mask:[645,438,687,444,716,458,724,486,721,557,709,573,652,573,642,556],sample:[651,478,61,73]},
+   {mask:[1087,446,1129,435,1152,425,1163,442,1168,547,1159,572,1093,574,1081,551],sample:[1095,474,61,72]}
+  ],[
+   {mask:[1248,346,1308,341,1328,356,1332,547,1317,568,1251,568,1239,547,1239,365],sample:[1249,389,67,83]},
+   {mask:[1716,345,1773,340,1790,355,1794,543,1783,568,1713,568,1704,547,1704,362],sample:[1719,390,64,83]}
+  ]
+ ];
+ // Fallback sprites have separate geometry, so they use corresponding tread masks.
+ const fallbackTreads=[
+  [{mask:[190,425,229,425,229,489,219,532,196,542,191,528],sample:[193,434,30,53]},{mask:[496,430,526,430,526,535,497,543,496,516],sample:[499,438,24,52]}],
+  [{mask:[178,402,219,402,219,479,211,537,194,552,178,545],sample:[181,430,31,56]},{mask:[503,402,540,402,540,545,505,552,503,521],sample:[508,432,27,54]}],
+  [{mask:[184,403,232,403,232,542,186,542],sample:[190,417,35,61]},{mask:[483,403,532,403,532,542,483,542],sample:[490,417,34,60]}]
+ ];
+ function treadMotion(im,src,width,height,p){
+  const blend=clamp(p.wheelBlend||0,0,1);if(blend<.018)return;
+  const patterns=(im===cars?atlasTreads:fallbackTreads)[p.vehicle];if(!patterns)return;
+  const sx=width/src[2],sy=height/src[3],rx=x=>-width/2+(x-src[0])*sx,ry=y=>-height+(y-src[1])*sy;
+  const phase=((p.wheelPhase||0)%1+1)%1;
+  for(const a of patterns){
+   const xs=a.mask.filter((v,i)=>i%2===0),ys=a.mask.filter((v,i)=>i%2===1);
+   const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+   const [tx,ty,tw,th]=a.sample;
+   // Wrap a tread strip along the visible rear face; forward travel moves
+   // it upward, reverse downward. The original sprite remains the base.
+   ctx.save();ctx.beginPath();ctx.moveTo(rx(a.mask[0]),ry(a.mask[1]));
+   for(let i=2;i<a.mask.length;i+=2)ctx.lineTo(rx(a.mask[i]),ry(a.mask[i+1]));
+   ctx.closePath();ctx.clip();ctx.globalAlpha=blend*.78;
+   const tile=th*sy,dy=ry(top)-phase*tile;
+   for(let yy=dy;yy<ry(bottom)+.1;yy+=tile){ctx.drawImage(im,tx,ty,tw,th,rx(left),yy,(right-left)*sx,tile+.24);draws++}
+   // A light falloff at the tire shoulders preserves the original curvature.
+   const grad=ctx.createLinearGradient(rx(left),0,rx(right),0);grad.addColorStop(0,'rgba(10,9,8,.38)');grad.addColorStop(.18,'rgba(10,9,8,0)');grad.addColorStop(.82,'rgba(10,9,8,0)');grad.addColorStop(1,'rgba(10,9,8,.38)');
+   ctx.globalAlpha=blend*.75;ctx.fillStyle=grad;ctx.fillRect(rx(left),ry(top),(right-left)*sx,(bottom-top)*sy);draws++;
+   ctx.restore();
+  }
+ }
+ function vectorTreads(width,h,p){
+  const alpha=clamp(p.wheelBlend||0,0,1);if(alpha<.018)return;
+  const top=-h*.42,bottom=-h*.03,period=h*.105,phase=(p.wheelPhase||0)*period;
+  for(const x of [-width*.47,width*.27]){ctx.save();ctx.beginPath();ctx.rect(x,top,width*.20,bottom-top);ctx.clip();ctx.globalAlpha=alpha*.75;
+   for(let y=top-phase;y<bottom;y+=period)line(x+width*.012,y,x+width*.188,y,Math.max(.8,width*.013),'#56605d');
+   ctx.restore()}
+ }
  function drawCar(l,p,portrait,mode,paint){
   let g=point(p.s,p.x,p.y);let isMenu=mode==='menu',width=Math.min(portrait?W*(isMenu?.50:.30):W*(isMenu?.29:.205),H*(isMenu?.41:.238))*(p.vehicle===1?1.06:p.vehicle===2?.97:1),x=g[0],y=g[1];if(mode==='menu'&&portrait)y=H*.47;
   // Centered shadow follows the car and remains on the ground if airborne.
@@ -560,11 +615,11 @@ const JADRenderer=(()=>{
   const steer=clamp(p.angle*.9,-.08,.08);ctx.save();ctx.translate(x,y);ctx.rotate(steer);
   if(valid(im)){let aspect=src?src[2]/src[3]:1,height=width/aspect;
    if(paint&&'filter' in ctx)ctx.filter=['none','hue-rotate(40deg)','hue-rotate(70deg)','hue-rotate(160deg)','brightness(.70)'][paint];
-   if(src)ctx.drawImage(im,...src,-width/2,-height,width,height);else ctx.drawImage(im,-width/2,-height*.83,width,height);draws++;
+   if(src)ctx.drawImage(im,...src,-width/2,-height,width,height);else ctx.drawImage(im,-width/2,-height*.83,width,height);draws++;if(src&&!isMenu&&mode!=='crash')treadMotion(im,src,width,height,p);
   }else{
    // Fully functional vector vehicle when external artwork is unavailable.
    let c=['#417a79','#ba6a3c','#497eae'][p.vehicle],h=width*.70;
-   rect(-width*.47,-h*.42,width*.20,h*.39,'#191d1c');rect(width*.27,-h*.42,width*.20,h*.39,'#191d1c');rect(-width*.39,-h*.85,width*.78,h*.73,c);rect(-width*.30,-h*.79,width*.60,h*.26,'#304951');rect(-width*.46,-h*.18,width*.92,h*.15,'#252c2d');rect(-width*.37,-h*.36,width*.12,h*.13,'#bf3228');rect(width*.25,-h*.36,width*.12,h*.13,'#bf3228');if(p.vehicle===0){ell(0,-h*.38,width*.15,width*.15,'#202728');ell(0,-h*.38,width*.075,width*.075,'#82908f')}
+   rect(-width*.47,-h*.42,width*.20,h*.39,'#191d1c');rect(width*.27,-h*.42,width*.20,h*.39,'#191d1c');if(!isMenu&&mode!=='crash')vectorTreads(width,h,p);rect(-width*.39,-h*.85,width*.78,h*.73,c);rect(-width*.30,-h*.79,width*.60,h*.26,'#304951');rect(-width*.46,-h*.18,width*.92,h*.15,'#252c2d');rect(-width*.37,-h*.36,width*.12,h*.13,'#bf3228');rect(width*.25,-h*.36,width*.12,h*.13,'#bf3228');if(p.vehicle===0){ell(0,-h*.38,width*.15,width*.15,'#202728');ell(0,-h*.38,width*.075,width*.075,'#82908f')}
   }
   ctx.restore();
   if(!isMenu&&!p.air&&p.speed>5&&p.speed<14&&Math.abs(p.vx)>.25){
@@ -595,7 +650,7 @@ const JADRenderer=(()=>{
   let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
   lastMs=performance.now()-started;frameCount++;if(mode==='play'){slowFrames=lastMs>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=12&&adaptive>.66){adaptive=Math.max(.66,adaptive*.84);slowFrames=0}}
  }
- return {available:!!ctx,renderer:'Canvas perspective 3.5.0',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
+ return {available:!!ctx,renderer:'Canvas perspective 3.5.1',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
 })();
 
 </script>
@@ -694,7 +749,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  $('settings').onclick=settingsMenu;
  async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
  $('lang').onclick=toggleLang;
- function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.5.0',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.5.1',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
  function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
  function updateAuto(){const b=$('auto-drive');b.textContent=autoDrive?tr('AUTO ON','تلقائي ✓'):tr('AUTO OFF','يدوي');b.setAttribute('aria-pressed',String(autoDrive));b.setAttribute('aria-label',tr('Automatic accelerator','التسارع التلقائي'));$('hud').classList.toggle('auto-running',autoDrive);$('drive-help').textContent=autoDrive?tr('Touch either side to steer · Brake to slow','المس يمين أو يسار الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه');}
  $('auto-drive').onclick=()=>{autoOverride=true;autoDrive=!autoDrive;updateAuto();markInput()};
