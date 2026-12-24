@@ -87,7 +87,7 @@ h1 em{color:#ffd184}
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small data-en="TOKENS" data-ar="الرموز">TOKENS</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="hint" role="status" aria-live="polite"></div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Reset to checkpoint">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.0</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.0.1</span></div></footer>
 </main>
 
 <script>
@@ -294,10 +294,10 @@ const JADRenderer=(()=>{
   const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,l.theme.sky);grad.addColorStop(.43,l.theme.horizon);grad.addColorStop(.55,tint(l.theme.land,.85));grad.addColorStop(1,tint(l.theme.land,1.08));rect(0,0,W,H,grad);
   if(valid(bg)){let sw=bg.naturalWidth/2,sh=bg.naturalHeight/3;let sx=(l.world%2)*sw,sy=Math.floor(l.world/2)*sh;
    // Wide artwork is a distant sky/landscape, never a pre-rendered road.
-   let dh=H*.57,aspect=W/dh,cutW=sw,cutH=sh;if(sw/sh>aspect)cutW=sh*aspect;else cutH=sw/aspect;
+   let dh=H*.67,aspect=W/dh,cutW=sw,cutH=sh;if(sw/sh>aspect)cutW=sh*aspect;else cutH=sw/aspect;
    let pano=clamp((l.C(p.s+20)-p.x)*.012,-.20,.20);let offX=(sw-cutW)*(.5+pano);
    ctx.drawImage(bg,sx+offX,sy+(sh-cutH)*.45,cutW,cutH,0,0,W,dh);draws++;
-   let fog=ctx.createLinearGradient(0,H*.39,0,H*.57);fog.addColorStop(0,'rgba(0,0,0,0)');fog.addColorStop(1,tint(l.theme.land,.91));rect(0,H*.39,W,H*.18,fog)
+   let fog=ctx.createLinearGradient(0,H*.48,0,H*.67);fog.addColorStop(0,'rgba(0,0,0,0)');fog.addColorStop(1,tint(l.theme.land,.97));rect(0,H*.48,W,H*.19,fog)
   }
  }
  function strip(l,p,s0,s1){
@@ -305,9 +305,12 @@ const JADRenderer=(()=>{
   let y0=l.base(s0),y1=l.base(s1),g0=point(s0,c0,y0),g1=point(s1,c1,y1);const near=g0[1],far=g1[1];
   // Continuous ground, then narrower rideable surface (elevation, bridges, water and ramps).
   const left0=point(s0,c0-l.road*2.5,y0),right0=point(s0,c0+l.road*2.5,y0),left1=point(s1,c1-l.road*2.5,y1),right1=point(s1,c1+l.road*2.5,y1);
-  let lit=.88+Math.sin(mid*.17)*.035,land=tint(l.theme.land,lit);
+  let lit=.94+Math.sin(mid*.17)*.014,land=tint(l.theme.land,lit);
+  const tile=l.world===2?2:l.world===3?3:1, groundAlpha=valid(bg)?clamp((far/H-.38)/.25,.06,1):1;
+  ctx.globalAlpha=groundAlpha;
   if(!q||q.type==='water'){poly([0,far,W,far,W,near,0,near],land)}
   else{poly([0,far,W,far,W,near,0,near],tint(l.theme.land,.48));poly([0,far,left1[0],far,left0[0],near,0,near],land);poly([right1[0],far,W,far,W,near,right0[0],near],land)}
+  if(tex[tile]&&quality!=='low'&&z<70&&(!q||q.type==='water')){ctx.globalAlpha=groundAlpha*clamp(.23+(near/H-.4)*.90,.23,.67);poly([0,far,W,far,W,near,0,near],tex[tile])}ctx.globalAlpha=1;
   const width=q?.type==='platform'?l.road*.77:q?.type==='water'?l.road*.78:l.road;
   const offset=q?.type==='platform'?platformOff(q,p.time):0;
   const r0=point(s0,c0+offset-width, q?.type==='gap'?y0:surface(l,s0+.003,c0+offset,p.time));
@@ -319,8 +322,7 @@ const JADRenderer=(()=>{
   let rc=wood?'#81634d':wet?'#6797a0':tint(l.theme.road,zone?.type==='grip'?.87:.96+Math.sin(mid*.42)*.025);
   const pxy=[r0[0],r0[1],r1[0],r1[1],r2[0],r2[1],r3[0],r3[1]];poly(pxy,rc);
   // One low-cost, clipped texture pass on the nearest road strips only.
-  const tile=l.world===2?2:l.world===3?3:1;
-  if(tex[tile]&&!wood&&!wet&&quality!=='low'&&z<28){ctx.globalAlpha=.18;poly(pxy,tex[tile]);ctx.globalAlpha=1}
+  if(tex[tile]&&!wood&&!wet&&quality!=='low'&&z<28){ctx.globalAlpha=.39;poly(pxy,tex[tile]);ctx.globalAlpha=1}
   const w=Math.max(.8,Math.min(3.3,r0[2]*.035));line(r0[0],r0[1],r3[0],r3[1],w,wood?'#b09c79':'rgba(248,216,164,.61)');line(r1[0],r1[1],r2[0],r2[1],w,wood?'#b09c79':'rgba(248,216,164,.61)');
   if(wood){line(r0[0],r0[1],r1[0],r1[1],Math.max(1,r0[2]*.045),'#422c20');for(let k of [-1,1]){let a=point(s0,c0+offset+k*width,y0+.48),b=point(s1,c1+offset+k*width,y1+.48),g=point(s0,c0+offset+k*width,y0);line(g[0],g[1],a[0],a[1],w*1.6,'#463225');line(a[0],a[1],b[0],b[1],w*1.6,'#57412f')}}
   else if(!wet){for(let k of [-1,1]){let a=point(s0,c0+k*.86,surface(l,s0+.002,c0,p.time)+.013),b=point(s1,c1+k*.86,surface(l,s1-.002,c1,p.time)+.013);line(a[0],a[1],b[0],b[1],Math.max(.5,r0[2]*.10),'rgba(72,45,31,.14)')}}
@@ -333,6 +335,7 @@ const JADRenderer=(()=>{
  function drawObjects(l,p){
   let a=[];const add=(s,fn)=>{if(s>cam.s+.9&&s<p.s+104)a.push({s,fn})};
   for(let s=Math.floor((p.s-2)/5)*5;s<p.s+90;s+=5){if(s<4||s>l.end+4)continue;for(let k of [-1,1]){const x=l.C(s)+k*(l.road+.36);add(s,()=>{let y=l.base(s),g=point(s,x,y),h=point(s,x,y+.49),w=Math.max(1,g[2]*.075);line(g[0],g[1],h[0],h[1],w*1.5,'#292c29');line(h[0]-w*.3,h[1],h[0]+w*.3,h[1],w*1.5,'#f1ca73')})}}
+  if(quality!=='low')for(let s=Math.floor((p.s+1)/8)*8;s<p.s+94;s+=8){if(s<7||s>l.end+8)continue;for(let k of [-1,1]){const n=Math.abs(Math.sin(s*13.71+k*41.39)),x=l.C(s)+k*(l.road+1.5+n*3.5);add(s,()=>{const y=l.base(s),g=point(s,x,y),r=clamp(g[2]*(.34+.49*n),1,60);if(g[0]<-r||g[0]>W+r||g[1]<H*.36)return;ell(g[0]+r*.2,g[1],r*1.22,r*.22,'rgba(44,29,18,.25)');const shade=tint(l.theme.rock,.78+n*.27),top=tint(l.theme.rock,1.12+n*.17);poly([g[0]-r,g[1],g[0]-r*.74,g[1]-r*.48,g[0]-r*.15,g[1]-r*.70,g[0]+r*.7,g[1]-r*.45,g[0]+r,g[1]],shade);poly([g[0]-r*.74,g[1]-r*.48,g[0]-r*.15,g[1]-r*.70,g[0]+r*.7,g[1]-r*.45,g[0]+r*.15,g[1]-r*.25],top)})}}
   l.cps.forEach(s=>add(s,()=>gate(s,l.C(s),l,l.road*.93,'#4fc8b3')));
   l.gates.forEach(g=>add(g.s,()=>gate(g.s,l.C(g.s)+g.off,l,g.width,'#faca69')));
   add(l.end,()=>gate(l.end,l.C(l.end),l,l.road,'#f1c870',true));
@@ -346,11 +349,11 @@ const JADRenderer=(()=>{
   a.sort((x,y)=>y.s-x.s);for(const o of a)o.fn()
  }
  function drawCar(l,p,portrait,mode,paint){
-  let g=point(p.s,p.x,p.y);let width=Math.min(portrait?W*.54:W*.30,H*.43)* (p.vehicle===1?1.06:p.vehicle===2?.97:1),x=g[0],y=g[1];if(mode==='menu'&&portrait)y=H*.47;
+  let g=point(p.s,p.x,p.y);let width=Math.min(portrait?W*.50:W*(mode==='menu'?.29:.23),H*(mode==='menu'?.41:.30))* (p.vehicle===1?1.06:p.vehicle===2?.97:1),x=g[0],y=g[1];if(mode==='menu'&&portrait)y=H*.47;
   // Centered shadow follows the car and remains on the ground if airborne.
   if(!p.air){let sh=ctx.createRadialGradient(x,y-width*.04,0,x,y-width*.04,width*.52);sh.addColorStop(0,'rgba(12,11,9,.50)');sh.addColorStop(1,'rgba(12,11,9,0)');ell(x,y-width*.03,width*.52,width*.17,sh)}
   let im=valid(cars)&&carFrames?cars:fallbackCars[p.vehicle];let src=im===cars?carFrames&&carFrames[p.vehicle]:null;
-  const steer=clamp(p.angle*1.8,-.13,.13);ctx.save();ctx.translate(x,y);ctx.rotate(steer);
+  const steer=clamp(p.angle*.9,-.08,.08);ctx.save();ctx.translate(x,y);ctx.rotate(steer);
   if(valid(im)){let aspect=src?src[2]/src[3]:1,height=width/aspect;if(im!==cars){width*=1.50;height=width;y+=0}
    if(paint&&'filter' in ctx)ctx.filter=['none','hue-rotate(40deg)','hue-rotate(70deg)','hue-rotate(160deg)','brightness(.70)'][paint];
    if(src)ctx.drawImage(im,...src,-width/2,-height,width,height);else ctx.drawImage(im,-width/2,-height*.83,width,height);draws++;
@@ -426,7 +429,7 @@ $('how').onclick=()=>info(tr('How to play','طريقة اللعب'),[
 $('about').onclick=()=>modal(tr('About & Legal','حول اللعبة والخصوصية'),box=>{
  add(box,'p','',tr('Jordan Adventure Drive is an original fictional off-road adventure inspired by Jordan. 60 stages across Wadi Rum, Petra, Ajloun, the Dead Sea, Karak and Aqaba. The routes and monuments are stylized, not real driving directions.','لعبة قيادة خيالية أصلية مستوحاة من الأردن. 60 مرحلة في وادي رم والبتراء وعجلون والبحر الميت والكرك والعقبة. المسارات والمعالم تمثيل فني وليست إرشادات قيادة حقيقية.'));
  add(box,'p','',tr('Privacy: no accounts, ads, analytics, paid purchases or external gameplay services. Progress and preferences are kept in this browser (IndexedDB, localStorage or session memory). Clearing site data or browser privacy policies can remove them. No cross-device synchronization. GitHub Pages hosts the site.','الخصوصية: لا حسابات أو إعلانات أو تحليلات أو مدفوعات أو خدمات خارجية للعب. يُحفظ التقدم والإعدادات في المتصفح عبر IndexedDB أو localStorage أو ذاكرة الجلسة. قد تحذف إعدادات الخصوصية أو مسح البيانات التقدم. لا مزامنة بين الأجهزة. تستضيف GitHub Pages الموقع.'));
- add(box,'p','',tr('Original vehicle geometry and game sound effects. © 2026 Mohammed Al-Oqleh. Do not attempt these fictional obstacles in real life.','رسومات المركبات ومؤثرات اللعبة الصوتية أصلية. © 2026 محمد العقلة. لا تحاول تنفيذ العقبات الخيالية في الواقع.'));
+ add(box,'p','',tr('Original vehicle artwork and game sound effects. © 2026 Mohammed Al-Oqleh. Do not attempt these fictional obstacles in real life.','رسومات المركبات ومؤثرات اللعبة الصوتية أصلية. © 2026 محمد العقلة. لا تحاول تنفيذ العقبات الخيالية في الواقع.'));
  let a=add(box,'a','',tr('Designed by Mohammed Al-Oqleh','تصميم محمد العقلة'));a.href='https://moqleh.github.io/mohammed-al-oqleh-official/';
 },[[tr('Back','رجوع'),hideModal]]);
 function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal(tr('Choose a world','اختر العالم'),box=>{
@@ -457,7 +460,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  $('settings').onclick=settingsMenu;
  async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
  $('lang').onclick=toggleLang;
- function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.0.0',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.0.1',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
  function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
  function clearInput(){keyboard.clear();pressedPointers.clear();for(const k in keys)keys[k]=false;document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))}
  function syncKey(k){keys[k]=keyboard.has(k)||[...pressedPointers.values()].includes(k);document.querySelectorAll('[data-key="'+k+'"]').forEach(b=>b.classList.toggle('pressed',keys[k]))}
