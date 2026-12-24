@@ -150,6 +150,46 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 @media(max-width:650px){#hud .hudtop>div:not(.hud-actions){max-width:53%}#hud .hudtop small{font-size:9px;margin-bottom:2px}#hud .hudtop strong{font-size:11px}#hud .hudtop>div{padding:5px 7px}#hud .hud-actions button{height:38px}#hud .metrics small{font-size:8px}#hud .track{max-width:100%}#hud .metrics{gap:clamp(12px,3.9vw,19px)}#route-guide{width:100%;max-width:360px}}
 @media(max-height:480px){#hud .metrics{padding:3px 8px;margin-top:3px}#hud .metrics b{font-size:16px}#hud .metrics small{font-size:8px}#route-guide{max-width:290px;margin-top:3px}.guide-item{padding:3px 2px}#hint{font-size:10px!important}#missionbar{font-size:9px}}
 
+
+#dialog.garage-dialog{width:min(700px,100%);padding:17px 16px 12px;background:#102229}
+.garage-dialog #actions{position:sticky;bottom:-13px;background:#102229;padding:10px 0 12px;margin-top:10px;z-index:2}
+.garage-dialog #actions button:first-child{flex:1;min-height:44px}
+.garage-wallet{display:flex;align-items:center;justify-content:space-between;border:1px solid #d7ad6555;background:#1a2d34;border-radius:9px;padding:8px 11px;margin:2px 0 9px}
+.garage-wallet span{font-size:10px;letter-spacing:.07em;color:#b9c4c4;font-weight:800}
+.garage-wallet strong{font-size:19px;color:#ffd277;font-variant-numeric:tabular-nums}
+.garage-preview{position:relative;display:flex;align-items:center;gap:10px;background:radial-gradient(ellipse at 28% 50%,#3b5159,#152931 70%);border:1px solid #ffffff20;border-radius:12px;padding:8px;min-height:125px}
+.garage-preview .garage-live,.garage-preview .garage-fallback{width:53%;height:auto;max-height:168px;object-fit:contain;flex-shrink:0}
+.garage-preview .garage-live[hidden],.garage-preview .garage-fallback[hidden]{display:none!important}
+.garage-preview-info{flex:1;min-width:0;display:grid;gap:4px}
+.garage-preview-info>b{font-size:17px;color:#fce3ae;line-height:1.15}
+.garage-preview-info>span{font-size:11px;color:#b6c7c9}
+.garage-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.garage-metrics span{background:#09191eaa;padding:5px 6px;border-radius:6px;display:grid;gap:1px}
+.garage-metrics small{font-size:9px;color:#aec4c7}
+.garage-metrics strong{font-size:15px;color:#a2f4d7}
+.garage-dialog .section-title{margin:11px 0 6px;font-size:12px}
+.garage-dialog .garage-cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.garage-dialog .vehicle-card{padding:6px;gap:3px;min-width:0;align-content:start}
+.garage-dialog .vehicle-card b{font-size:clamp(10px,2.9vw,14px);line-height:1.15;overflow-wrap:anywhere}
+.garage-dialog .vehicle-card span{font-size:10px;line-height:1.2;color:#c7d7d9}
+.garage-dialog .vehicle-card small{font-size:10px;line-height:1.2}
+.garage-dialog .vehicle-card.selected{border:2px solid #ffd477;background:#203c3c}
+.garage-dialog .vehicle-card.selected span,.garage-option.selected small{color:#abf2d0}
+.garage-dialog .vehicle-card .garage-image{height:clamp(47px,13vw,78px);width:100%;object-fit:contain;background:#0c1b22;margin-bottom:0}
+.garage-options{display:grid;gap:5px}
+.paint-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tune-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.garage-option{min-width:0;display:grid;gap:3px;align-content:start;border:1px solid #ffffff2d;background:#192f36;color:#e7eded;padding:7px 5px;border-radius:8px;min-height:55px;text-align:start;line-height:1.15}
+.garage-option b{font-size:11px;overflow-wrap:anywhere}
+.garage-option small{font-size:10px;color:#eddbab;font-weight:650}
+.garage-option .swatch{height:16px;margin:0;border:1px solid #ffffff40}
+.garage-option.selected{border:2px solid #ffd477;background:#25413d}
+.garage-option .need{font-size:9px;color:#ffb7a5}
+.tune-response{color:#a2f4d7;font-weight:800;font-size:14px}
+.garage-dialog .result-rule{font-size:10px;margin:9px 0 0}
+.garage-message{margin:6px 0;padding:6px 8px;font-size:12px}
+@media(max-width:370px){.garage-preview{padding:5px;gap:5px;min-height:109px}.garage-preview-info>b{font-size:14px}.garage-metrics span{padding:4px}.paint-options{grid-template-columns:repeat(3,minmax(0,1fr))}.garage-dialog .vehicle-card small{display:none}}
+
 </style></head>
 <body><main id="app">
 <noscript><p style="position:relative;z-index:10;padding:20px">Please enable JavaScript to play. فعّل JavaScript لتشغيل اللعبة.</p></noscript><canvas id="view" aria-label="Off-road driving course"></canvas><div id="weather" aria-hidden="true"></div><div id="shade"></div>
@@ -162,7 +202,7 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="auto-drive" aria-pressed="false" aria-label="Automatic accelerator">AUTO OFF</button><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small id="token-label">ALL GOLD</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="missionbar" aria-label="Challenge goals"><span id="mission-sector">Sector 1/6</span><span id="mission-gold">L ○ · R ○</span><span id="mission-gates" hidden>Gates 0/2</span><span id="mission-hits">CLEAN RUN</span><span id="mission-resets" hidden>Resets 0/3</span></div><div id="route-guide" aria-label="Upcoming route objects"><span class="guide-item"></span><span class="guide-item"></span><span class="guide-item"></span></div><div id="hint" role="status" aria-live="polite"></div><div id="drive-help" role="status">Hold DRIVE · touch arrows to steer</div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Retry checkpoint">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.5.4</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.5.5</span></div></footer>
 </main>
 
 
@@ -202,7 +242,8 @@ const vehicles=[
  {name:'Desert Beast',ar:'ديزرت بيست',desc:'Off-road pickup · stable control',arDesc:'بيك أب · ثبات عالٍ',steer:.88,damping:8.5,paint:[1,1,1],scale:[1,1,1],unlock:0},
  {name:'Thunder',ar:'ثاندر',desc:'Rally buggy · agile steering',arDesc:'باغي رالي · توجيه سريع',steer:1.16,damping:5,paint:[1,1,1],scale:[1,1,1],unlock:0}
 ];
-const paints=[{name:'Sand',ar:'رملي',cost:0,m:[1,1,1]},{name:'Emerald',ar:'زمردي',cost:90,m:[.60,1.12,.85]},{name:'Glacier',ar:'جليدي',cost:120,m:[.74,.92,1.3]},{name:'Crimson',ar:'قرمزي',cost:150,m:[1.28,.55,.55]},{name:'Midnight',ar:'أسود ليلي',cost:180,m:[.52,.57,.67]}];
+const paints=[{name:'Factory',ar:'الأصلي',cost:0,rgb:[115,129,131],m:[1,1,1]},{name:'Emerald',ar:'زمردي',cost:90,rgb:[45,166,101],m:[.60,1.12,.85]},{name:'Glacier',ar:'جليدي',cost:120,rgb:[125,191,230],m:[.74,.92,1.3]},{name:'Crimson',ar:'قرمزي',cost:150,rgb:[197,44,47],m:[1.28,.55,.55]},{name:'Midnight',ar:'أسود ليلي',cost:180,rgb:[42,49,64],m:[.52,.57,.67]}];
+const tuneBoost=[0,2.4,4.5];
 function rngSeed(n){return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 function config(id){
  id=clamp(Math.trunc(Number(id)||1),1,60);const row=rows[id-1],world=Math.floor((id-1)/10),rank=(id-1)%10,flags=row[2].split(','),has=x=>flags.includes(x),r=rngSeed(id*719+139);
@@ -292,7 +333,7 @@ function step(l,p,k,dt){
  p.wheelBlend=mix(p.wheelBlend||0,Math.min(1,Math.abs(p.speed)/1.8),Math.min(1,dt*10));
  if(Math.abs(p.speed)<.08&&!k.gas&&!k.brake)p.speed=0;
  const steer=(k.right?1:0)-(k.left?1:0),factor=(grip?.68:wet?.8:1);
- p.vx=mix(p.vx,steer*clamp(Math.abs(p.speed)*.48,0,7.1)*v.steer*factor,Math.min(1,dt*(v.damping+p.tune*.8)));
+ p.vx=mix(p.vx,steer*clamp(Math.abs(p.speed)*.48,0,7.1)*v.steer*factor,Math.min(1,dt*(v.damping+(tuneBoost[p.tune]||0))));
  p.s=clamp(p.s+p.speed*dt,-3,l.end+3);p.x+=p.vx*dt+(l.C(p.s)-l.C(oldS))*.91;let off=p.x-l.C(p.s);
  for(const q of l.structures)if(q.type==='gap'&&!p.air&&p.s>=q.a&&oldS<q.a){p.air=true;p.vy=clamp(p.speed*.37,0,6);p.y=oldY;p.notice='jump'}
  let ground=surface(l,p.s,p.x,p.time);
@@ -331,7 +372,7 @@ function preview(l,p,range=85){
  return list.sort((a,b)=>a.s-b.s);
 }
 function result(l,p){const nt=p.tokens.filter(Boolean).length,ng=p.gates.filter(Boolean).length,allGoals=goldGoal(l,p)&&ng>=l.requiredGates,perfect=p.resets===0&&p.hits===0&&allGoals&&p.time<=l.deadline;return {completed:p.done,reason:p.failReason,requiredTokens:l.requiredTokens,requiredGates:l.requiredGates,goldSides:goldSides(l,p),stars:p.done?(perfect?3:allGoals?2:1):0,time:p.time,tokens:p.tokens.map(Boolean),gates:ng,resets:p.resets,hits:p.hits,damage:Math.round(p.damage),par:l.par,perfect}}
-return {worlds,rows,mechanics,vehicles,paints,config,state,step,reset,restoreCheckpoint,canSaveCheckpoint,saveCheckpoint,result,surface,platformOff,obstacleOff,rngSeed,clamp,mix,goldSides,goldGoal,preview};
+return {worlds,rows,mechanics,vehicles,paints,tuneBoost,config,state,step,reset,restoreCheckpoint,canSaveCheckpoint,saveCheckpoint,result,surface,platformOff,obstacleOff,rngSeed,clamp,mix,goldSides,goldGoal,preview};
 })();
 if(typeof module!=='undefined')module.exports=JAD;
 
@@ -363,7 +404,7 @@ const JADSave=(()=>{
  function merge(a,b){let out=clone(a.rev>=b.rev?a:b);for(let n=1;n<=60;n++){let x=a.stages[n],y=b.stages[n];if(x&&y)out.stages[n]={completed:true,stars:Math.max(x.stars,y.stars),best:x.stars>y.stars?x.best:y.stars>x.stars?y.best:x.best<60&&y.best>=60?y.best:y.best<60&&x.best>=60?x.best:Math.min(x.best,y.best),tokens:x.tokens.map((v,i)=>v||y.tokens[i])};else if(x||y)out.stages[n]=clone(x||y)}out.paints=[...new Set([...a.paints,...b.paints])];out.tunes=[...new Set([...a.tunes,...b.tunes])];return sanitize(out)}
  // The UI never waits for storage permission or an IndexedDB request. Mirror the
  // current record synchronously where possible; use the original DB to reconcile.
- let pendingPrefs={},opened=false,starting=false;
+ let pendingPrefs={},opened=false,initTask=null;
  current=localRead();try{localStorage.setItem(KEY,JSON.stringify(current));backend='localStorage';durable=true}catch(_){}
  const timed=(task,ms=1200)=>new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(Error('Storage timeout')),ms);Promise.resolve(task).then(v=>{clearTimeout(timer);resolve(v)},e=>{clearTimeout(timer);reject(e)})});
  function mirror(s){try{localStorage.setItem(KEY,JSON.stringify(s));durable=true;if(backend!=='IndexedDB')backend='localStorage';return true}catch(_){return false}}
@@ -375,14 +416,36 @@ const JADSave=(()=>{
   req.onsuccess=()=>resolve(req.result);req.onerror=req.onblocked=()=>reject(req.error||Error('IDB unavailable'))})}
  function readDB(){return new Promise((resolve,reject)=>{let r=db.transaction('campaign').objectStore('campaign').get('state');r.onsuccess=()=>resolve(sanitize(r.result));r.onerror=()=>reject(r.error)})}
  function persist(snapshot=current){if(!db)return Promise.resolve(false);let job=async()=>{try{const out=await timed(transact(snapshot));backend='IndexedDB';durable=true;let merged=merge(out,current);if(current.rev>=out.rev)for(let k of ['vehicle','paint','tune','lang','sound','quality'])merged[k]=current[k];mirror(merged);publish(merged);return true}catch(_){db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory';return durable}};queue=queue.then(job,job);return queue}
- async function init(){if(starting)return clone(current);starting=true;try{let found=await timed(openDB(),950);db=found;db.onversionchange=()=>{try{db.close()}catch(_){}db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory'};let old=await timed(readDB(),950);let out=merge(old,current);if(Object.keys(pendingPrefs).length){Object.assign(out,pendingPrefs);out.rev=Math.max(out.rev,current.rev)+1}opened=true;backend='IndexedDB';durable=true;mirror(out);publish(out);persist(out)}catch(_){db=null;opened=true;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory';publish(current)}
- return clone(current)}
+ function init(){if(initTask)return initTask;initTask=(async()=>{try{let found=await timed(openDB(),950);db=found;db.onversionchange=()=>{try{db.close()}catch(_){}db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory'};let old=await timed(readDB(),950);let out=merge(old,current);if(Object.keys(pendingPrefs).length){Object.assign(out,pendingPrefs);out.rev=Math.max(out.rev,current.rev)+1}opened=true;backend='IndexedDB';durable=true;mirror(out);publish(out);persist(out)}catch(_){db=null;opened=true;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory';publish(current)}
+ return clone(current)})();return initTask}
  function update(change,awaitDurability=false){try{let out=merge(localRead(),current),before=clone(out);change(out);for(let k of ['vehicle','paint','tune','lang','sound','quality'])if(!opened&&before[k]!==out[k])pendingPrefs[k]=out[k];out.rev=Math.max(out.rev,current.rev)+1;
   const writable=mirror(out);if(!writable&&!db){backend='memory';durable=false}const result={state:publish(out),durable:writable,backend:writable?backend:'memory'};const committed=persist(out);if(awaitDurability&&!writable)return committed.then(ok=>({state:clone(current),durable:!!ok,backend:ok?backend:'memory'}));return Promise.resolve(result)
  }catch(e){return Promise.reject(e)}}
  function finish(id,r){return update(s=>{if(!r.completed||!allowed(s,id))throw Error('RULE:Invalid stage result');let old=s.stages[id]||{stars:0,best:Infinity,tokens:r.tokens.map(()=>false)};s.stages[id]={completed:true,stars:Math.max(old.stars,r.stars),best:r.stars>old.stars?r.time:r.stars<old.stars?old.best:old.best<60&&r.time>=60?r.time:Math.min(old.best,r.time),tokens:r.tokens.map((v,i)=>v||!!old.tokens[i])}},true)}
  function selectVehicle(n){return update(s=>{if(!vehicleAvailable(s,n))throw Error('RULE:Vehicle locked');s.vehicle=n})}
- function buy(kind,n){return update(s=>{let list=kind==='paint'?s.paints:s.tunes,cost=kind==='paint'?JAD.paints[n]?.cost:tuneCost[n];if(cost===undefined)throw Error('RULE:Invalid item');if(!list.includes(n)){if(backend==='localStorage'&&!db&&!navigator.locks?.request)throw Error('RULE:Purchases require transactional storage in this browser');if(balance(s)<cost)throw Error('RULE:Not enough coins');list.push(n)}s[kind]=n})}
+ function applyPurchase(s,kind,n){
+  if(!['paint','tune'].includes(kind)||!Number.isInteger(n))throw Error('RULE:Invalid item');
+  let list=kind==='paint'?s.paints:s.tunes,cost=kind==='paint'?JAD.paints[n]?.cost:tuneCost[n];
+  if(cost===undefined)throw Error('RULE:Invalid item');
+  if(!list.includes(n)){if(balance(s)<cost)throw Error('RULE:Not enough coins');list.push(n)}s[kind]=n;
+ }
+ function purchaseDB(kind,n){return new Promise((resolve,reject)=>{
+  let tx;try{tx=db.transaction('campaign','readwrite')}catch(e){reject(e);return}
+  const store=tx.objectStore('campaign'),req=store.get('state');let out;
+  req.onsuccess=()=>{try{out=merge(merge(sanitize(req.result),localRead()),current);applyPurchase(out,kind,n);out.rev=Math.max(out.rev,current.rev)+1;store.put(out,'state')}catch(e){reject(e);try{tx.abort()}catch(_){}}};
+  tx.oncomplete=()=>resolve(out);tx.onabort=tx.onerror=()=>reject(tx.error||Error('Purchase transaction failed'));
+ })}
+ async function buy(kind,n){
+  if(!opened)await init();
+  let job=async()=>{
+   if(db){try{const out=await timed(purchaseDB(kind,n),2200);backend='IndexedDB';durable=true;const merged=merge(out,current);mirror(merged);return {state:publish(merged),durable:true,backend}}catch(e){if(String(e.message).startsWith('RULE:'))throw e;db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory'}}
+   // Wallet purchases spend only earned game coins. Use Web Locks when
+   // supported, but do not disable the garage on other mobile browsers.
+   const fallback=()=>update(s=>applyPurchase(s,kind,n),true);
+   return navigator.locks?.request?navigator.locks.request('jad-campaign-wallet',fallback):fallback();
+  };
+  const promise=queue.then(job,job);queue=promise.then(()=>true,()=>false);return promise;
+ }
  function prefs(p){return update(s=>{if(typeof p.sound==='boolean')s.sound=p.sound;if(p.lang)s.lang=p.lang==='ar'?'ar':'en';if(['auto','low','high'].includes(p.quality))s.quality=p.quality})}
  async function refresh(){try{let local=merge(current,localRead());if(db){let got=await timed(readDB(),600);local=merge(local,got)}mirror(local);return publish(local)}catch(_){return clone(current)}}
  addEventListener('storage',e=>{if(e.key===KEY&&backend==='localStorage')refresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
@@ -694,19 +757,56 @@ const JADRenderer=(()=>{
    for(let y=top-phase;y<bottom;y+=period)line(x+width*.012,y,x+width*.188,y,Math.max(.8,width*.013),'#56605d');
    ctx.restore()}
  }
+ const fallbackCrop=[[183,176,353,374],[168,191,384,368],[176,225,367,324]];
+ const paintCache=new Map();
+ function carSource(v){if(valid(cars)&&carFrames)return {im:cars,src:carFrames[v]};const im=fallbackCars[v];return valid(im)?{im,src:fallbackCrop[v]}:null}
+ function coloredSprite(im,src,vehicle,paint){
+  if(!paint||!JAD.paints[paint]?.rgb)return null;
+  const key=(im===cars?'atlas':'fallback')+'-'+vehicle+'-'+paint;
+  if(paintCache.has(key))return paintCache.get(key);
+  try{
+   const u=document.createElement('canvas');let [x,y,w,h]=src;u.width=w;u.height=h;
+   const c=u.getContext('2d',{willReadFrequently:true});c.drawImage(im,x,y,w,h,0,0,w,h);
+   const data=c.getImageData(0,0,w,h),d=data.data,target=JAD.paints[paint].rgb;
+   for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
+    const j=(yy*w+xx)*4;if(d[j+3]<20)continue;
+    const r=d[j],g=d[j+1],b=d[j+2],max=Math.max(r,g,b),min=Math.min(r,g,b),sat=(max-min)/Math.max(1,max),uX=xx/w,uY=yy/h;
+    // Match only the three original body pigments, not grey rubber, glass,
+    // warm dirt, bright tail lights or exposed metal. Keep photographic shading.
+    let body=vehicle===0?(uY>.30&&uY<.77&&g>r+6&&b>r+5&&sat>.13):
+     vehicle===1?(uY>.12&&uY<.70&&uX>.13&&uX<.87&&r>g*1.12&&g>b*1.06&&r-b>21&&g>r*.41&&sat>.22):
+     (uY<.74&&b>r*1.18&&b>g*1.05&&sat>.19);
+    if(!body)continue;
+    const shade=.34+(.2126*r+.7152*g+.0722*b)/120;
+    const mask=clamp((sat-.10)*5,.34,1);
+    for(let k=0;k<3;k++)d[j+k]=Math.round(mix(d[j+k],Math.min(255,target[k]*shade),mask));
+   }
+   c.putImageData(data,0,0);paintCache.set(key,u);return u;
+  }catch(e){return null}
+ }
+ function vehicleColor(v,paint){return paint&&JAD.paints[paint]?.rgb?'rgb('+JAD.paints[paint].rgb.join(',')+')':['#417a79','#ba6a3c','#497eae'][v]}
+ function paintPreview(canvas,v,paint){
+  const source=carSource(v);if(!canvas||!source)return false;
+  const key=v+'-'+paint+'-'+(source.im===cars?'atlas':'fallback');if(canvas.dataset.rendered===key)return true;
+  const pc=canvas.getContext('2d');if(!pc)return false;pc.clearRect(0,0,canvas.width,canvas.height);
+  const {im,src}=source,colored=coloredSprite(im,src,v,paint),scale=Math.min(canvas.width*.82/src[2],canvas.height*.94/src[3]),w=src[2]*scale,h=src[3]*scale;
+  if(colored)pc.drawImage(colored,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+  else pc.drawImage(im,...src,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+  canvas.dataset.rendered=key;return true;
+ }
  function drawCar(l,p,portrait,mode,paint){
   let g=point(p.s,p.x,p.y);let isMenu=mode==='menu',width=Math.min(portrait?W*(isMenu?.50:.30):W*(isMenu?.29:.205),H*(isMenu?.41:.238))*(p.vehicle===1?1.06:p.vehicle===2?.97:1),x=g[0],y=g[1];if(mode==='menu'&&portrait)y=H*.47;
   // Centered shadow follows the car and remains on the ground if airborne.
   if(!p.air){let sh=ctx.createRadialGradient(x,y-width*.04,0,x,y-width*.04,width*.52);sh.addColorStop(0,'rgba(12,11,9,.50)');sh.addColorStop(1,'rgba(12,11,9,0)');ell(x,y-width*.03,width*.52,width*.17,sh)}
-  let im=valid(cars)&&carFrames?cars:fallbackCars[p.vehicle];let src=im===cars?carFrames&&carFrames[p.vehicle]:null;
-  if(valid(im)&&im!==cars){const crop=[[183,176,353,374],[168,191,384,368],[176,225,367,324]][p.vehicle];src=crop}
+  const source=carSource(p.vehicle),im=source?.im,src=source?.src;
   const steer=clamp(p.angle*.9,-.08,.08);ctx.save();ctx.translate(x,y);ctx.rotate(steer);
   if(valid(im)){let aspect=src?src[2]/src[3]:1,height=width/aspect;
-   if(paint&&'filter' in ctx)ctx.filter=['none','hue-rotate(40deg)','hue-rotate(70deg)','hue-rotate(160deg)','brightness(.70)'][paint];
-   if(src)ctx.drawImage(im,...src,-width/2,-height,width,height);else ctx.drawImage(im,-width/2,-height*.83,width,height);draws++;if(src&&!isMenu&&mode!=='crash')treadMotion(im,src,width,height,p);
+   const colored=coloredSprite(im,src,p.vehicle,paint);
+   if(colored)ctx.drawImage(colored,-width/2,-height,width,height);else ctx.drawImage(im,...src,-width/2,-height,width,height);
+   draws++;if(!isMenu&&mode!=='crash')treadMotion(im,src,width,height,p);
   }else{
    // Fully functional vector vehicle when external artwork is unavailable.
-   let c=['#417a79','#ba6a3c','#497eae'][p.vehicle],h=width*.70;
+   let c=vehicleColor(p.vehicle,paint),h=width*.70;
    rect(-width*.47,-h*.42,width*.20,h*.39,'#191d1c');rect(width*.27,-h*.42,width*.20,h*.39,'#191d1c');if(!isMenu&&mode!=='crash')vectorTreads(width,h,p);rect(-width*.39,-h*.85,width*.78,h*.73,c);rect(-width*.30,-h*.79,width*.60,h*.26,'#304951');rect(-width*.46,-h*.18,width*.92,h*.15,'#252c2d');rect(-width*.37,-h*.36,width*.12,h*.13,'#bf3228');rect(width*.25,-h*.36,width*.12,h*.13,'#bf3228');if(p.vehicle===0){ell(0,-h*.38,width*.15,width*.15,'#202728');ell(0,-h*.38,width*.075,width*.075,'#82908f')}
   }
   ctx.restore();
@@ -738,7 +838,7 @@ const JADRenderer=(()=>{
   let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
   lastMs=performance.now()-started;frameCount++;if(mode==='play'){slowFrames=lastMs>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=12&&adaptive>.66){adaptive=Math.max(.66,adaptive*.84);slowFrames=0}}
  }
- return {available:!!ctx,renderer:'Canvas perspective 3.5.4',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
+ return {available:!!ctx,renderer:'Canvas perspective 3.5.5',load,render,resetCamera,startAssets,paintPreview,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
 })();
 
 </script>
@@ -817,16 +917,71 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  },[[tr('Back','رجوع'),hideModal,true]],{wide:true,key:'worlds'})}
  function stageDetails(id){const l=config(id),r=data.stages[id];modal(pad(id)+' · '+stageName(l),box=>{add(box,'p','',worldName(l.theme)+' · '+tr('Par time: ','الزمن المستهدف: ')+fmt(l.par));for(let f of l.flags.filter(x=>mechanics[x]))add(box,'p','',tr(...mechanics[f]));if(l.deadline)add(box,'p','',tr('Deadline: ','الوقت المحدد: ')+fmt(l.deadline));add(box,'p','',tr('Avoid mines · checkpoints available','تجنب الألغام · نقاط حفظ متاحة'));add(box,'p','',tr('Bonus gold: ','الذهب الإضافي: ')+l.requiredTokens+'/'+l.tokens.length+' · '+tr('both sides','من الجهتين')+(l.requiredGates?' · '+tr('Gates: ','البوابات: ')+l.requiredGates+'/'+l.gates.length:''));if(r)add(box,'p','',tr('Best: ','الأفضل: ')+(r.best<60?tr('Earlier route','المسار السابق'):fmt(r.best))+' · '+'★'.repeat(r.stars))},[[tr('Play','العب'),()=>start(id)],[tr('Worlds','العوالم'),()=>worldMenu(l.world),true]],{close:()=>worldMenu(l.world),key:'stage'})}
  $('worlds').onclick=()=>worldMenu(Math.floor((JADSave.stats(data).next-1)/10));
- const paintColors=['#cfbd8b','#318c71','#90bdd3','#a5443d','#47515d'];
- function showGarage(message=''){modal(tr('Garage','المرآب'),box=>{
- let st=JADSave.stats(data);add(box,'p','notice',tr('Balance: ','الرصيد: ')+st.coins+' '+tr('coins · All three vehicles available','عملة · جميع المركبات الثلاث متاحة'));if(message)add(box,'p','notice',message);
- let grid=add(box,'div','vehicle-grid');vehicles.forEach((v,i)=>{let ok=JADSave.vehicleAvailable(data,i),b=button(grid,'',async()=>{try{await JADSave.selectVehicle(i);updateMenu(true);showGarage()}catch(e){showGarage(tr('Vehicle is locked.','المركبة مقفلة.'))}},'vehicle-card'+(data.vehicle===i?' selected':''),!ok);let img=add(b,'img','garage-image');img.src='./vehicle-card-'+i+'-v300.webp';img.alt='';add(b,'b','',vehicleName(v));add(b,'span','',data.vehicle===i?tr('Selected','مختارة'):ok?tr('Select','اختر'):v.unlock+' ★');add(b,'small','',tr(v.desc,v.arDesc));add(b,'span','mini',tr('Steering ','التوجيه ')+Math.round(v.steer*100)+'%')});
- add(box,'div','section-title',tr('Paint','اللون'));let sw=add(box,'div','swatches');paints.forEach((o,i)=>{let b=button(sw,'',()=>buyItem('paint',i,tr(o.name,o.ar),o.cost),' '+(data.paint===i?'selected':''));let tile=add(b,'i','swatch');tile.style.background=paintColors[i];add(b,'span','',tr(o.name,o.ar)+' · '+(data.paints.includes(i)?tr('Owned','مملوك'):o.cost))});
- add(box,'div','section-title',tr('Steering tuning','ضبط التوجيه'));let tunes=add(box,'div','swatches');['Standard','Firm','Precision'].forEach((name,i)=>button(tunes,tr(name,['قياسي','ثابت','دقيق'][i])+' · '+(data.tunes.includes(i)?tr('Owned','مملوك'):JADSave.tuneCost[i]),()=>buyItem('tune',i,tr(name,['قياسي','ثابت','دقيق'][i]),JADSave.tuneCost[i]),data.tune===i?'selected':''));
- add(box,'p','result-rule',tr('Tuning changes damping only. Max speed, jumping and stage access stay equal.','الضبط يغيّر التخميد فقط. السرعة القصوى والقفز وإتاحة المراحل متساوية.'));
- },[[tr('Back','رجوع'),hideModal,true]],{wide:true,key:'garage'})}
- function buyItem(kind,i,name,cost){let owned=(kind==='paint'?data.paints:data.tunes).includes(i);async function purchase(){try{let r=await JADSave.buy(kind,i);data=r.state;updateMenu(true);showGarage(r.durable?tr('Selected.','تم الاختيار.'):tr('Selected for this session only.','تم الاختيار لهذه الجلسة فقط.'))}catch(e){showGarage(e.message?.includes('Not enough')?tr('Not enough coins.','العملات غير كافية.'):tr('Purchase unavailable: storage or transaction issue.','الشراء غير متاح بسبب مشكلة الحفظ.'))}}
- if(owned)return purchase();modal(tr('Unlock ','فتح ')+name,tr('Spend ','أنفق ')+cost+' '+tr('earned game coins? No real money.','عملة من اللعبة؟ لا توجد أموال حقيقية.'),[[tr('Unlock','فتح'),purchase],[tr('Cancel','إلغاء'),()=>showGarage(),true]],{close:()=>showGarage()})}
+ const tuneNames=['Standard','Firm','Precision'],tuneAr=['قياسي','ثابت','دقيق'];
+ let garageBusy=false;
+ function paintName(i){return tr(paints[i].name,paints[i].ar)}
+ function tuneName(i){return tr(tuneNames[i],tuneAr[i])}
+ function paintColor(i,v=data.vehicle){return i?'rgb('+paints[i].rgb.join(',')+')':['#417a79','#ba6a3c','#497eae'][v]}
+ function garagePreview(parent,v,paint,tune,compact=false){
+  const shell=add(parent,'div','garage-preview'+(compact?' compact':''));
+  const canvas=add(shell,'canvas','garage-live');canvas.id='garage-live';canvas.width=440;canvas.height=224;canvas.dataset.vehicle=v;canvas.dataset.paint=paint;
+  canvas.setAttribute('aria-label',vehicleName(vehicles[v])+' · '+paintName(paint));
+  let img=add(shell,'img','garage-fallback');img.src='./vehicle-card-'+v+'-v300.webp';img.alt=vehicleName(vehicles[v]);img.id='garage-fallback';
+  const details=add(shell,'div','garage-preview-info');add(details,'b','',vehicleName(vehicles[v]));add(details,'span','',paintName(paint)+' · '+tuneName(tune));
+  if(!compact){const meters=add(details,'div','garage-metrics');
+   const values=[[tr('Steering','التوجيه'),Math.round(vehicles[v].steer*100)+'%'],[tr('Response','الاستجابة'),Math.round(100*(vehicles[v].damping+JAD.tuneBoost[tune])/vehicles[v].damping)+'%']];
+   for(const [name,val] of values){const item=add(meters,'span');add(item,'small','',name);add(item,'strong','',val)}
+  }
+  updateGaragePreview();
+ }
+ function updateGaragePreview(){const c=$('garage-live'),fallback=$('garage-fallback');if(!c)return;
+  const ok=JADRenderer.paintPreview(c,Number(c.dataset.vehicle),Number(c.dataset.paint));c.hidden=!ok;if(fallback)fallback.hidden=ok;
+ }
+ function showGarage(message=''){
+  data=JADSave.get();
+  modal(tr('Garage','المرآب'),box=>{
+   const st=JADSave.stats(data),wallet=add(box,'div','garage-wallet');
+   add(wallet,'span','',tr('GAME COINS','عملات اللعبة'));add(wallet,'strong','','🪙 '+st.coins);
+   if(message)add(box,'p','notice garage-message',message);
+   garagePreview(box,data.vehicle,data.paint,data.tune);
+   add(box,'div','section-title',tr('Choose vehicle','اختر السيارة'));
+   const grid=add(box,'div','vehicle-grid garage-cars');
+   vehicles.forEach((v,i)=>{const active=data.vehicle===i,b=button(grid,'',async()=>{if(garageBusy)return;garageBusy=true;try{await JADSave.selectVehicle(i);updateMenu(true);showGarage(tr('Vehicle equipped.','تم تجهيز السيارة.'))}catch(e){showGarage(tr('Unable to select vehicle.','تعذر اختيار السيارة.'))}finally{garageBusy=false}},'vehicle-card'+(active?' selected':''));
+    b.setAttribute('aria-pressed',String(active));const img=add(b,'img','garage-image');img.src='./vehicle-card-'+i+'-v300.webp';img.alt='';
+    add(b,'b','',vehicleName(v));add(b,'span','',active?tr('✓ EQUIPPED','✓ مجهزة'):tr('Select · Free','اختر · مجاناً'));
+    add(b,'small','',tr(v.desc.split(' · ')[1],v.arDesc.split(' · ')[1]));
+   });
+   add(box,'div','section-title',tr('Body paint','لون الهيكل'));const sw=add(box,'div','garage-options paint-options');
+   paints.forEach((o,i)=>{const active=data.paint===i,owned=data.paints.includes(i),b=button(sw,'',()=>buyItem('paint',i,paintName(i),o.cost),'garage-option'+(active?' selected':'')+(!owned&&st.coins<o.cost?' needs-coins':''));
+    b.setAttribute('aria-pressed',String(active));const tile=add(b,'i','swatch');tile.style.background=paintColor(i);
+    add(b,'b','',paintName(i));add(b,'small','',active?tr('✓ Equipped','✓ مجهز'):owned?tr('Equip','تجهيز'):'🪙 '+o.cost);if(!owned&&st.coins<o.cost)add(b,'small','need',tr('Need ','ينقصك ')+(o.cost-st.coins));
+   });
+   add(box,'div','section-title',tr('Steering response','استجابة التوجيه'));const tunes=add(box,'div','garage-options tune-options');
+   tuneNames.forEach((name,i)=>{const active=data.tune===i,owned=data.tunes.includes(i),cost=JADSave.tuneCost[i],b=button(tunes,'',()=>buyItem('tune',i,tuneName(i),cost),'garage-option'+(active?' selected':'')+(!owned&&st.coins<cost?' needs-coins':''));
+    b.setAttribute('aria-pressed',String(active));add(b,'b','',tuneName(i));add(b,'span','tune-response','+'+Math.round(JAD.tuneBoost[i]/vehicles[data.vehicle].damping*100)+'%');add(b,'small','',active?tr('✓ Equipped','✓ مجهز'):owned?tr('Equip','تجهيز'):'🪙 '+cost);if(!owned&&st.coins<cost)add(b,'small','need',tr('Need ','ينقصك ')+(cost-st.coins));
+   });
+   add(box,'p','result-rule',tr('Response changes how quickly the car reacts to steering; maximum speed is unchanged. All three cars are free.','الاستجابة تغيّر سرعة تجاوب السيارة مع التوجيه؛ السرعة القصوى ثابتة. المركبات الثلاث مجانية.'));
+   if(!JADSave.status().durable)add(box,'p','notice',tr('Storage unavailable · session-only progress.','الحفظ غير متاح · التقدم لهذه الجلسة فقط.'));
+  },[[tr('PLAY NOW · Level ','العب الآن · مرحلة ')+pad(JADSave.stats(data).next),()=>start(JADSave.stats(JADSave.get()).next)],[tr('Back','رجوع'),hideModal,true]],{wide:true,key:'garage'});
+  $('dialog').classList.add('garage-dialog');updateGaragePreview()
+ }
+ function buyItem(kind,i,name,cost){
+  if(garageBusy)return;data=JADSave.get();
+  const owned=(kind==='paint'?data.paints:data.tunes).includes(i),balance=JADSave.stats(data).coins;
+  async function purchase(){if(garageBusy)return;garageBusy=true;
+   const buttons=$('actions').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
+   try{const r=await JADSave.buy(kind,i);data=r.state;updateMenu(true);cue('token');showGarage(r.durable?tr('✓ Equipped and saved.','✓ تم التجهيز والحفظ.'):tr('✓ Equipped for this session only.','✓ تم التجهيز لهذه الجلسة فقط.'))}
+   catch(e){showGarage(e.message?.includes('Not enough')?tr('Not enough game coins. Complete more stages.','عملات اللعبة غير كافية. أكمل مراحل إضافية.'):tr('Could not equip item. Please try again.','تعذر التجهيز، حاول مرة أخرى.'))}
+   finally{garageBusy=false}
+  }
+  if(owned)return purchase();
+  modal(tr('Preview · ','معاينة · ')+name,box=>{
+   garagePreview(box,data.vehicle,kind==='paint'?i:data.paint,kind==='tune'?i:data.tune,true);
+   add(box,'p','',tr('Unlock with ','فتح مقابل ')+cost+' '+tr('game coins. No real money.','عملة داخل اللعبة. لا توجد أموال حقيقية.'));
+   add(box,'p','notice',balance>=cost?tr('Balance after purchase: ','الرصيد بعد الشراء: ')+(balance-cost):tr('Earn ','اجمع ')+(cost-balance)+tr(' more coins to unlock.',' عملة إضافية للفتح.'));
+  },[[tr('Unlock & equip','فتح وتجهيز'),purchase,false,balance<cost],[tr('Back to garage','العودة إلى المرآب'),()=>showGarage(),true]],{close:()=>showGarage(),key:'garage-purchase'});
+  $('dialog').classList.add('garage-dialog');updateGaragePreview()
+ }
  $('garage').onclick=()=>showGarage();
  function settingsMenu(){modal(tr('Settings','الإعدادات'),box=>{
  let row=add(box,'div','settings-row');add(row,'span','',tr('Language','اللغة'));button(row,lang==='ar'?'English':'العربية',async()=>{await toggleLang();settingsMenu()});
@@ -838,7 +993,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  $('settings').onclick=settingsMenu;
  async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
  $('lang').onclick=toggleLang;
- function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.5.4',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.5.5',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
  function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
  function updateAuto(){const b=$('auto-drive');b.textContent=autoDrive?tr('AUTO ON','تلقائي ✓'):tr('AUTO OFF','يدوي');b.setAttribute('aria-pressed',String(autoDrive));b.setAttribute('aria-label',tr('Automatic accelerator','التسارع التلقائي'));$('hud').classList.toggle('auto-running',autoDrive);$('drive-help').textContent=autoDrive?tr('Touch either side to steer · Brake to slow','المس يمين أو يسار الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه');}
  $('auto-drive').onclick=()=>{autoOverride=true;autoDrive=!autoDrive;updateAuto();markInput()};
@@ -956,10 +1111,11 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  function frame(t){requestAnimationFrame(frame);let raw=t-lastFrame;lastFrame=t;let dt=clamp(raw/1000,0,.25);
  if(mode==='play'){if(raw>0&&runTrace.length<18000)runTrace.push(raw);if(noticeTime>0){noticeTime-=dt;if(noticeTime<=0)$('hint').classList.remove('show')}acc=Math.min(acc+dt,.25);while(acc>=1/120&&mode==='play'){let old=p.resets,oldAir=p.air;step(level,p,driveInput(),1/120);if(oldAir&&!p.air&&p.resets===old)cue('landing');acc-=1/120;if(p.resets>old){JADRenderer.resetCamera();clearInput()}if(p.notice){let n=noticeMap[p.notice];if(n)say(...n);if(p.notice==='token'||p.notice==='gate')cue('token');if(['hit','wall','rail','fall'].includes(p.notice))cue('impact');p.notice=''}if(p.done||p.failed){finish();break}}try{if(mode==='play')JADAudio.update(p,driveInput(),dt)}catch(e){console.warn('Audio:',e);JADAudio.stop()};metricsTimer+=dt;if(metricsTimer>.065){updateHUD();metricsTimer=0}}
  if(mode==='crash'){p.blastAge+=Math.min(.2,Math.max(0,raw/1000));if(p.blastAge>=1.25)crashResult()}
+ if(dialogKey==='garage'||dialogKey==='garage-purchase')updateGaragePreview();
  if(mode==='play'||mode==='crash'||mode==='menu'||firstFrameMs===null&&mode==='finish'){try{JADRenderer.render(level,p,mode,dt,data.paint,t/1000)}catch(e){console.error('Render:',e);if(mode==='play'){pause();say('Drawing error. Resume or restart.','خطأ في العرض، تابع أو أعد التشغيل.')}return};if(mode==='play'&&startMark){if(firstFrameMs===null)firstFrameMs=performance.now()-startMark;if(inputMark){inputTimes.push(performance.now()-inputMark);inputMark=0}}}
  }
  $('view').addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;JADAudio.stop();clearInput();if(mode==='play')mode='pause';modal(tr('Graphics interrupted','توقف العرض'),tr('Restart using the lightweight compatibility renderer. Your saved progress is kept; the unfinished run must be restarted.','أعد التشغيل بالعرض الخفيف المتوافق. يبقى تقدمك المحفوظ، وتُعاد الجولة غير المكتملة.'),[[tr('Compatibility mode','وضع التوافق'),()=>{let u=new URL(location.href);u.searchParams.set('renderer','canvas');location.href=u.href}]],{close:()=>{}})});
- window.jadDiagnostics=()=>({mode,autoDrive,inputs:driveInput(),stage:level.id,car:p.vehicle,s:p.s,x:p.x,y:p.y,speed:p.speed,elapsed:p.time,checkpoint:p.cp,checkpointTime:p.cpTime,resets:p.resets,tokens:[...p.tokens],gates:[...p.gates],stars:p.done?result(level,p).stars:0,audio:JADAudio.status(),storage:JADSave.status(),progress:JADSave.stats(data),...metrics()});
+ window.jadDiagnostics=()=>({mode,autoDrive,inputs:driveInput(),stage:level.id,car:p.vehicle,paint:data.paint,tune:p.tune,garage:{vehicle:data.vehicle,paint:data.paint,tune:data.tune,paints:data.paints,tunes:data.tunes},s:p.s,x:p.x,y:p.y,speed:p.speed,elapsed:p.time,checkpoint:p.cp,checkpointTime:p.cpTime,resets:p.resets,tokens:[...p.tokens],gates:[...p.gates],stars:p.done?result(level,p).stars:0,audio:JADAudio.status(),storage:JADSave.status(),progress:JADSave.stats(data),...metrics()});
  JADRenderer.load(level,quality);langApply();updateMenu(true);$('start').disabled=!JADRenderer.available;
  if(!JADRenderer.available)info(tr('Graphics unavailable','العرض غير متاح'),[tr('Canvas could not start. Open this page in Chrome or Safari.','تعذر فتح Canvas. افتح الصفحة في Chrome أو Safari.')]);
  requestAnimationFrame(frame);
