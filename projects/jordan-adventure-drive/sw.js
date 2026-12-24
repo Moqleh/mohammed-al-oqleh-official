@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='jad-campaign-1.0.1',FILES=['./','./index.html','./campaign.css','./stages.js','./car.js','./save.js','./renderer-v101.js','./campaign-v101.js','./token.mp3','./complete.mp3','./car-left.webp','./car-rear.webp','./car-right.webp','./icon.svg','./manifest.webmanifest'];
+const CACHE='jad-campaign-1.0.2',FILES=['./','./index.html','./campaign.css','./stages.js','./car.js','./save.js','./renderer-v102.js','./campaign-v102.js','./token.mp3','./complete.mp3','./car-left.webp','./car-rear.webp','./car-right.webp','./icon.svg','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('jad-prototype-')||k.startsWith('jad-campaign-'))&&k!==CACHE).map(k=>caches.delete(k))))));
 // New versions wait until the old client closes. No forced reload during a race.

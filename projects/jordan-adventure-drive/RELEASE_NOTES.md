@@ -26,3 +26,4 @@ Restore the preceding Git commit's index.html and sw.js (or open prototype.html)
 - 1.0.1 renders original high-detail Explorer car sprites from the existing Blender model in Canvas compatibility; WebGL still uses the original 3D mesh. Simplified compatibility terrain geometry remains.
 - Added versioned script names to prevent active old service workers from returning outdated scripts on a network navigation.
 - The cloud environment is not a reference mobile or laptop and timing observed there is not evidence of device performance. Physical-device benchmark acceptance remains open.
+- 1.0.2 mirrors the menu preview camera in Arabic so the vehicle is not hidden by the RTL menu.
