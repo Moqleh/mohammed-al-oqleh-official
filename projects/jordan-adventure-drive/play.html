@@ -144,7 +144,7 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 #missionbar{margin-top:4px;gap:4px}
 #route-guide{margin-top:5px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:min(100%,360px);pointer-events:none;direction:ltr}
 .guide-item{color:#e8edf1;background:#10222bdf;border:1px solid #ffffff16;border-radius:7px;padding:5px 3px;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:clamp(9px,2.65vw,11px);font-weight:760;line-height:1.14;font-variant-numeric:tabular-nums}
-.guide-item.gold,.guide-item.finish{color:#ffe3a1;border-color:#dca64b77}.guide-item.mine,.guide-item.hazard{color:#ffb29c;background:#421d17df;border-color:#f28c674d}.guide-item.gate{color:#b5e8de}.guide-item.empty{opacity:0}
+.guide-item.gold,.guide-item.finish{color:#ffe3a1;border-color:#dca64b77}.guide-item.mine,.guide-item.hazard{color:#ffb29c;background:#421d17df;border-color:#f28c674d}.guide-item.gate{color:#b7e8ff;background:#133c58e9;border-color:#54b7f077}.guide-item.checkpoint{color:#b6ffcc;background:#0c5135e9;border-color:#55d98599}.guide-item.empty{opacity:0}
 #hud #hint{margin-top:6px;font-size:12px;padding:7px 10px}
 #drive-help.quiet-help{visibility:hidden}#drive-help.missed{background:#50291ae8;color:#ffe4b1}
 @media(max-width:650px){#hud .hudtop>div:not(.hud-actions){max-width:53%}#hud .hudtop small{font-size:9px;margin-bottom:2px}#hud .hudtop strong{font-size:11px}#hud .hudtop>div{padding:5px 7px}#hud .hud-actions button{height:38px}#hud .metrics small{font-size:8px}#hud .track{max-width:100%}#hud .metrics{gap:clamp(12px,3.9vw,19px)}#route-guide{width:100%;max-width:360px}}
@@ -162,7 +162,7 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="auto-drive" aria-pressed="false" aria-label="Automatic accelerator">AUTO OFF</button><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small id="token-label">ALL GOLD</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="missionbar" aria-label="Challenge goals"><span id="mission-sector">Sector 1/6</span><span id="mission-gold">L ○ · R ○</span><span id="mission-gates" hidden>Gates 0/2</span><span id="mission-hits">CLEAN RUN</span><span id="mission-resets" hidden>Resets 0/3</span></div><div id="route-guide" aria-label="Upcoming route objects"><span class="guide-item"></span><span class="guide-item"></span><span class="guide-item"></span></div><div id="hint" role="status" aria-live="polite"></div><div id="drive-help" role="status">Hold DRIVE · touch arrows to steer</div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Retry checkpoint">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.5.3</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.5.4</span></div></footer>
 </main>
 
 
@@ -525,9 +525,74 @@ const JADRenderer=(()=>{
     const font=Math.min(bannerH*.66,(right-left)*.134,W*.072);if(font>=7){ctx.fillStyle='#fff4d5';ctx.font='900 '+Math.round(font)+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(document.body.dir==='rtl'?'النهاية':'FINISH',clamp((left+right)/2,Math.min(W*.5,Math.max(30,font*2)),W-Math.min(W*.5,Math.max(30,font*2))),top+bannerH*.52);ctx.textBaseline='alphabetic'}}
    return;
   }
-  let a=groundPoint(s,x-w,y),b=groundPoint(s,x+w,y),height=checkpoint?1.85:1.52,dy=g[1]-point(s,x,y)[1],u=point(s,x-w,y+height),v=point(s,x+w,y+height),rw=Math.max(2,a[2]*.10);u[1]+=dy;v[1]+=dy;
-  line(a[0],a[1],b[0],b[1],rw*.85,c);
-  line(a[0],a[1],u[0],u[1],rw+1,'#27302f');line(b[0],b[1],v[0],v[1],rw+1,'#27302f');line(a[0],a[1],u[0],u[1],rw*.68,c);line(b[0],b[1],v[0],v[1],rw*.68,c);
+  // Two visually separate, passable structures: a blue rally gate for a
+  // bonus objective, and a numbered full-width green checkpoint gantry.
+  // The header is above the vehicle; nothing blocks the driving lane.
+  const saved=checkpoint&&s<=p.cp,ar=document.body.dir==='rtl';
+  const hue=checkpoint?'#20a961':'#258fd7',light=checkpoint?'#96ffc5':'#a1e7ff',dark=checkpoint?'#0b4b34':'#103c60';
+  const width=checkpoint?l.road+.18:w,headY=checkpoint?3.85:2.85,dy=g[1]-point(s,x,y)[1];
+  const a=groundPoint(s,x-width,y),b=groundPoint(s,x+width,y),u=point(s,x-width,y+headY),v=point(s,x+width,y+headY);
+  u[1]+=dy;v[1]+=dy;
+  const post=clamp(g[2]*(checkpoint?.29:.20),2.0,Math.min(W*.085,H*.065));
+  const left=u[0]-post*.65,right=v[0]+post*.65,span=right-left,bannerH=clamp(g[2]*(checkpoint?.91:.71),10,H*.12),top=(u[1]+v[1])*.5-bannerH;
+  if(span<6||right<0||left>W)return;
+  // Ground stripe: green save stripe across the trail, or two blue inward
+  // chevrons marking just the lane that actually earns a gate.
+  const z=s-.90,frontL=groundPoint(z,l.C(z)+(x-l.C(s))-width,surface(l,z,l.C(z),p.time)),frontR=groundPoint(z,l.C(z)+(x-l.C(s))+width,surface(l,z,l.C(z),p.time));
+  poly([a[0],a[1],b[0],b[1],frontR[0],frontR[1],frontL[0],frontL[1]],checkpoint?'#20a961db':'#1886cdbf');
+  if(checkpoint){
+   for(let i=0;i<6;i++){let k=(i+.5)/6,xx=mix(frontL[0],frontR[0],k),yy=mix(frontL[1],frontR[1],k);line(xx-post*.40,yy,xx+post*.40,yy,Math.max(1,post*.38),'#e4ffed')}
+  }else{
+   for(const side of [-1,1]){let q=point(s,x+side*width*.60,y+.05),mid=point(s,x+side*width*.33,y+.05);q[1]+=dy;mid[1]+=dy;line(q[0],q[1]-post*.48,mid[0],mid[1],post*.36,'#e0f7ff');line(q[0],q[1]+post*.48,mid[0],mid[1],post*.36,'#e0f7ff')}
+  }
+  // Substantial contrasting supports, stable footings and reflective bands.
+  for(const [foot,head] of [[a,u],[b,v]]){
+   ell(foot[0],foot[1],post*.85,post*.26,'rgba(20,20,16,.38)');
+   line(foot[0],foot[1],head[0],head[1],post*1.70,'#14242a');
+   line(foot[0],foot[1]-post*.14,head[0],head[1],post*1.18,hue);
+   line(foot[0],foot[1]-post*.13,head[0],head[1],post*.35,light);
+   for(let k of [.18,.74]){let sy=mix(foot[1],head[1],k);rect(foot[0]-post*.61,sy,post*1.22,Math.max(1,post*.44),'#f0f9f4')}
+   rect(foot[0]-post*.92,foot[1]-post*.32,post*1.84,post*.34,'#233438');
+  }
+  rect(left,top,span,bannerH,dark);rect(left,top,span,Math.max(2,bannerH*.10),light);rect(left,top+bannerH*.90,span,Math.max(1.5,bannerH*.10),hue);
+  // The checkmark denotes saved progress, whereas a downward arrow just
+  // invites the player through the smaller blue bonus gate.
+  const label=checkpoint?(ar?'نقطة حفظ '+(l.cps.indexOf(s)+1):(saved?'SAVED ':'CHECKPOINT ')+(l.cps.indexOf(s)+1)):(ar?'اعبر':'GATE');
+  const iconW=checkpoint?Math.min(bannerH*.86,span*.16):Math.min(bannerH*.75,span*.22),iconX=left+iconW*.71;
+  rect(left+iconW*.14,top+bannerH*.18,iconW,bannerH*.64,hue);
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 '+Math.max(7,Math.round(bannerH*.63))+'px Arial,sans-serif';
+  // Draw the symbols as strokes so even phones missing a symbol font see
+  // the save check or the blue gate's downward arrow.
+  const iy=top+bannerH*.52,ir=Math.min(iconW*.28,bannerH*.19),iw=Math.max(1.2,bannerH*.075);
+  if(checkpoint){line(iconX-ir,iy,iconX-ir*.25,iy+ir*.63,iw,'#fff');line(iconX-ir*.25,iy+ir*.63,iconX+ir,iy-ir*.72,iw,'#fff')}
+  else{line(iconX,iy-ir,iconX,iy+ir,iw,'#fff');line(iconX-ir*.65,iy+ir*.28,iconX,iy+ir,iw,'#fff');line(iconX+ir*.65,iy+ir*.28,iconX,iy+ir,iw,'#fff')}
+  const available=span-iconW*1.35,fs=Math.min(bannerH*.55,available/(label.length*.62),W*.055);
+  if(fs>=6.5){ctx.font='900 '+Math.round(fs)+'px Arial,sans-serif';ctx.fillStyle='#f5fff9';ctx.fillText(label,left+iconW*1.22+available*.48,top+bannerH*.52)}
+  ctx.textBaseline='alphabetic';
+
+ }
+ function warningBarrier(s,x,y,o,g){
+  // Red / ivory reflective road barricade, not a confusing stick or passable gate.
+  // The visible barricade covers the actual obstacle width; the collision margin
+  // accounts for the size of the player's vehicle.
+  const a=groundPoint(s,x-o.width,y),b=groundPoint(s,x+o.width,y),scale=g[2],width=b[0]-a[0];
+  if(width<1||b[0]<0||a[0]>W)return;
+  const gy=g[1],bh=clamp(scale*.76,3,H*.16),boardY=gy-bh*1.36,bottom=boardY+bh,post=clamp(scale*.13,1.1,11);
+  // Two legs and rubber bases physically contact the road.
+  for(const k of [.13,.87]){const xx=mix(a[0],b[0],k);line(xx,gy,xx,boardY+bh*.22,post*1.5,'#313c40');rect(xx-post*1.5,gy-post*.38,post*3,post*.38,'#202b2e')}
+  rect(a[0]-post*.35,boardY-post*.40,width+post*.7,bh+post*.80,'#492522');
+  rect(a[0],boardY,width,bh,'#c52e29');
+  ctx.save();ctx.beginPath();ctx.rect(a[0],boardY,width,bh);ctx.clip();
+  const band=Math.max(3,bh*.64);
+  for(let i=-1;i<Math.ceil(width/band)+1;i++){const xx=a[0]+i*band*2;poly([xx,boardY,xx+band,boardY,xx+band+bh*.58,bottom,xx+bh*.58,bottom],'#fff2dd')}
+  ctx.restore();rect(a[0],boardY,width,Math.max(1,bh*.065),'#ffd1ae');
+  // Compact warning sign fixed to the centre of the barricade.
+  if(width>=20&&bh>=8){
+   const r=Math.min(bh*.67,width*.26),cy=boardY+bh*.50,cx=g[0];
+   rect(cx-r*.86,cy-r*.68,r*1.72,r*1.36,'#99231d');
+   line(cx-r*.32,cy-r*.32,cx+r*.32,cy+r*.32,Math.max(1,r*.16),'#fff9e7');
+   line(cx+r*.32,cy-r*.32,cx-r*.32,cy+r*.32,Math.max(1,r*.16),'#fff9e7');
+  }
  }
  function goldToken(l,p,o){
   const x=l.C(o.s)+o.off,y=surface(l,o.s,x,p.time),base=anchored(o.s,x,y);if(!base||o.s<p.s-.15)return;
@@ -574,7 +639,7 @@ const JADRenderer=(()=>{
     if(z>7){const h=z*1.12,yy=cy-h*.48;poly([g[0],yy-h*.86,g[0]-h*.58,yy+h*.20,g[0]+h*.58,yy+h*.20],'#171b20');poly([g[0],yy-h*.73,g[0]-h*.46,yy+h*.11,g[0]+h*.46,yy+h*.11],'#ffb72c');rect(g[0]-h*.07,yy-h*.42,h*.14,h*.29,'#231b17');ell(g[0],yy-h*.03,h*.075,h*.075,'#231b17')}
    }
    else if(o.kind==='rock')poly([g[0]-r,g[1],g[0]-r*.8,g[1]-r*.7,g[0]-.15*r,g[1]-r,g[0]+r*.55,g[1]-r*.75,g[0]+r,g[1]],'#80614b');
-   else if(o.kind==='barrier'||o.kind==='roadblock'){box(o.s,x,y,o.width*2,.80,'#da782f','#f8d093');line(g[0]-r*.75,g[1]-.12*r,g[0]+r*.75,g[1]-.68*r,Math.max(1,r*.12),'#f4d282')}
+   else if(o.kind==='barrier'||o.kind==='roadblock')warningBarrier(o.s,x,y,o,g)
    else box(o.s,x,y,o.width*2,.70,o.kind==='log'?'#563a25':'#51646a','#bcaa89');
   }));
   return a.sort((x,y)=>y.s-x.s)
@@ -673,7 +738,7 @@ const JADRenderer=(()=>{
   let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
   lastMs=performance.now()-started;frameCount++;if(mode==='play'){slowFrames=lastMs>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=12&&adaptive>.66){adaptive=Math.max(.66,adaptive*.84);slowFrames=0}}
  }
- return {available:!!ctx,renderer:'Canvas perspective 3.5.3',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
+ return {available:!!ctx,renderer:'Canvas perspective 3.5.4',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
 })();
 
 </script>
@@ -735,6 +800,7 @@ $('how').onclick=()=>info(tr('How to play','طريقة اللعب'),[
  tr('Mobile: AUTO drives forward automatically. Touch the left or right side of the road, or hold the arrow buttons, to steer. Hold BRAKE to slow down. Switch AUTO off for manual DRIVE. Keyboard: W / ↑, A/D, S / ↓; R resets.','على الجوال: القيادة التلقائية تشغّل السيارة وتسرّع مباشرة. المس يسار أو يمين الطريق أو اضغط الأسهم للتوجيه. اضغط الفرامل للإبطاء. أوقف الوضع التلقائي للتحكم بدواسة البنزين يدوياً. لوحة المفاتيح: W / ↑ و A/D و S / ↓ و R للإعادة.'),
  tr('Cross the finish before time expires to unlock the next stage. Collect all gold and pass the required gates for bonus stars. A mine or collision returns you to the last checkpoint, restoring its gold, gates and timer.','اعبر خط النهاية قبل انتهاء الوقت لفتح المرحلة التالية. اجمع كل الذهب واعبر البوابات المطلوبة للنجوم الإضافية. عند الاصطدام أو اللغم تعود لآخر نقطة حفظ مع الذهب والبوابات والوقت عندها.'),
  tr('The route preview shows the next three objects: gold and gate arrows point toward them, red warnings point to the safer side. If you miss gold, hold BRAKE to reverse or retry the checkpoint. Every reached checkpoint saves progress.','يعرض دليل المسار العناصر الثلاثة القادمة: أسهم الذهب والبوابات باتجاهها، والتحذير الأحمر باتجاه الجانب الأكثر أماناً. إذا فاتك الذهب اضغط الفرامل للرجوع أو أعد من نقطة الحفظ السابقة. تُحفظ كل نقطة تقدم تصل إليها.'),
+ tr('Road signs: drive THROUGH the blue GATE; the green CHECKPOINT saves your progress; steer AROUND red-and-white barricades.','إشارات الطريق: اعبر البوابة الزرقاء، نقطة الحفظ الخضراء تحفظ تقدمك، وتجنب الحاجز الأحمر والأبيض.'),
  tr('Finish in time: one star. All gold and required gates: two stars. Complete all goals without a crash or retry: three stars. Every successful finish advances automatically after saving.','النهاية ضمن الوقت: نجمة. كل الذهب والبوابات المطلوبة: نجمتان. تحقيق الأهداف دون اصطدام أو إعادة: ثلاث نجوم. كل فوز ينقلك تلقائياً بعد حفظ النتيجة.'),
  tr('Six challenge sectors per stage. Finish in time to unlock the next. Replay to improve your stars and gold. All stages can be completed with Explorer; garage tuning only changes steering response.','ستة قطاعات تحدٍ في كل مرحلة، أنه المسار ضمن الوقت لتفتح التالية. أعد اللعب لتحسين النجوم والذهب. يمكن إكمال جميع المراحل بسيارة إكسبلورر؛ التعديلات تغير استجابة التوجيه فقط.')
 ]);
@@ -772,7 +838,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  $('settings').onclick=settingsMenu;
  async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
  $('lang').onclick=toggleLang;
- function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.5.3',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.5.4',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
  function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
  function updateAuto(){const b=$('auto-drive');b.textContent=autoDrive?tr('AUTO ON','تلقائي ✓'):tr('AUTO OFF','يدوي');b.setAttribute('aria-pressed',String(autoDrive));b.setAttribute('aria-label',tr('Automatic accelerator','التسارع التلقائي'));$('hud').classList.toggle('auto-running',autoDrive);$('drive-help').textContent=autoDrive?tr('Touch either side to steer · Brake to slow','المس يمين أو يسار الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه');}
  $('auto-drive').onclick=()=>{autoOverride=true;autoDrive=!autoDrive;updateAuto();markInput()};
@@ -818,7 +884,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  function resume(){if(mode!=='pause')return;unlockSound();hideModal();mode='play';lastFrame=performance.now();acc=0}
  function menu(){JADAudio.stop();mode='menu';clearInput();hideModal();document.body.classList.remove('playing');$('menu').hidden=false;$('hud').hidden=true;updateMenu(true)}
  function updateGuide(){
- const objects=JAD.preview(level,p,130).slice(0,3),labels={gold:['Gold','ذهب','◆'],gate:['Gate','بوابة','▥'],mine:['Mine','لغم','⚠'],hazard:['Hazard','عقبة','!'],bridge:['Bridge','جسر','═'],platform:['Deck','منصة','═'],gap:['Jump','قفزة','↑'],water:['Water','مياه','≈'],finish:['Finish','النهاية','⚑'],checkpoint:['Save','حفظ','✓']};
+ const objects=JAD.preview(level,p,130).slice(0,3),labels={gold:['Gold','ذهب','◆'],gate:['Gate','بوابة','↓'],mine:['Mine','لغم','⚠'],hazard:['Hazard','عقبة','!'],bridge:['Bridge','جسر','═'],platform:['Deck','منصة','═'],gap:['Jump','قفزة','↑'],water:['Water','مياه','≈'],finish:['Finish','النهاية','⚑'],checkpoint:['CP','حفظ','✓']};
  const key=lang+'|'+objects.map(o=>o.kind+Math.round(o.distance)+Math.round(o.off*2)).join('|');if(key===lastGuide)return;lastGuide=key;
  const box=$('route-guide');for(let i=0;i<3;i++){const el=box.children[i],o=objects[i];if(!o){el.className='guide-item empty';el.textContent='—';continue}
  const [en,ar,icon]=labels[o.kind],danger=o.kind==='mine'||o.kind==='hazard',side=danger?(o.off>.15?'←':o.off<-.15?'→':p.x-level.C(p.s)<=0?'←':'→'):(o.off<-.5?'←':o.off>.5?'→':'↑');el.className='guide-item '+o.kind;
@@ -832,11 +898,12 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  const sector=Math.max(1,Math.min(6,1+Math.floor(p.s/level.end*6)));$('mission-sector').textContent=tr('Sector ','قطاع ')+sector+'/6';if(sector>lastSector){lastSector=sector;if(mode==='play')say('Sector '+sector+'/6 · Keep it clean','قطاع '+sector+'/6 · قيادة نظيفة',1.45)}let g=$('mission-gold');g.textContent=tr('L '+(sides.left?'✓':'○')+' · R '+(sides.right?'✓':'○'),'يسار '+(sides.left?'✓':'○')+' · يمين '+(sides.right?'✓':'○'));g.classList.toggle('met',goldOK);
  g=$('mission-gates');g.hidden=!level.requiredGates;g.textContent=tr('Gates ','بوابات ')+ng+'/'+level.requiredGates;g.classList.toggle('met',gateOK);
  g=$('mission-hits');g.textContent=p.hits||p.resets?tr('RECOVERY','استعادة'):tr('CLEAN RUN','قيادة نظيفة');g.classList.toggle('danger',false);g.classList.toggle('met',!(p.hits||p.resets));
- g=$('mission-resets');g.hidden=false;const cpNo=Math.max(0,level.cps.indexOf(p.cp)+1);g.textContent=tr('CP ','حفظ ')+cpNo+'/'+level.cps.length;g.classList.toggle('danger',false);g.classList.toggle('met',cpNo>0);
+ g=$('mission-resets');g.hidden=false;const cpNo=Math.max(0,level.cps.indexOf(p.cp)+1);g.textContent=tr('Checkpoint ','نقطة حفظ ')+cpNo+'/'+level.cps.length;g.classList.toggle('danger',false);g.classList.toggle('met',cpNo>0);
  const next=level.structures.find(q=>q.a>p.s-3&&q.a-p.s<14);
  const mine=level.obstacles.find(o=>o.kind==='mine'&&o.s>=p.s-1&&o.s-p.s<38);const hazard=level.obstacles.find(o=>o.s>p.s-1&&o.s-p.s<13&&Math.abs(JAD.obstacleOff(o,p.time)-(p.x-level.C(p.s)))<o.width+1.2);
  const targets=[...level.tokens.map((o,i)=>({...o,kind:'gold',collected:p.tokens[i]})),...level.gates.map((o,i)=>({...o,kind:'gate',collected:p.gates[i]}))].filter(o=>!o.collected&&o.s>=p.s-1).sort((a,b)=>a.s-b.s);
  const target=targets[0];let objective;
+ const cpAhead=level.cps.find(s=>s>p.cp&&s>=p.s-1&&s-p.s<=28);
  const missed=level.tokens.findIndex((o,i)=>!p.tokens[i]&&p.s>o.s+2.2);
  if(missed>=0&&missed!==missedNotice){missedNotice=missed;say('Gold missed! Brake to reverse or retry checkpoint.','فاتك الذهب! اضغط الفرامل للرجوع أو أعد من نقطة الحفظ.',2.8)}
  if(missed<0)missedNotice=-1;
@@ -846,6 +913,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  if(mine){let off=JAD.obstacleOff(mine,p.time),safe=off>.05?'←':off<-.05?'→':p.x-level.C(p.s)<0?'←':'→';objective=tr('⚠ MINE ','⚠ لغم ')+safe+' '+Math.max(0,Math.round(mine.s-p.s))+' m'}
  else if(next)objective=next.type==='gap'?tr('Jump ahead','قفزة أمامك'):next.type==='platform'?tr('Moving platform','منصة متحركة'):next.type==='water'?tr('Shallow water','مياه ضحلة'):tr('Cross the bridge','اعبر الجسر');
  else if(hazard)objective=tr('Avoid obstacle!','تجنب العقبة!');
+ else if(cpAhead!==undefined)objective=tr('✓ CHECKPOINT ','✓ نقطة حفظ ')+(level.cps.indexOf(cpAhead)+1)+' · '+Math.max(0,Math.round(cpAhead-p.s))+' m';
  else if(missed>=0)objective=tr('Gold behind ↓','ذهب خلفك ↓')+' '+Math.round(p.s-level.tokens[missed].s)+' m';
  else if(target){let d=target.off-(p.x-level.C(p.s)),arrow=d<-.45?'←':d>.45?'→':'↑';objective=(target.kind==='gold'?tr('Gold','ذهب'):tr('Gate','بوابة'))+' '+arrow+' '+Math.max(0,Math.round(target.s-p.s))+' m'}
  else objective=tr('FINISH ','النهاية ')+Math.max(0,Math.round(level.end-p.s))+' m';
