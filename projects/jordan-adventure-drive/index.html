@@ -1,7 +1,83 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c1e"><meta name="description" content="Explore six Jordanian landscapes in an original, free 3D off-road driving game. 60 stages and three vehicles."><title>Jordan Adventure Drive | Mohammed Al-Oqleh</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./campaign-v210.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c1e"><meta name="description" content="Explore six Jordanian landscapes in an original, free off-road driving game. 60 stages and three vehicles."><title>Jordan Adventure Drive | Mohammed Al-Oqleh</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101819;color:#fff;font-family:Arial,"Segoe UI",sans-serif}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}button:disabled{opacity:.48;cursor:not-allowed}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffe5a8;outline-offset:2px}[hidden]{display:none!important}#app{height:100vh;height:100dvh;position:relative;overflow:hidden;isolation:isolate}#view{position:absolute;inset:0;width:100%;height:100%;display:block;background:#91bccb}#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,14,17,.97),rgba(6,14,17,.78) 26%,rgba(6,14,17,.28) 57%,transparent 80%),linear-gradient(0deg,#071114d9,transparent 22%);pointer-events:none}#weather{position:absolute;inset:0;pointer-events:none;opacity:0}#weather.rain{opacity:.19;background:repeating-linear-gradient(112deg,transparent 0 30px,#e2f4f5 31px,transparent 32px 48px);background-size:60px 85px}#weather.dust{opacity:.15;background:#e2b77e}#weather.night{opacity:.12;background:radial-gradient(ellipse at 50% 55%,transparent 10%,#001327 85%)}header{position:absolute;z-index:2;top:0;left:0;right:0;padding:calc(15px + env(safe-area-inset-top)) clamp(15px,3vw,38px) 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;line-height:1.1}.mark{font-weight:900;font-size:22px;background:#102723;border:1px solid #d5a46b;color:#f8ce85;border-radius:10px;display:grid;place-items:center;width:43px;height:43px;letter-spacing:-2px}.brand b{font-size:12px;letter-spacing:1.2px}.brand small{display:block;color:#f4c986;font-size:10px;letter-spacing:4px;margin-top:5px}.header-actions{display:flex;gap:8px}.quiet,.secondary button{background:#0d1c20dc;border:1px solid #ffffff40;border-radius:8px;padding:10px 15px;font-size:13px;font-weight:650}.quiet:hover,.secondary button:hover{border-color:#f2c681}.menu{position:absolute;z-index:1;left:clamp(24px,6vw,95px);top:50%;transform:translateY(-46%);width:min(430px,calc(100% - 48px));max-height:calc(100% - 130px);overflow:auto;scrollbar-width:thin;padding:2px 2px 8px}.location{display:flex;align-items:center;gap:9px;letter-spacing:2.1px;font-weight:700;font-size:11px;color:#f5ca89}.location i{height:9px;width:9px;border-radius:50%;background:#ffcd7d;box-shadow:0 0 0 4px #ffc97930}h1{margin:15px 0 8px;font-size:clamp(40px,6vw,76px);line-height:.96;letter-spacing:-2.7px;font-weight:900}h1 em{color:#f0c990;font-style:normal}.tagline{font-size:16px;line-height:1.4;color:#e2eae4;margin:14px 0 20px}.continue-card{display:flex;justify-content:space-between;align-items:center;gap:12px;width:min(400px,100%);background:#102024c9;border:1px solid #efc08044;border-radius:11px;padding:13px 15px;margin:12px 0}.continue-card div{display:grid;gap:5px}.continue-card span:not(.stage-number){font-size:10px;font-weight:700;letter-spacing:1.2px;color:#eabd80}.continue-card b{font-size:20px}.continue-card small{font-size:12px;color:#c5d1cc}.stage-number{font-size:34px;color:#f6c77b70;font-weight:900;font-variant-numeric:tabular-nums}.primary{width:min(400px,100%);padding:16px 19px;display:flex;align-items:center;justify-content:space-between;border-radius:9px;background:#f4c57c;color:#102228;font-size:19px;font-weight:800;box-shadow:0 8px 28px #0004}.primary:hover{background:#ffe2ad}.secondary{width:min(400px,100%);display:flex;gap:7px;margin:9px 0}.secondary button{flex:1;white-space:nowrap;padding-inline:8px}.progress-summary{display:flex;gap:16px;font-size:12px;color:#c5d1cb;margin:13px 2px 0}.progress-summary b{color:#f4c57c;font-size:15px}.warning{font-size:12px;color:#f8c58d;margin:8px 0}footer{position:absolute;left:clamp(15px,3vw,38px);right:clamp(15px,3vw,38px);bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;color:#d4ded7;font-size:11px;z-index:2;gap:10px}footer>div{display:flex;align-items:center;gap:12px}footer button{background:none;padding:6px 0;font-size:11px;color:#eaddc4}footer a:hover,footer button:hover{text-decoration:underline}.playing header,.playing footer,.playing #shade{display:none}#hud{position:absolute;inset:0;pointer-events:none;padding:calc(13px + env(safe-area-inset-top)) 14px calc(13px + env(safe-area-inset-bottom));display:flex;flex-direction:column;direction:ltr}#hud button{pointer-events:auto}.hudtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.hudtop>div,.metrics{background:rgba(7,21,25,.82);border:1px solid #faf5df37;box-shadow:0 5px 16px #0003;border-radius:12px;padding:10px 14px}.hudtop small{display:block;font-size:10px;color:#f4c57c;letter-spacing:1px;margin-bottom:4px}.hudtop strong{font-size:16px}.hudtop button,.reset{background:#101f26ec;border:1px solid #ffffff4d;border-radius:12px;width:48px;height:48px;font-size:22px;font-weight:800}.metrics{display:flex;gap:21px;margin-top:9px;align-self:flex-start;min-width:230px}.metrics div{display:flex;flex-direction:column;gap:2px}.metrics b{font-size:23px;font-variant-numeric:tabular-nums}.metrics small{font-size:9px;letter-spacing:.7px;color:#d0dcd8}.track{width:240px;max-width:75%;height:5px;border-radius:9px;background:#173237a8;margin:7px 0 0;overflow:hidden}.track i{display:block;background:#ffd17f;height:100%;width:0}#hint{align-self:center;margin-top:9px;padding:8px 14px;border-radius:8px;background:#081519cb;color:#fff1cd;font-size:13px;text-align:center;max-width:95%;opacity:0;transition:opacity .2s}#hint.show{opacity:1}.drivebar{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:8px}.steer,.pedal{display:flex;gap:8px;align-items:end}.drivebar [data-key]{border:1px solid #f9e7c18c;border-radius:15px;min-width:73px;height:76px;background:#10252be6;font-weight:800;font-size:25px;display:flex;justify-content:center;align-items:center;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}.drivebar [data-key=gas]{color:#15242a;background:#f2c580eb;border-color:#ffe3bb;height:96px}.drivebar [data-key].pressed{transform:scale(.95);filter:brightness(1.35)}.drivebar small{font-size:10px;letter-spacing:.4px}.keys{text-align:center;margin-top:9px;font-size:11px;text-shadow:0 1px 4px black}.reset{flex:none}#modal{position:absolute;inset:0;background:#071417c7;display:grid;place-items:center;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}#dialog{width:min(480px,100%);max-height:100%;overflow:auto;padding:22px;border-radius:16px;background:#122428;border:1px solid #e8c18c55;position:relative;scrollbar-width:thin;overscroll-behavior:contain}#dialog.wide{width:min(820px,100%)}#close{position:absolute;right:12px;top:10px;background:#24383b;border-radius:8px;font-size:25px;width:35px;height:35px;line-height:1}#mt{font-size:25px;color:#f5cb8e;margin:0 39px 15px 0}#mb{font-size:14px;color:#e1e8e5;line-height:1.5}#mb p{margin:10px 0}#mb a{color:#ffda99;text-decoration:underline}#actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}#actions button,.action{border-radius:8px;padding:12px 15px;background:#eec27e;color:#102227;font-weight:800}.action.alt,#actions button.alt{background:#263c40;color:#fff;border:1px solid #ffffff30}.tabs{display:flex;gap:6px;overflow:auto;scrollbar-width:thin;margin:4px 0 14px;padding-bottom:5px}.tabs button{white-space:nowrap;padding:9px 12px;border:1px solid #ffffff2a;border-radius:7px;background:#20363a;font-size:13px}.tabs button.active{background:#f0c37f;color:#102227;border-color:#f0c37f;font-weight:800}.level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.level-card{min-height:94px;padding:10px 9px;background:#172e32;border:1px solid #ffffff26;border-radius:8px;text-align:start;display:flex;flex-direction:column;gap:5px}.level-card b{font-size:17px;color:#f4cb8a}.level-card span{font-size:12px;line-height:1.3}.level-card em{font-size:13px;letter-spacing:1px;color:#ffd17f;font-style:normal}.level-card:disabled{opacity:.40}.level-card.next{border-color:#f1c780;background:#21393a}.section-title{font-size:13px;font-weight:800;color:#f4ca8b;margin:16px 0 8px}.vehicle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.vehicle-card{display:grid;gap:6px;align-content:start;border:1px solid #ffffff2b;border-radius:10px;padding:12px;background:#172e32;text-align:start}.vehicle-card.selected{border-color:#f3c783}.vehicle-card b{color:#f6cc8c;font-size:17px}.vehicle-card small{color:#cad7d1;font-size:12px}.vehicle-card span{font-size:12px}.vehicle-card .mini{font-size:10px;color:#d7c29e}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{min-width:90px;padding:9px 10px;background:#1b3336;border:1px solid #ffffff26;border-radius:8px;text-align:start;font-size:12px}.swatches button.selected{border-color:#f5c97e}.swatch{display:block;width:100%;height:16px;border-radius:4px;margin-bottom:6px}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #ffffff1c;padding:12px 0}.settings-row button,.settings-row select{background:#213b40;color:#fff;border:1px solid #ffffff38;border-radius:8px;padding:8px 12px;font:inherit}.result-stars{font-size:40px;font-weight:800;color:#ffcd7c;letter-spacing:5px;text-align:center;margin:5px 0}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.result-grid div{background:#20383a;padding:10px 8px;border-radius:8px;text-align:center}.result-grid strong{display:block;font-size:21px;color:#f3cc8a}.result-grid span{font-size:11px}.result-rule{font-size:12px;color:#c9d5cf}.notice{padding:8px 10px;background:#20393b;border-radius:7px;font-size:12px}body[dir=rtl] .menu{left:auto;right:clamp(24px,6vw,95px)}body[dir=rtl] #shade{transform:scaleX(-1)}body[dir=rtl] h1{direction:ltr;text-align:right}body[dir=rtl] #close{left:12px;right:auto}body[dir=rtl] #mt{margin:0 0 15px 39px}body[dir=rtl] .stage-number,body[dir=rtl] .metrics b{direction:ltr}
+@media(max-width:650px){header{padding-inline:14px}.brand b{font-size:10px}.brand small{font-size:9px;letter-spacing:3px}.mark{width:37px;height:37px;font-size:19px}.quiet{padding:8px 10px}.header-actions{gap:5px}#shade{background:linear-gradient(0deg,#071113fd,rgba(7,17,19,.92) 29%,rgba(7,17,19,.33) 66%,transparent 86%),linear-gradient(180deg,#10202591,transparent 20%)}.menu{top:auto;bottom:calc(45px + env(safe-area-inset-bottom));transform:none;left:17px;width:calc(100% - 34px);max-height:calc(100% - 112px)}body[dir=rtl] .menu{right:17px}h1{font-size:clamp(36px,9vw,53px);margin:9px 0;letter-spacing:-1.5px}.tagline{font-size:13px;margin:9px 0 12px}.continue-card{padding:10px 11px;margin:9px 0}.continue-card b{font-size:17px}.continue-card small{font-size:11px}.stage-number{font-size:28px}.primary{width:100%;padding:13px 15px;font-size:17px}.secondary{width:100%;margin:7px 0}.secondary button{font-size:12px;padding:10px 6px}.progress-summary{gap:12px;margin:9px 1px}.progress-summary b{font-size:14px}footer{left:14px;right:14px;font-size:10px}footer>div{gap:7px}footer button{font-size:10px}.keys{display:none}.drivebar [data-key]{min-width:54px;height:65px;border-radius:12px}.drivebar [data-key=gas]{height:81px}.steer,.pedal{gap:6px}.hudtop>div{padding:9px 10px}.hudtop strong{font-size:14px}.metrics{gap:15px;padding:8px 10px;min-width:210px}.metrics b{font-size:20px}.track{width:208px}.reset{width:39px;height:42px}.drivebar{gap:5px}.level-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.level-card{min-height:82px}.vehicle-grid{grid-template-columns:1fr}.vehicle-card{grid-template-columns:1fr auto;align-items:center}.vehicle-card small{grid-column:1/-1}#dialog{padding:17px}#mt{font-size:21px}#mb{font-size:13px}.result-grid strong{font-size:18px}}
+@media(max-height:540px) and (min-width:651px){header{padding-top:7px}.menu{top:54%;max-height:calc(100% - 95px);width:min(390px,48vw)}h1{font-size:35px;margin:7px 0}.tagline{font-size:12px;margin:4px 0}.continue-card{padding:7px 10px;margin:6px 0}.continue-card b{font-size:16px}.continue-card small{font-size:10px}.primary{padding:10px 13px;font-size:15px}.secondary{margin:5px 0}.secondary button{padding:7px}.progress-summary{margin:5px 0}.drivebar [data-key]{height:49px}.drivebar [data-key=gas]{height:62px}.keys{display:none}.metrics{margin-top:4px}}
+@media(max-width:365px){.drivebar [data-key]{min-width:47px}.drivebar{gap:3px}.steer,.pedal{gap:4px}.metrics{gap:11px}.hudtop strong{font-size:13px}.brand b{letter-spacing:.4px}.quiet{padding:8px}.progress-summary{gap:8px}footer>div span{display:none}}
+/* V2: direct vehicle selection; responsive, high contrast, fewer steps. */
+:root{--gold:#ffca75;--dark:#0c151a;--panel:#101e25}
+#shade{background:linear-gradient(90deg,#080f16f5 0%,#080f16df 27%,#080f1666 47%,transparent 72%),linear-gradient(0deg,#080f16de,transparent 17%);transform:none}
+.menu{top:50%;transform:translateY(-48%);width:min(435px,calc(100% - 48px));max-height:calc(100% - 118px);left:clamp(24px,5vw,80px)}
+h1{font-size:clamp(36px,4.8vw,66px);line-height:1.02;margin:10px 0 7px;letter-spacing:-2px}
+.tagline{font-size:14px;margin:7px 0 12px;color:#d5e1e6}
+.continue-card{width:100%;margin:8px 0 12px;padding:11px 13px;background:#101e25eb;border:1px solid #ffffff25}
+.picker-heading{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:12px 1px 8px}.picker-heading span{font-size:11px;color:#a6b4bc}
+.quick-vehicles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.quick-car{position:relative;min-width:0;border-radius:10px;overflow:hidden;background:linear-gradient(155deg,#293c45,#111b23 66%);border:1px solid #51616a88;color:white;padding:4px 4px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.quick-car.selected{border:2px solid var(--gold);padding:3px 3px 7px;background:radial-gradient(ellipse at 50% 40%,#48504b,#18232b 68%);box-shadow:0 0 18px #ffc97725}
+.quick-car.selected::after{content:'✓';position:absolute;top:4px;right:5px;background:var(--gold);color:#102027;font-size:10px;font-weight:900;width:18px;height:18px;display:grid;place-items:center;border-radius:50%}
+.quick-car img{width:100%;aspect-ratio:1.6;object-fit:contain;filter:drop-shadow(0 5px 3px #0008);pointer-events:none}
+.quick-car b{font-size:12px;white-space:nowrap}.quick-car small{font-size:10px;color:#b7cbd3;white-space:nowrap}
+.primary,.secondary{width:100%}.primary{background:linear-gradient(100deg,#ffd282,#f0a84d);box-shadow:0 6px 20px #0007;color:#151b20;padding:14px 16px;font-size:18px}
+.secondary button{background:#121f26e8;border-color:#ffffff2c}.progress-summary{margin-top:10px}
+#quick-vehicles:first-child{margin-top:0}.sound-control{white-space:nowrap;color:#ffe3ab}.sound-control[aria-pressed=false]{color:#b2b9bf}
+.hud-actions{display:flex;gap:7px}.hud-actions button{background:#101f26dd}.hudtop>div:not(.hud-actions){background:#0d1c25eb}
+.vehicle-card{overflow:hidden;grid-template-columns:1fr!important;position:relative;gap:5px}.vehicle-card .garage-image{width:100%;aspect-ratio:1.45;object-fit:contain;background:radial-gradient(ellipse,#4a5558,#1c323b 73%);border-radius:6px;margin-bottom:3px}.vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.vehicle-card.selected{background:#243943;border:2px solid var(--gold)}
+body[dir=rtl] #shade{transform:scaleX(-1)}body[dir=rtl] .quick-car.selected::after{right:auto;left:5px}
+@media(max-width:650px){header{padding-inline:10px;gap:7px}.brand{gap:6px}.brand b{font-size:9px;letter-spacing:.4px}.brand small{font-size:8px;letter-spacing:2px}.mark{width:32px;height:32px;font-size:17px}.quiet{font-size:10px;padding:8px 7px}.header-actions{gap:4px}.sound-control{max-width:100px}.menu{left:13px;right:13px;bottom:calc(39px + env(safe-area-inset-bottom));width:auto;max-height:calc(100% - 92px);transform:none;top:auto;padding:0 1px 3px}body[dir=rtl] .menu{left:13px;right:13px}
+#shade,body[dir=rtl] #shade{transform:none;background:linear-gradient(0deg,#080f16ff 1%,#080f16f6 28%,#080f16c4 46%,#080f1620 68%,transparent 80%),linear-gradient(180deg,#080f1677,transparent 15%)}
+h1{font-size:clamp(29px,8.5vw,43px);letter-spacing:-1px;margin:4px 0 4px}.tagline{font-size:12px;margin:5px 0 7px}.location{font-size:10px;letter-spacing:1px}.continue-card{margin:6px 0 8px;padding:8px 10px}.continue-card b{font-size:16px}.continue-card small{font-size:10px}.picker-heading{margin:5px 0;font-size:12px}.quick-vehicles{margin-bottom:8px;gap:5px}.quick-car img{aspect-ratio:1.65;max-height:65px}.quick-car b{font-size:11px}.quick-car small{font-size:9px}.primary{padding:12px 14px;font-size:17px}.secondary{margin:6px 0}.secondary button{padding:9px 4px}.progress-summary{margin-top:6px}.vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.vehicle-card{padding:7px}.vehicle-card b{font-size:13px}.vehicle-card small{font-size:10px}.vehicle-card .mini{font-size:10px}.hud-actions button{width:39px;height:42px;font-size:18px}
+}
+@media(max-height:540px) and (min-width:651px){.menu{max-height:calc(100% - 80px);width:min(405px,52vw);top:53%}.location{font-size:9px}h1{font-size:31px;margin:5px 0}.tagline{margin:3px 0;font-size:11px}.continue-card{margin:5px 0;padding:6px}.picker-heading{margin:4px 0;font-size:11px}.quick-car img{max-height:52px}.quick-vehicles{margin-bottom:5px}.primary{padding:10px 12px}.secondary button{padding:6px}.progress-summary{margin:4px 0}}
+@media(min-width:651px){h1{font-size:clamp(38px,4.1vw,56px);letter-spacing:-1.8px} .quick-car img{aspect-ratio:1.55;transform:scale(1.15)}.quick-car{padding-bottom:8px}.quick-car.selected{padding-bottom:7px}}
+@media(max-width:650px){.quick-car img{transform:scale(1.10)}}
+
+/* Compact, viewport-safe quick play and thumb controls */
+:root{--gold:#ffd184;--panel:#101b22}
+html,body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.menu{display:flex;flex-direction:column;align-items:stretch;overflow:auto;overscroll-behavior:contain;padding:2px 1px 8px;width:min(424px,44vw)}
+.location{color:#ffd184;font-weight:700}
+h1{font-weight:860;font-size:clamp(36px,4.4vw,61px);letter-spacing:-2px;line-height:1.03;text-shadow:0 2px 18px #0006}
+h1 em{color:#ffd184}
+.continue-card{background:#132027f0;border-color:#ffffff26;box-shadow:none}
+.quick-car{background:linear-gradient(155deg,#303e45,#102027 72%);min-width:0}
+.quick-car img{object-fit:contain;aspect-ratio:1.55;transform:none;height:auto;padding:3px 7px 1px}
+#start{flex-shrink:0;min-height:52px;box-shadow:0 4px 18px #0006;order:0}
+.secondary button{min-height:38px}
+#weather{pointer-events:none}
+.hudtop,.metrics{isolation:isolate}
+.hudtop>div:not(.hud-actions),.metrics{background:#0b1c25df;backdrop-filter:none}
+.drivebar [data-key]{min-width:76px;min-height:66px;box-shadow:0 4px 18px #0006}
+.drivebar [data-key=gas]{background:#ffd184f0}
+@media(max-width:650px){
+ .menu,body[dir=rtl] .menu{width:calc(100% - 28px);left:14px;right:14px;top:auto;bottom:calc(40px + env(safe-area-inset-bottom));max-height:calc(100% - 96px);padding:0 1px 3px;gap:0}
+ #shade,body[dir=rtl] #shade{background:linear-gradient(0deg,#080f16 0%,#080f16f5 36%,#080f16c9 53%,#080f1610 78%),linear-gradient(180deg,#080f1677,transparent 18%)}
+ .menu .location{font-size:10px;order:0}
+ h1{font-size:clamp(25px,7.8vw,38px);margin:3px 0;letter-spacing:-1px;order:1}
+ .tagline{margin:3px 0 6px;line-height:1.3;font-size:12px;order:2}
+ .continue-card{margin:4px 0 6px;padding:8px;order:3}
+ #start{order:4;min-height:47px;padding:10px 14px;font-size:17px;margin:0 0 5px}
+ .picker-heading{order:5;margin:5px 0 4px}
+ .quick-vehicles{order:6;gap:5px;margin:0 0 7px}
+ .quick-car{gap:1px;padding:3px 2px 5px}.quick-car.selected{padding:2px 1px 4px}
+ .quick-car img{height:51px;aspect-ratio:auto;padding:2px}
+ .quick-car b{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .quick-car small{font-size:9px}
+ .secondary{order:7;gap:5px}.secondary button{min-height:34px;font-size:11px;padding:7px 4px}
+ .progress-summary{order:8;font-size:10px;margin-top:6px}
+ .warning{order:9}
+ footer{font-size:9px;bottom:calc(7px + env(safe-area-inset-bottom))}footer button{font-size:10px}footer>div{gap:5px}
+ #hud{padding:calc(8px + env(safe-area-inset-top)) 9px calc(9px + env(safe-area-inset-bottom))}
+ .drivebar [data-key]{min-width:57px;width:clamp(55px,16vw,74px);height:73px;min-height:58px}
+ .drivebar [data-key=gas]{height:92px}
+ .steer,.pedal{gap:5px}.drivebar{gap:5px}.reset{width:40px}
+}
+@media(max-height:600px) and (max-width:650px){
+ .menu{max-height:calc(100% - 79px);bottom:calc(29px + env(safe-area-inset-bottom))}.tagline{display:none}.quick-car img{height:43px}.quick-car small{display:none}.progress-summary{margin-top:4px}.location{display:none}h1{font-size:27px}.continue-card{margin:3px 0 5px;padding:6px}#start{min-height:44px}.secondary button{min-height:31px}
+}
+@media(max-height:480px) and (min-width:651px){.menu{width:min(390px,48vw);max-height:calc(100% - 72px)}.tagline,.location,.progress-summary{display:none}.continue-card{margin:4px 0;padding:5px}.quick-car img{height:44px}.quick-car small{display:none}#start{min-height:43px;padding:8px 12px}.picker-heading{margin:4px 0}.quick-vehicles{margin-bottom:5px}.secondary button{min-height:30px}}
+</style></head>
 <body><main id="app">
-<canvas id="view" aria-label="3D off-road driving course"></canvas><div id="weather" aria-hidden="true"></div><div id="shade"></div>
+<noscript><p style="position:relative;z-index:10;padding:20px">Please enable JavaScript to play. فعّل JavaScript لتشغيل اللعبة.</p></noscript><canvas id="view" aria-label="Off-road driving course"></canvas><div id="weather" aria-hidden="true"></div><div id="shade"></div>
 <header id="header"><a class="brand" href="https://moqleh.github.io/mohammed-al-oqleh-official/"><span class="mark">MO</span><span><b>JORDAN ADVENTURE</b><small>DRIVE</small></span></a><div class="header-actions"><button id="lang" class="quiet" aria-label="Language">عربي</button><button id="sound-toggle" class="quiet sound-control" aria-label="Sound">Sound On</button><button id="settings" class="quiet" data-en="Settings" data-ar="الإعدادات">Settings</button></div></header>
 <section id="menu" class="menu"><div class="location"><i></i><span id="location">WADI RUM · JORDAN</span></div><h1>Jordan<br><em>Adventure Drive</em></h1><p class="tagline" data-en="Explore Jordan. Master the terrain." data-ar="استكشف الأردن وأتقن القيادة.">Explore Jordan. Master the terrain.</p>
 <div class="continue-card"><div><span id="continue-label">NEXT STAGE</span><b id="continue-name">01 · Desert Arrival</b><small id="continue-info">Explorer · Wadi Rum</small></div><span class="stage-number" id="stage-number">01</span></div>
@@ -11,6 +87,420 @@
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small data-en="TOKENS" data-ar="الرموز">TOKENS</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="hint" role="status" aria-live="polite"></div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Reset to checkpoint">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.0</span></div></footer>
 </main>
-<script src="./stages-v200.js"></script><script src="./vehicles-v200.js"></script><script src="./mesh-0.js"></script><script src="./mesh-1.js"></script><script src="./mesh-2.js"></script><script src="./save-v200.js"></script><script src="./renderer-v210.js"></script><script src="./audio-v200.js"></script><script src="./campaign-v210.js"></script></body></html>
+
+<script>
+/* Original campaign definitions and deterministic vehicle simulation. No external dependencies. */
+'use strict';
+const JAD=(()=>{
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
+const worlds=[
+ {name:'Wadi Rum',ar:'وادي رم',subtitle:'Red sandstone canyons',arabic:'وديان وصخور رملية حمراء',sky:'#8ebdce',horizon:'#e7c4a1',fog:[.76,.64,.51],land:[.69,.40,.24],road:[.86,.57,.35],rock:[.73,.36,.24],wood:[.49,.30,.17],style:'desert'},
+ {name:'Petra',ar:'البتراء',subtitle:'Rose-red passages',arabic:'ممرات وردية صخرية',sky:'#9cbac6',horizon:'#eac2a9',fog:[.77,.57,.48],land:[.70,.38,.33],road:[.81,.55,.44],rock:[.76,.35,.29],wood:[.52,.32,.23],style:'petra'},
+ {name:'Ajloun',ar:'عجلون',subtitle:'Pine forests and wet hills',arabic:'غابات الصنوبر والتلال',sky:'#a8c3ca',horizon:'#b9c7aa',fog:[.53,.65,.56],land:[.35,.43,.25],road:[.54,.46,.34],rock:[.43,.45,.36],wood:[.47,.31,.17],style:'forest'},
+ {name:'Dead Sea',ar:'البحر الميت',subtitle:'Salt shores and turquoise water',arabic:'شواطئ ملحية ومياه فيروزية',sky:'#94c9e0',horizon:'#e4e7d8',fog:[.67,.78,.76],land:[.77,.73,.61],road:[.88,.84,.74],rock:[.66,.55,.42],wood:[.58,.48,.32],style:'salt'},
+ {name:'Karak',ar:'الكرك',subtitle:'Fortified mountain ridges',arabic:'مرتفعات وقلاع حجرية',sky:'#9caec4',horizon:'#d9c6a7',fog:[.65,.62,.53],land:[.50,.46,.35],road:[.69,.61,.47],rock:[.60,.52,.37],wood:[.52,.43,.31],style:'castle'},
+ {name:'Aqaba',ar:'العقبة',subtitle:'Red Sea coastal docks',arabic:'أرصفة وسواحل البحر الأحمر',sky:'#81c4e2',horizon:'#d4e7dc',fog:[.59,.76,.80],land:[.57,.54,.43],road:[.65,.64,.59],rock:[.62,.46,.35],wood:[.39,.42,.40],style:'port'}
+];
+const rows=[
+['Desert Arrival','بداية الصحراء','gates'],['Rolling Dunes','الكثبان المتعرجة','hills'],['Canyon Crossing','عبور الوادي','bridge'],['First Air','القفزة الأولى','jump'],['Sand Grip','رمال ناعمة','grip'],['Narrow Canyon','الوادي الضيق','narrow,gates'],['Falling Stones','الصخور المتساقطة','rocks'],['Desert Supply','إمدادات الصحراء','cargo,hills'],['Sandstorm Trail','مسار العاصفة الرملية','dust,gates'],['Wadi Rum Gauntlet','تحدي وادي رم','bridge,jump,rocks'],
+['The Siq Passage','ممر السيق','narrow,gates'],['Stone Steps','الدرجات الحجرية','hills,rough'],['Echo Traverse','عبور الصدى','bridge,narrow'],['Archway Timing','توقيت الأقواس','barriers'],['Cliff Switchbacks','منعطفات الجرف','curves,hills'],['Hidden Courtyard','الساحة المخفية','fork,gates'],['Dust Alley','ممر الغبار','dust,rocks'],['Lost Expedition','البعثة المفقودة','cargo,rough'],['Timber Traverse','عبور الخشب','platform'],['Canyon Master','محترف الوادي','bridge,barriers,curves'],
+['Forest Entrance','مدخل الغابة','curves,gates'],['Fallen Timber','جذوع متساقطة','logs'],['Muddy Ascent','الصعود الطيني','grip,hills'],['Stream Crossing','عبور الجدول','water'],['Swinging Footbridge','الجسر المتأرجح','platform'],['Rain Run','سباق المطر','rain,grip,curves'],['Forest Rescue','إنقاذ الغابة','cargo,hills'],['Log Gate','حاجز الجذوع','logs,barriers'],['Twilight Trail','مسار الغسق','night,gates'],['Castle Ridge','حافة القلعة','bridge,grip,hills'],
+['Salt Flats','السهول الملحية','grip'],['Coastal Line','طريق الساحل','narrow,curves'],['Slippery Turn','المنعطف الزلق','grip,curves'],['Shallow Lagoon','البحيرة الضحلة','water'],['Salt Ramp','منحدر الملح','jump,double'],['Flood Warning','تحذير الفيضان','water,timed'],['Cargo on Salt','حمولة الملح','cargo,grip'],['Rocky Shore','الشاطئ الصخري','rocks,curves'],['Coastal Challenge','تحدي الساحل','bridge,water,gates'],['Salt Valley Escape','الهروب من وادي الملح','water,timed,grip'],
+['Highland Road','طريق المرتفعات','hills,curves'],['Stone Bridge','الجسر الحجري','bridge,narrow'],['Steep Descent','الهبوط الحاد','hills,braking'],['Tunnel Gates','بوابات النفق','barriers,tunnel'],['Rampart Route','مسار الأسوار','bridge,jump'],['Ridge Relay','سباق المرتفعات','timed,gates'],['Supply Convoy','قافلة الإمدادات','cargo,hills'],['Falling Masonry','حجارة متساقطة','rocks'],['Night Switchbacks','منعطفات الليل','night,curves,braking'],['Fortress Trial','تحدي الحصن','bridge,barriers,hills'],
+['Harbor Arrival','مدخل الميناء','gates,crates'],['Container Slalom','مراوغة الحاويات','crates,curves'],['Dock Platforms','منصات الأرصفة','platform,double'],['Beach Run','قيادة الشاطئ','grip,hills'],['Crane Timing','توقيت الرافعات','barriers,crates'],['Coastal Cargo','حمولة الساحل','cargo,bridge'],['Tidal Crossing','عبور المد','water,timed'],['Harbor Air','قفزات الميناء','jump,double'],['Final Relay','السباق الأخير','timed,barriers,gates'],['Jordan Grand Finale','نهائي الأردن','bridge,jump,rocks,barriers,grip,cargo']
+];
+const mechanics={
+ gates:['Pass the marked gates','اعبر البوابات المحددة'],hills:['Climb the rolling terrain','اصعد التضاريس المتموجة'],bridge:['Stay on the bridge','ابقَ على الجسر'],jump:['Build speed for the ramp','تسارع قبل المنحدر'],grip:['Control steering on low grip','تحكم بالتوجيه على السطح الزلق'],narrow:['Keep inside the narrow lane','ابقَ داخل المسار الضيق'],rocks:['Avoid moving rocks','تجنب الصخور المتحركة'],cargo:['Deliver cargo with minimal damage','سلّم الحمولة بأقل ضرر'],dust:['Follow the illuminated route','اتبع الطريق المضاء'],rough:['Cross the rough ramps','اعبر المنحدرات الوعرة'],barriers:['Time the moving barriers','اختر توقيت الحواجز'],curves:['Steer through the bends','اجتز المنعطفات'],fork:['Choose the marked side trail','اختر المسار الجانبي المحدد'],platform:['Time the moving deck','اختر توقيت المنصة المتحركة'],logs:['Avoid rolling logs','تجنب الجذوع المتدحرجة'],water:['Stay in the shallow water lane','ابقَ في ممر المياه الضحلة'],rain:['Drive on the wet route','قد على الطريق المبتل'],night:['Follow the lamps','اتبع المصابيح'],timed:['Reach the finish before the deadline','صل قبل انتهاء الوقت'],braking:['Brake at the marked descent','خفف السرعة عند الهبوط'],tunnel:['Pass the tunnel barriers','اجتز حواجز النفق'],crates:['Avoid moving cargo crates','تجنب صناديق الشحن المتحركة']
+};
+const vehicles=[
+ {name:'Explorer',ar:'إكسبلورر',desc:'4×4 SUV · balanced control',arDesc:'دفع رباعي · تحكم متوازن',steer:1, damping:6,paint:[1,1,1],scale:[1,1,1],unlock:0},
+ {name:'Desert Beast',ar:'ديزرت بيست',desc:'Off-road pickup · stable control',arDesc:'بيك أب · ثبات عالٍ',steer:.88,damping:8.5,paint:[1,1,1],scale:[1,1,1],unlock:0},
+ {name:'Thunder',ar:'ثاندر',desc:'Rally buggy · agile steering',arDesc:'باغي رالي · توجيه سريع',steer:1.16,damping:5,paint:[1,1,1],scale:[1,1,1],unlock:0}
+];
+const paints=[{name:'Sand',ar:'رملي',cost:0,m:[1,1,1]},{name:'Emerald',ar:'زمردي',cost:90,m:[.60,1.12,.85]},{name:'Glacier',ar:'جليدي',cost:120,m:[.74,.92,1.3]},{name:'Crimson',ar:'قرمزي',cost:150,m:[1.28,.55,.55]},{name:'Midnight',ar:'أسود ليلي',cost:180,m:[.52,.57,.67]}];
+function rngSeed(n){return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
+function config(id){
+ const row=rows[id-1],world=Math.floor((id-1)/10),rank=(id-1)%10,flags=row[2].split(','),has=x=>flags.includes(x),r=rngSeed(id*719+139);
+ const end=126+world*9+rank*5,road=has('narrow')?2.25:has('curves')?2.8:3.35;
+ const amp=(has('curves')?3.2:has('narrow')?1.8:has('fork')?3:1.25)+world*.14;
+ const phase=r()*2.1;
+ const C=s=>amp*Math.sin(s*(has('curves')?.095:.058)+phase)+.72*Math.sin(s*.121+id);
+ const base=s=>(has('hills')||has('braking')?1.25:.23)*Math.sin(s*(has('rough')?.19:.073)+phase)+(has('hills')?.64*Math.sin(s*.15):0);
+ const structures=[],obstacles=[],slow=[],gates=[],tokens=[],cps=[];
+ const segment=(f,l)=>[Math.round(end*f),l];
+ if(has('bridge')||has('platform')){let [a,l]=segment(.28,has('platform')?11:10);structures.push({a,b:a+l,type:has('platform')?'platform':'bridge',phase:phase});if(has('platform')&&has('double')){let a=Math.round(end*.61);structures.push({a,b:a+10,type:'platform',phase:phase+1.7})}}
+ if(has('jump')){for(let f of has('double')?[.30,.69]:[.66]){let a=Math.round(end*f);structures.push({a,b:a+4.1,type:'gap',phase:0})}}
+ if(has('water'))for(let f of [.25,.57]){let a=Math.round(end*f);structures.push({a,b:a+12,type:'water',phase:0})}
+ if(has('grip')||has('rain'))for(let f of [.17,.52,.83])slow.push({a:end*f,b:end*f+15,type:'grip'});
+ if(has('rough'))for(let f of [.22,.48,.74])slow.push({a:end*f,b:end*f+9,type:'rough'});
+ const nearStructure=s=>structures.some(q=>s>q.a-9&&s<q.b+(q.type==='gap'?15:5));
+ if(has('rocks')||has('logs')||has('crates')||has('barriers')){
+  for(let f of [.19,.43,.77]){let s=Math.round(end*f);while(nearStructure(s)&&s<end-12)s+=3;if(s>end-12||obstacles.some(o=>Math.abs(o.s-s)<8))continue;const kind=has('barriers')&&(obstacles.length%2===0||!(has('rocks')||has('crates')||has('logs')))?'barrier':has('rocks')?'rock':has('logs')?'log':has('crates')?'crate':'barrier';obstacles.push({s,kind,phase:r()*TAU,amp:road*.66,width:kind==='barrier'?1.12:.72})}
+ }
+ for(let f of [.18,.44,.73,.86]){let s=Math.round(end*f);while(nearStructure(s)||obstacles.some(o=>Math.abs(o.s-s)<4))s+=2;if(s<end-4&&cps.every(v=>Math.abs(v-s)>8))cps.push(s)}
+ if(has('gates')||has('fork'))for(let f of [.14,.39,.76]){let s=Math.round(end*f);while(nearStructure(s)||obstacles.some(o=>Math.abs(o.s-s)<12))s+=2;if(s<end-5)gates.push({s,off:(gates.length%2?1:-1)*Math.min(road*.34,.9),width:1.8})}
+ const n=has('night')?6:has('dust')||has('fork')?5:3;
+ for(let i=0;i<n;i++){let s=Math.round(end*(i+1)/(n+1));while(nearStructure(s)||obstacles.some(o=>Math.abs(o.s-s)<5)||gates.some(o=>Math.abs(o.s-s)<3))s+=2;if(s>end-4)s=Math.round(end*.93);tokens.push({s,off: i%3===1&&id>4?Math.min(road*.32,.8)*(id%2?1:-1):0})}
+ const par=Math.ceil(end/15.3+9+obstacles.length*1.5+structures.length*1.5),deadline=has('timed')?par+12:0;
+ return {id,world,rank,name:row[0],ar:row[1],flags,has,road,amp,end,C,base,structures,obstacles,slow,gates,tokens,cps,par,deadline,phase,weather:has('night')?'night':has('dust')?'dust':has('rain')?'rain':'clear',theme:worlds[world]};
+}
+function platformOff(q,time){return Math.sin(time*1.15+q.phase)*.7}
+function obstacleOff(o,time){return Math.sin(time*.95+o.phase)*o.amp}
+function surface(l,s,x,t){let off=x-l.C(s);for(const q of l.structures){if(s>=q.a&&s<q.b){if(q.type==='gap')return -5.8;if(q.type==='bridge')return Math.abs(off)<=l.road?l.base(s):-5.8;if(q.type==='platform')return Math.abs(off-platformOff(q,t))<=l.road*.77?l.base(s)+.08*Math.sin(t*1.15+q.phase):-5.8;if(q.type==='water')return Math.abs(off)<=l.road*.78?l.base(s)-.13:-4.6}
+ if(q.type==='gap'&&s>=q.a-7&&s<q.a)return l.base(s)+1.8*(s-q.a+7)/7;}
+ return l.base(s)+Math.max(0,Math.abs(off)-l.road)*.045}
+function state(level,vehicle=0,tune=0){const s=4,x=level.C(s);return {s,x,y:surface(level,s,x,0),speed:0,vx:0,vy:0,air:false,angle:0,pitch:0,time:0,cp:4,cpTokens:[],cpGates:[],tokens:level.tokens.map(()=>false),gates:level.gates.map(()=>false),resets:0,damage:0,hits:0,slide:0,notice:'',done:false,failed:false,vehicle,tune,cooldown:0}}
+function reset(l,p,reason='checkpoint'){p.resets++;p.s=p.cp;p.x=l.C(p.s);p.y=surface(l,p.s,p.x,p.time);p.speed=p.vx=p.vy=p.pitch=p.angle=0;p.air=false;p.cooldown=1;p.notice=reason;return p}
+function step(l,p,k,dt){
+ if(p.done||p.failed)return;p.time+=dt;p.cooldown=Math.max(0,p.cooldown-dt);const oldS=p.s,oldY=p.y,oldOff=p.x-l.C(oldS),v=vehicles[p.vehicle];
+ const wet=l.structures.some(q=>q.type==='water'&&p.s>=q.a&&p.s<q.b),grip=l.slow.some(q=>p.s>=q.a&&p.s<q.b&&q.type==='grip'),rough=l.slow.some(q=>p.s>=q.a&&p.s<q.b&&q.type==='rough');
+ let accel=(k.gas?7.1:0)+(k.brake?-13:0);if(!k.gas&&!k.brake)accel=-2.8*Math.sign(p.speed);let cap=wet?9.4:grip?12.2:rough?12.5:15.3;p.speed=clamp(p.speed+accel*dt,-4,cap);
+ if(Math.abs(p.speed)<.08&&!k.gas&&!k.brake)p.speed=0;
+ const steer=(k.right?1:0)-(k.left?1:0),factor=(grip?.68:wet?.8:1);
+ p.vx=mix(p.vx,steer*clamp(Math.abs(p.speed)*.48,0,5.5)*v.steer*factor,Math.min(1,dt*(v.damping+p.tune*.8)));
+ p.s=clamp(p.s+p.speed*dt,-3,l.end+3);p.x+=p.vx*dt+(l.C(p.s)-l.C(oldS))*.76;let off=p.x-l.C(p.s);
+ for(const q of l.structures)if(q.type==='gap'&&!p.air&&p.s>=q.a&&oldS<q.a){p.air=true;p.vy=clamp(p.speed*.37,0,6);p.y=oldY;p.notice='jump'}
+ let ground=surface(l,p.s,p.x,p.time);
+ if(!p.air&&ground<p.y-1.15){p.air=true;p.vy=0}
+ if(p.air){p.vy-=9.8*dt;p.y+=p.vy*dt;if(p.y<=ground&&p.vy<0){p.y=ground;p.air=false;p.vy=0;if(ground<-3){reset(l,p,'fall');return}}}else p.y=mix(p.y,ground,Math.min(1,dt*20));
+ if(p.y<-3.8||Math.abs(off)>l.road+4.5){reset(l,p,'fall');return}
+ const bridge=l.structures.find(q=>p.s>=q.a&&p.s<q.b&&(q.type==='bridge'||q.type==='platform'));
+ if(bridge&&!p.air){const offset=bridge.type==='platform'?platformOff(bridge,p.time):0,limit=(bridge.type==='platform'?l.road*.77:l.road)-.55;if(Math.abs(off-offset)>limit&&Math.abs(off-offset)<limit+.8){p.x=l.C(p.s)+offset+Math.sign(off-offset)*limit;p.speed*=.45;if(!p.cooldown){p.hits++;p.damage+=5;p.cooldown=.65;p.notice='rail'}}}
+ if(Math.abs(off)>l.road-.42){p.speed*=Math.pow(.55,dt);p.slide+=dt;if(l.has('narrow')&&Math.abs(off)>l.road+.1&&!p.cooldown){p.damage+=4;p.hits++;p.cooldown=.7;p.notice='wall';p.x=l.C(p.s)+Math.sign(off)*(l.road-.4);p.speed*=.55}}
+ for(const o of l.obstacles){if(Math.abs(p.s-o.s)<1.15&&Math.abs(off-obstacleOff(o,p.time))<o.width+.65&&!p.cooldown){p.speed*=.27;p.damage+=l.has('cargo')?16:9;p.hits++;p.cooldown=.85;p.notice='hit'}}
+ if(l.has('cargo')&&(rough||Math.abs(off)>l.road)&&Math.abs(p.speed)>10)p.damage+=dt*2.2;
+ if(l.has('braking')&&Math.abs(p.speed)>12.8&&Math.cos(p.s*.073+l.phase)<-.45)p.slide+=dt;
+ for(let i=0;i<l.gates.length;i++){const g=l.gates[i];if(!p.gates[i]&&oldS<g.s&&p.s>=g.s&&Math.abs(off-g.off)<g.width){p.gates[i]=true;p.notice='gate'}}
+ for(let i=0;i<l.tokens.length;i++){const z=l.tokens[i];if(!p.tokens[i]&&Math.abs(p.s-z.s)<1.65&&Math.abs(p.x-l.C(z.s)-z.off)<1.45&&Math.abs(p.y-surface(l,z.s,l.C(z.s)+z.off,p.time))<2.5){p.tokens[i]=true;p.notice='token'}}
+ for(const cp of l.cps)if(oldS<cp&&p.s>=cp&&Math.abs(off)<l.road){p.cp=cp;p.notice='checkpoint'}
+ p.angle=mix(p.angle,-Math.atan2((l.C(p.s+.4)-l.C(p.s-.4))*.88+p.vx*.07,.8),dt*7);
+ p.pitch=mix(p.pitch,p.air?clamp(p.vy*.045,-.29,.28):clamp((surface(l,p.s+.4,p.x,p.time)-surface(l,p.s-.4,p.x,p.time))*.5,-.25,.25),dt*5);
+ if(l.deadline&&p.time>l.deadline){p.failed=true;p.notice='timeout';return}
+ if(l.has('cargo')&&p.damage>=100){p.failed=true;p.notice='cargo';return}
+ if(p.s>=l.end&&Math.abs(off)<l.road&&p.y>ground-.5){p.done=true;p.notice='finish'}
+}
+function result(l,p){const nt=p.tokens.filter(Boolean).length,ng=p.gates.filter(Boolean).length,perfect=p.resets===0&&p.hits===0&&p.slide<2&&p.damage<15&&ng===l.gates.length;return {completed:p.done,stars:p.done?1+Number(nt===l.tokens.length)+Number(perfect&&p.time<=l.par):0,time:p.time,tokens:p.tokens.map(Boolean),gates:ng,resets:p.resets,hits:p.hits,damage:Math.round(p.damage),par:l.par,perfect}}
+return {worlds,rows,mechanics,vehicles,paints,config,state,step,reset,result,surface,platformOff,obstacleOff,rngSeed,clamp,mix};
+})();
+if(typeof module!=='undefined')module.exports=JAD;
+
+</script>
+<script>
+'use strict';
+const JADSave=(()=>{
+ const DB='jad-campaign-v1', KEY='jad.campaign.v1', blank=()=>({version:1,stages:{},paints:[0],tunes:[0],vehicle:0,paint:0,tune:0,lang:'en',quality:'auto',sound:true,rev:0});
+ const clone=v=>JSON.parse(JSON.stringify(v));
+ let db=null, backend='memory', durable=false, current=blank(), queue=Promise.resolve(), listeners=[];
+ const bounded=(x,a,b)=>Number.isFinite(Number(x))?Math.max(a,Math.min(b,Number(x))):a;
+ function sanitize(s){
+  if(!s||s.version!==1)return blank();let b=blank();
+  for(let n=1;n<=60;n++){let r=s.stages?.[n];if(!r||!r.completed)continue;let l=JAD.config(n);b.stages[n]={completed:true,stars:Math.floor(bounded(r.stars,1,3)),best:bounded(r.best,.1,36000),tokens:l.tokens.map((_,i)=>!!r.tokens?.[i])}}
+  b.paints=[...new Set([0,...(Array.isArray(s.paints)?s.paints:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<JAD.paints.length)])];
+  b.tunes=[...new Set([0,...(Array.isArray(s.tunes)?s.tunes:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<=2)])];
+  b.paint=b.paints.includes(s.paint)?s.paint:0;b.tune=b.tunes.includes(s.tune)?s.tune:0;
+  b.lang=s.lang==='ar'?'ar':'en';b.sound=s.sound!==false;b.quality=['auto','low','high'].includes(s.quality)?s.quality:'auto';b.rev=Math.floor(bounded(s.rev,0,1e10));b.vehicle=vehicleAvailable(b,s.vehicle)?s.vehicle:0;
+  // Recover an inconsistent/corrupt purchase list without manufacturing currency.
+  if(balance(b)<0){b.paints=[0];b.tunes=[0];b.paint=b.tune=0}return b
+ }
+ function stats(s){let records=Object.values(s.stages),stars=records.reduce((a,r)=>a+r.stars,0),tokens=records.reduce((a,r)=>a+r.tokens.filter(Boolean).length,0);let next=1;while(next<60&&s.stages[next]?.completed)next++;return {completed:records.length,stars,tokens,next,coins:balance(s)}}
+ const tuneCost=[0,110,180];
+ function balance(s){let total=0;for(let r of Object.values(s.stages))total+=30+r.stars*10+r.tokens.filter(Boolean).length*5;return total-s.paints.reduce((a,x)=>a+JAD.paints[x].cost,0)-s.tunes.reduce((a,x)=>a+tuneCost[x],0)}
+ function vehicleAvailable(s,n){return Number.isInteger(n)&&n>=0&&n<JAD.vehicles.length}
+ function allowed(s,id){return id===1||!!s.stages[id-1]?.completed||!!s.stages[id]?.completed}
+ function publish(s){current=sanitize(s);listeners.forEach(fn=>fn(current));return clone(current)}
+ function localRead(){try{return sanitize(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){return blank()}}
+ function merge(a,b){let out=clone(a.rev>=b.rev?a:b);for(let n=1;n<=60;n++){let x=a.stages[n],y=b.stages[n];if(x&&y)out.stages[n]={completed:true,stars:Math.max(x.stars,y.stars),best:Math.min(x.best,y.best),tokens:x.tokens.map((v,i)=>v||y.tokens[i])};else if(x||y)out.stages[n]=clone(x||y)}out.paints=[...new Set([...a.paints,...b.paints])];out.tunes=[...new Set([...a.tunes,...b.tunes])];return sanitize(out)}
+ // The UI never waits for storage permission or an IndexedDB request. Mirror the
+ // current record synchronously where possible; use the original DB to reconcile.
+ let pendingPrefs={},opened=false,starting=false;
+ current=localRead();try{localStorage.setItem(KEY,JSON.stringify(current));backend='localStorage';durable=true}catch(_){}
+ const timed=(task,ms=1200)=>new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(Error('Storage timeout')),ms);Promise.resolve(task).then(v=>{clearTimeout(timer);resolve(v)},e=>{clearTimeout(timer);reject(e)})});
+ function mirror(s){try{localStorage.setItem(KEY,JSON.stringify(s));durable=true;if(backend!=='IndexedDB')backend='localStorage';return true}catch(_){return false}}
+ function transact(data){return new Promise((resolve,reject)=>{let tx=db.transaction('campaign','readwrite'),s=tx.objectStore('campaign'),r=s.get('state'),out;
+  r.onsuccess=()=>{try{out=merge(sanitize(r.result),data);if(data.rev>=out.rev)for(let k of ['vehicle','paint','tune','lang','sound','quality'])out[k]=data[k];out.rev=Math.max(out.rev,data.rev);s.put(out,'state')}catch(e){try{tx.abort()}catch(_){}reject(e)}};
+  tx.oncomplete=()=>resolve(out);tx.onerror=tx.onabort=()=>reject(tx.error||Error('Save transaction aborted'))})}
+ function openDB(){return new Promise((resolve,reject)=>{let req;try{req=indexedDB.open(DB,1)}catch(e){reject(e);return}
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('campaign'))req.result.createObjectStore('campaign')};
+  req.onsuccess=()=>resolve(req.result);req.onerror=req.onblocked=()=>reject(req.error||Error('IDB unavailable'))})}
+ function readDB(){return new Promise((resolve,reject)=>{let r=db.transaction('campaign').objectStore('campaign').get('state');r.onsuccess=()=>resolve(sanitize(r.result));r.onerror=()=>reject(r.error)})}
+ function persist(snapshot=current){if(!db)return;let job=async()=>{try{const out=await timed(transact(snapshot));backend='IndexedDB';durable=true;let merged=merge(out,current);if(current.rev>=out.rev)for(let k of ['vehicle','paint','tune','lang','sound','quality'])merged[k]=current[k];mirror(merged);publish(merged)}catch(_){db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory'}};queue=queue.then(job,job)}
+ async function init(){if(starting)return clone(current);starting=true;try{let found=await timed(openDB(),950);db=found;db.onversionchange=()=>{try{db.close()}catch(_){}db=null;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory'};let old=await timed(readDB(),950);let out=merge(old,current);if(Object.keys(pendingPrefs).length){Object.assign(out,pendingPrefs);out.rev=Math.max(out.rev,current.rev)+1}opened=true;backend='IndexedDB';durable=true;mirror(out);publish(out);persist(out)}catch(_){db=null;opened=true;backend=mirror(current)?'localStorage':'memory';durable=backend!=='memory';publish(current)}
+ return clone(current)}
+ function update(change){try{let out=merge(localRead(),current),before=clone(out);change(out);for(let k of ['vehicle','paint','tune','lang','sound','quality'])if(!opened&&before[k]!==out[k])pendingPrefs[k]=out[k];out.rev=Math.max(out.rev,current.rev)+1;
+  const writable=mirror(out);if(!writable&&!db){backend='memory';durable=false}const result={state:publish(out),durable:writable,backend:writable?backend:'memory'};persist(out);return Promise.resolve(result)
+ }catch(e){return Promise.reject(e)}}
+ function finish(id,r){return update(s=>{if(!r.completed||!allowed(s,id))throw Error('RULE:Invalid stage result');let old=s.stages[id]||{stars:0,best:Infinity,tokens:r.tokens.map(()=>false)};s.stages[id]={completed:true,stars:Math.max(old.stars,r.stars),best:Math.min(old.best,r.time),tokens:r.tokens.map((v,i)=>v||!!old.tokens[i])}})}
+ function selectVehicle(n){return update(s=>{if(!vehicleAvailable(s,n))throw Error('RULE:Vehicle locked');s.vehicle=n})}
+ function buy(kind,n){return update(s=>{let list=kind==='paint'?s.paints:s.tunes,cost=kind==='paint'?JAD.paints[n]?.cost:tuneCost[n];if(cost===undefined)throw Error('RULE:Invalid item');if(!list.includes(n)){if(backend==='localStorage'&&!db&&!navigator.locks?.request)throw Error('RULE:Purchases require transactional storage in this browser');if(balance(s)<cost)throw Error('RULE:Not enough coins');list.push(n)}s[kind]=n})}
+ function prefs(p){return update(s=>{if(typeof p.sound==='boolean')s.sound=p.sound;if(p.lang)s.lang=p.lang==='ar'?'ar':'en';if(['auto','low','high'].includes(p.quality))s.quality=p.quality})}
+ async function refresh(){try{let local=merge(current,localRead());if(db){let got=await timed(readDB(),600);local=merge(local,got)}mirror(local);return publish(local)}catch(_){return clone(current)}}
+ addEventListener('storage',e=>{if(e.key===KEY&&backend==='localStorage')refresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ return {init,finish,selectVehicle,buy,prefs,refresh,stats,allowed,vehicleAvailable,tuneCost,get:()=>clone(current),status:()=>({backend,durable}),subscribe:fn=>listeners.push(fn)};
+})();
+
+</script>
+<script>
+'use strict';
+/* Lightweight original perspective renderer. Physics uses the campaign world coordinates.
+   Canvas 2D starts without WebGL, asset decodes, or network requests. */
+const JADRenderer=(()=>{
+ const canvas=document.getElementById('view');let ctx=null;try{ctx=canvas.getContext('2d',{alpha:false})}catch(e){try{ctx=canvas.getContext('2d')}catch(_){}}
+ const {clamp,mix,surface,obstacleOff,platformOff}=JAD;
+ let level=null,quality='auto',W=1,H=1,D=1,cam=null,lastKey='',dirty=true,draws=0,triangles=0,lastMs=0,assetCount=0,loadErrors=0;
+ let bg=null,cars=null,terrain=null,tex=[],fallbackCars=[],images=[],frameCount=0,slowFrames=0,adaptive=1;
+ const asset=(url,fn)=>{if(typeof Image==='undefined')return null;let im=new Image();im.decoding='async';im.onload=()=>{assetCount++;dirty=true;try{fn&&fn(im)}catch(e){loadErrors++}};im.onerror=()=>{loadErrors++;dirty=true};im.src=url;images.push(im);return im};
+ const valid=im=>im&&im.complete&&im.naturalWidth>0;
+ const colors=a=>'rgb('+a.map(v=>Math.round(v*255)).join(',')+')';
+ const tint=(a,f)=>colors(a.map(v=>clamp(v*f,0,1)));
+ const ell=(x,y,rx,ry,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,Math.PI*2);ctx.fill();draws++};
+ const rect=(x,y,w,h,c)=>{if(w<=0||h<=0)return;ctx.fillStyle=c;ctx.fillRect(x,y,w,h);draws++};
+ const poly=(pts,c)=>{if(pts.some(v=>!Number.isFinite(v)))return;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1]);ctx.closePath();ctx.fill();draws++;triangles+=Math.max(1,pts.length/2-2)};
+ const line=(x1,y1,x2,y2,w,c)=>{ctx.strokeStyle=c;ctx.lineWidth=Math.max(.7,w);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();draws++};
+ function load(l,q){level=l;quality=q||'auto';dirty=true;cam=null;adaptive=1}
+ function resetCamera(){cam=null;dirty=true}
+ // Artwork comes after the first controllable frame. Missing images cannot block play.
+ function startAssets(){
+  if(images.length||typeof Image==='undefined')return;
+  bg=asset('./world-art-v300.webp');
+  cars=asset('./vehicle-art-v300.webp',im=>{try{
+   // Isolate vehicle regions inside their fixed, transparent sheet at runtime.
+   const u=document.createElement('canvas');u.width=im.naturalWidth;u.height=im.naturalHeight;const c=u.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0);const d=c.getImageData(0,0,u.width,u.height).data;
+   const frames=[];for(let i=0;i<3;i++){let lo=Math.floor(i*u.width/3),hi=Math.floor((i+1)*u.width/3),x0=hi,x1=lo,y0=u.height,y1=0;
+    for(let y=0;y<u.height;y+=2)for(let x=lo;x<hi;x+=2){let j=(y*u.width+x)*4;if(d[j+3]>45){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
+    const good=x1-x0>30&&y1-y0>30;frames.push(good?[Math.max(lo,x0-5),Math.max(0,y0-5),Math.min(hi,x1+6)-Math.max(lo,x0-5),Math.min(u.height,y1+6)-Math.max(0,y0-5)]:[lo,0,hi-lo,u.height]);
+   }carFrames=frames;
+  }catch(_){carFrames=null}});
+  terrain=asset('./terrain-atlas.webp',im=>{for(let i=0;i<4;i++){let u=document.createElement('canvas');u.width=u.height=256;let c=u.getContext('2d');c.drawImage(im,im.naturalWidth*(i%2)/2,im.naturalHeight*Math.floor(i/2)/2,im.naturalWidth/2,im.naturalHeight/2,0,0,256,256);tex[i]=ctx.createPattern(u,'repeat')}});
+  for(let i=0;i<3;i++)fallbackCars[i]=asset('./vehicle-'+i+'-rear-hd.webp');
+ }
+ let carFrames=null;
+ function size(){
+  const ww=canvas.clientWidth||window.innerWidth||360,hh=canvas.clientHeight||window.innerHeight||640;
+  const dpr=Math.min(window.devicePixelRatio||1,quality==='high'?1.6:quality==='low'?1:1.25);
+  const d=Math.min(dpr*adaptive,1080/ww,900/hh);let w=Math.max(1,Math.round(ww*d)),h=Math.max(1,Math.round(hh*d));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;W=w;H=h;dirty=true} D=d;
+ }
+ function camera(l,p,mode,dt){
+  let portrait=W/H<.87,menu=mode==='menu',rtl=document.body.dir==='rtl';
+  const shift=menu&&!portrait?(rtl?-.19:.19)*W:0;
+  const desired={x:p.x,y:p.y+2.75,s:p.s-6.0,hz:H*(portrait?.35:.38),f:H*(portrait?.86:.83),cx:W/2+shift};
+  if(!cam||menu||Math.abs(desired.s-cam.s)>6)cam=desired;else{let k=clamp(dt*12,.08,.70);for(let key of ['x','y','s','hz','f','cx'])cam[key]=mix(cam[key],desired[key],k)}
+  return portrait
+ }
+ function point(s,x,y){let z=Math.max(.74,s-cam.s),a=cam.f/z;return [clamp(cam.cx+(x-cam.x)*a,-W*6,W*7),clamp(cam.hz+(cam.y-y)*a,-H*6,H*7),a,z]}
+ function drawBackdrop(l,p){
+  const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,l.theme.sky);grad.addColorStop(.43,l.theme.horizon);grad.addColorStop(.55,tint(l.theme.land,.85));grad.addColorStop(1,tint(l.theme.land,1.08));rect(0,0,W,H,grad);
+  if(valid(bg)){let sw=bg.naturalWidth/2,sh=bg.naturalHeight/3;let sx=(l.world%2)*sw,sy=Math.floor(l.world/2)*sh;
+   // Wide artwork is a distant sky/landscape, never a pre-rendered road.
+   let dh=H*.57,aspect=W/dh,cutW=sw,cutH=sh;if(sw/sh>aspect)cutW=sh*aspect;else cutH=sw/aspect;
+   let pano=clamp((l.C(p.s+20)-p.x)*.012,-.20,.20);let offX=(sw-cutW)*(.5+pano);
+   ctx.drawImage(bg,sx+offX,sy+(sh-cutH)*.45,cutW,cutH,0,0,W,dh);draws++;
+   let fog=ctx.createLinearGradient(0,H*.39,0,H*.57);fog.addColorStop(0,'rgba(0,0,0,0)');fog.addColorStop(1,tint(l.theme.land,.91));rect(0,H*.39,W,H*.18,fog)
+  }
+ }
+ function strip(l,p,s0,s1){
+  const mid=(s0+s1)/2,z=mid-cam.s;const q=l.structures.find(o=>mid>=o.a&&mid<o.b);let c0=l.C(s0),c1=l.C(s1);
+  let y0=l.base(s0),y1=l.base(s1),g0=point(s0,c0,y0),g1=point(s1,c1,y1);const near=g0[1],far=g1[1];
+  // Continuous ground, then narrower rideable surface (elevation, bridges, water and ramps).
+  const left0=point(s0,c0-l.road*2.5,y0),right0=point(s0,c0+l.road*2.5,y0),left1=point(s1,c1-l.road*2.5,y1),right1=point(s1,c1+l.road*2.5,y1);
+  let lit=.88+Math.sin(mid*.17)*.035,land=tint(l.theme.land,lit);
+  if(!q||q.type==='water'){poly([0,far,W,far,W,near,0,near],land)}
+  else{poly([0,far,W,far,W,near,0,near],tint(l.theme.land,.48));poly([0,far,left1[0],far,left0[0],near,0,near],land);poly([right1[0],far,W,far,W,near,right0[0],near],land)}
+  const width=q?.type==='platform'?l.road*.77:q?.type==='water'?l.road*.78:l.road;
+  const offset=q?.type==='platform'?platformOff(q,p.time):0;
+  const r0=point(s0,c0+offset-width, q?.type==='gap'?y0:surface(l,s0+.003,c0+offset,p.time));
+  const r1=point(s0,c0+offset+width, q?.type==='gap'?y0:surface(l,s0+.003,c0+offset,p.time));
+  const r2=point(s1,c1+offset+width, q?.type==='gap'?y1:surface(l,s1-.003,c1+offset,p.time));
+  const r3=point(s1,c1+offset-width, q?.type==='gap'?y1:surface(l,s1-.003,c1+offset,p.time));
+  if(q?.type==='gap'){poly([r0[0],r0[1],r1[0],r1[1],r2[0],r2[1],r3[0],r3[1]],'#392920');return}
+  const zone=l.slow.find(o=>mid>=o.a&&mid<o.b),wood=q?.type==='bridge'||q?.type==='platform',wet=q?.type==='water';
+  let rc=wood?'#81634d':wet?'#6797a0':tint(l.theme.road,zone?.type==='grip'?.87:.96+Math.sin(mid*.42)*.025);
+  const pxy=[r0[0],r0[1],r1[0],r1[1],r2[0],r2[1],r3[0],r3[1]];poly(pxy,rc);
+  // One low-cost, clipped texture pass on the nearest road strips only.
+  const tile=l.world===2?2:l.world===3?3:1;
+  if(tex[tile]&&!wood&&!wet&&quality!=='low'&&z<28){ctx.globalAlpha=.18;poly(pxy,tex[tile]);ctx.globalAlpha=1}
+  const w=Math.max(.8,Math.min(3.3,r0[2]*.035));line(r0[0],r0[1],r3[0],r3[1],w,wood?'#b09c79':'rgba(248,216,164,.61)');line(r1[0],r1[1],r2[0],r2[1],w,wood?'#b09c79':'rgba(248,216,164,.61)');
+  if(wood){line(r0[0],r0[1],r1[0],r1[1],Math.max(1,r0[2]*.045),'#422c20');for(let k of [-1,1]){let a=point(s0,c0+offset+k*width,y0+.48),b=point(s1,c1+offset+k*width,y1+.48),g=point(s0,c0+offset+k*width,y0);line(g[0],g[1],a[0],a[1],w*1.6,'#463225');line(a[0],a[1],b[0],b[1],w*1.6,'#57412f')}}
+  else if(!wet){for(let k of [-1,1]){let a=point(s0,c0+k*.86,surface(l,s0+.002,c0,p.time)+.013),b=point(s1,c1+k*.86,surface(l,s1-.002,c1,p.time)+.013);line(a[0],a[1],b[0],b[1],Math.max(.5,r0[2]*.10),'rgba(72,45,31,.14)')}}
+ }
+ function box(s,x,y,w,h,color,border){let a=point(s,x-w/2,y),b=point(s,x+w/2,y+h);let x0=a[0],x1=b[0],y0=b[1],y1=a[1];rect(x0,y0,x1-x0,y1-y0,color);if(border)line(x0,y0,x1,y0,Math.max(1,a[2]*.022),border)}
+ function gate(s,x,l,w,c,finish=false){let y=l.base(s),a=point(s,x-w,y),b=point(s,x+w,y),u=point(s,x-w,y+2.7),v=point(s,x+w,y+2.7),rw=Math.max(2,a[2]*.12);
+  line(a[0],a[1],u[0],u[1],rw+1,'#302920');line(b[0],b[1],v[0],v[1],rw+1,'#302920');line(u[0],u[1],v[0],v[1],rw*2.2,'#302920');line(a[0],a[1],u[0],u[1],rw,c);line(b[0],b[1],v[0],v[1],rw,c);line(u[0],u[1],v[0],v[1],rw*1.65,c);
+  if(finish&&a[2]>5){ctx.fillStyle='#102127';ctx.font='bold '+Math.min(28,Math.max(8,a[2]*.14))+'px Arial';ctx.textAlign='center';ctx.fillText('FINISH',(u[0]+v[0])/2,u[1]+rw*.32)}
+ }
+ function drawObjects(l,p){
+  let a=[];const add=(s,fn)=>{if(s>cam.s+.9&&s<p.s+104)a.push({s,fn})};
+  for(let s=Math.floor((p.s-2)/5)*5;s<p.s+90;s+=5){if(s<4||s>l.end+4)continue;for(let k of [-1,1]){const x=l.C(s)+k*(l.road+.36);add(s,()=>{let y=l.base(s),g=point(s,x,y),h=point(s,x,y+.49),w=Math.max(1,g[2]*.075);line(g[0],g[1],h[0],h[1],w*1.5,'#292c29');line(h[0]-w*.3,h[1],h[0]+w*.3,h[1],w*1.5,'#f1ca73')})}}
+  l.cps.forEach(s=>add(s,()=>gate(s,l.C(s),l,l.road*.93,'#4fc8b3')));
+  l.gates.forEach(g=>add(g.s,()=>gate(g.s,l.C(g.s)+g.off,l,g.width,'#faca69')));
+  add(l.end,()=>gate(l.end,l.C(l.end),l,l.road,'#f1c870',true));
+  l.tokens.forEach((o,i)=>{if(p.tokens[i])return;add(o.s,()=>{let g=point(o.s,l.C(o.s)+o.off,l.base(o.s)+1.15+.09*Math.sin(p.time*3+i));let r=clamp(g[2]*.19,1,38);ell(g[0],g[1],r*.75,r,'#774b14');ell(g[0],g[1],r*.61,r*.87,'#ffcf4d');if(r>4){ell(g[0],g[1],r*.40,r*.65,'#e69520');ell(g[0],g[1],r*.28,r*.51,'#ffe083')}})});
+  l.obstacles.forEach(o=>add(o.s,()=>{let x=l.C(o.s)+obstacleOff(o,p.time),y=l.base(o.s),g=point(o.s,x,y),r=clamp(g[2]*o.width,1,200);
+   ell(g[0],g[1],r,.23*r,'rgba(30,22,18,.3)');
+   if(o.kind==='rock')poly([g[0]-r,g[1],g[0]-r*.8,g[1]-r*.7,g[0]-.15*r,g[1]-r,g[0]+r*.55,g[1]-r*.75,g[0]+r,g[1]],'#80614b');
+   else if(o.kind==='barrier'){box(o.s,x,y,o.width*2,.80,'#da782f','#f8d093');line(g[0]-r*.75,g[1]-.12*r,g[0]+r*.75,g[1]-.68*r,Math.max(1,r*.12),'#f4d282')}
+   else box(o.s,x,y,o.width*2,.70,o.kind==='log'?'#563a25':'#51646a','#bcaa89');
+  }));
+  a.sort((x,y)=>y.s-x.s);for(const o of a)o.fn()
+ }
+ function drawCar(l,p,portrait,mode,paint){
+  let g=point(p.s,p.x,p.y);let width=Math.min(portrait?W*.54:W*.30,H*.43)* (p.vehicle===1?1.06:p.vehicle===2?.97:1),x=g[0],y=g[1];if(mode==='menu'&&portrait)y=H*.47;
+  // Centered shadow follows the car and remains on the ground if airborne.
+  if(!p.air){let sh=ctx.createRadialGradient(x,y-width*.04,0,x,y-width*.04,width*.52);sh.addColorStop(0,'rgba(12,11,9,.50)');sh.addColorStop(1,'rgba(12,11,9,0)');ell(x,y-width*.03,width*.52,width*.17,sh)}
+  let im=valid(cars)&&carFrames?cars:fallbackCars[p.vehicle];let src=im===cars?carFrames&&carFrames[p.vehicle]:null;
+  const steer=clamp(p.angle*1.8,-.13,.13);ctx.save();ctx.translate(x,y);ctx.rotate(steer);
+  if(valid(im)){let aspect=src?src[2]/src[3]:1,height=width/aspect;if(im!==cars){width*=1.50;height=width;y+=0}
+   if(paint&&'filter' in ctx)ctx.filter=['none','hue-rotate(40deg)','hue-rotate(70deg)','hue-rotate(160deg)','brightness(.70)'][paint];
+   if(src)ctx.drawImage(im,...src,-width/2,-height,width,height);else ctx.drawImage(im,-width/2,-height*.83,width,height);draws++;
+  }else{
+   // Fully functional vector vehicle when external artwork is unavailable.
+   let c=['#417a79','#ba6a3c','#497eae'][p.vehicle],h=width*.70;
+   rect(-width*.47,-h*.42,width*.20,h*.39,'#191d1c');rect(width*.27,-h*.42,width*.20,h*.39,'#191d1c');rect(-width*.39,-h*.85,width*.78,h*.73,c);rect(-width*.30,-h*.79,width*.60,h*.26,'#304951');rect(-width*.46,-h*.18,width*.92,h*.15,'#252c2d');rect(-width*.37,-h*.36,width*.12,h*.13,'#bf3228');rect(width*.25,-h*.36,width*.12,h*.13,'#bf3228');if(p.vehicle===0){ell(0,-h*.38,width*.15,width*.15,'#202728');ell(0,-h*.38,width*.075,width*.075,'#82908f')}
+  }
+  ctx.restore()
+ }
+ function render(l,p,mode,dt,paint,time){
+  if(!ctx)return;let started=performance.now();size();const key=W+'|'+H+'|'+l.id+'|'+p.vehicle+'|'+paint+'|'+mode+'|'+document.body.dir;if(mode==='menu'&&!dirty&&key===lastKey)return;lastKey=key;dirty=false;draws=triangles=0;
+  const portrait=camera(l,p,mode,dt);drawBackdrop(l,p);
+  const far=Math.min(l.end+19,p.s+115),near=cam.s+.85;let cuts=[near,far];for(let s=near+1.3;s<Math.min(far,p.s+32);s+=1.3)cuts.push(s);for(let s=Math.max(near+1.3,p.s+32);s<far;s+=3.4)cuts.push(s);for(let o of l.structures)for(let s of [o.a,o.b,o.a-7])if(s>near&&s<far)cuts.push(s);cuts.sort((a,b)=>a-b);for(let i=cuts.length-2;i>=0;i--)strip(l,p,cuts[i],cuts[i+1]);
+  drawObjects(l,p);drawCar(l,p,portrait,mode,paint);
+  if(l.weather==='night')rect(0,0,W,H,'rgba(15,32,56,.43)');else if(l.weather==='dust')rect(0,0,W,H,'rgba(191,142,83,.14)');
+  if(mode==='play'&&p.speed>4&&!p.air&&quality!=='low'){let alpha=clamp(p.speed/15,.15,1)*.13;for(let i=0;i<5;i++){let g=point(p.s,p.x,p.y),w=H*(.035+i*.012),dx=Math.sin(p.time*4+i*3)*w*.7;ell(g[0]+dx,g[1]+i*H*.008,w,w*.30,'rgba(222,177,131,'+(alpha*(1-i*.14))+')')}}
+  let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
+  lastMs=performance.now()-started;frameCount++;if(mode==='play'){slowFrames=lastMs>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=12&&adaptive>.66){adaptive=Math.max(.66,adaptive*.84);slowFrames=0}}
+ }
+ return {available:!!ctx,renderer:'Canvas perspective 3.0',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
+})();
+
+</script>
+<script>
+'use strict';
+/* Generated sound recordings. No synthesized or streamed music. Audio starts on a player gesture. */
+const JADAudio=(()=>{
+ const files=['idle','rev','gravel','brake','impact','landing','ignition','token','complete'];
+ const loops=['idle','rev','gravel'];let ac=null,master=null,enabled=true,buf={},sources={},loading=null,active=false,brake=false,vehicle=0;
+ let last={};const smooth=(x,y,a)=>x+(y-x)*a;
+ function prepare(){if(loading)return loading; if(!ac)return Promise.resolve();loading=Promise.all(files.map(async n=>{try{let res=await fetch('./'+n+'.mp3');if(!res.ok)throw Error('audio '+n);buf[n]=await ac.decodeAudioData(await res.arrayBuffer())}catch(e){console.warn('Sound unavailable:',n)}}));return loading}
+ function enable(on,gesture=true){enabled=!!on;if(!on){stop();return}if(!gesture)return;
+ try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();master=ac.createGain();master.gain.value=.66;master.connect(ac.destination);prepare()}if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){console.warn('Audio unavailable')}}
+ function makeLoop(n){if(!ac||!buf[n]||sources[n])return;let s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[n];s.loop=true;g.gain.value=0;s.connect(g);g.connect(master);s.start();sources[n]={s,g}}
+ function stop(){active=false;brake=false;for(const {s,g} of Object.values(sources)){try{g.gain.setTargetAtTime(0,ac.currentTime,.035);s.stop(ac.currentTime+.15)}catch(e){}}sources={}}
+ function cue(n){if(!enabled||!ac||ac.state!=='running')return;if(!buf[n]){if(n==='ignition'&&loading)loading.then(()=>{if(active&&buf[n])cue(n)});return}const now=ac.currentTime;if(now-(last[n]??-99)<.22)return;last[n]=now;try{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[n];g.gain.value=n==='impact'?.85:n==='landing'?.75:n==='token'||n==='complete'?.55:.68;s.connect(g);g.connect(master);s.start()}catch(e){}}
+ function update(p,k,dt){if(!enabled||!ac||ac.state!=='running')return;active=true;vehicle=p.vehicle;for(let n of loops)makeLoop(n);const speed=Math.max(0,Math.min(1,Math.abs(p.speed)/16)),load=k.gas?1:0,gear=vehicle===1?.85:vehicle===2?1.14:1;const rpm=(.74+speed*.65+load*.13)*gear;const levels={idle:Math.max(.10,.7-speed*.63),rev:.08+speed*.57+load*.17,gravel:p.air?0:speed*.56};for(const n of loops){const a=sources[n];if(!a)continue;a.g.gain.setTargetAtTime(levels[n],ac.currentTime,.08);a.s.playbackRate.setTargetAtTime(n==='gravel'?.7+speed*.6:rpm*(n==='rev'?.97:1),ac.currentTime,.10)}if(k.brake&&!brake&&speed>.25)cue('brake');brake=k.brake}
+ return {enable,stop,cue,update,status:()=>({enabled,context:ac?.state||'not started',loaded:Object.keys(buf),active,vehicle})};
+})();
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),{config,state,step,reset,result,worlds,vehicles,paints,mechanics,clamp}=JAD;
+let data=JADSave.get(),lang=data.lang,mode='menu',level=config(1),p=state(level),quality=data.quality,activeWorld=0,ready=true,session=0,noticeTime=0,lastNotice='',lastFrame=performance.now(),acc=0,metricsTimer=0,runTrace=[],runReports=[],frameCount=0,firstFrameMs=null,startMark=0,inputMark=0,inputTimes=[],lost=false;
+const keys={gas:false,brake:false,left:false,right:false},pressedPointers=new Map(),keyboard=new Set();
+const tr=(en,ar)=>lang==='ar'?ar:en,worldName=w=>tr(w.name,w.ar),stageName=l=>tr(l.name,l.ar),vehicleName=v=>tr(v.name,v.ar),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'),pad=n=>String(n).padStart(2,'0');
+function unlockSound(){JADAudio.enable(data.sound)}
+function cue(k){if(data.sound)JADAudio.cue(k)}
+function syncSound(){const label=data.sound?tr('Sound On','الصوت يعمل'):tr('Sound Off','الصوت مغلق');$('sound-toggle').textContent=label;$('sound-toggle').setAttribute('aria-pressed',String(data.sound));$('race-sound').textContent=data.sound?'♪':'×';$('race-sound').setAttribute('aria-pressed',String(data.sound));JADAudio.enable(data.sound,false)}
+async function toggleSound(){const on=!data.sound;JADAudio.enable(on);await JADSave.prefs({sound:on});syncSound()}
+$('sound-toggle').onclick=toggleSound;$('race-sound').onclick=toggleSound;
+function quickVehicles(){const grid=$('quick-vehicles');const k=lang+'-'+data.vehicle;if(grid.dataset.key===k)return;grid.dataset.key=k;grid.replaceChildren();vehicles.forEach((v,i)=>{let b=button(grid,'',async()=>{try{await JADSave.selectVehicle(i);updateMenu(true);cue('token')}catch(e){console.warn(e)}},'quick-car'+(data.vehicle===i?' selected':''));b.setAttribute('aria-pressed',String(data.vehicle===i));let img=add(b,'img');img.src='./vehicle-card-'+i+'-v300.webp';img.alt='';img.draggable=false;add(b,'b','',vehicleName(v));add(b,'small','',tr(['SUV','Pickup','Rally buggy'][i],['دفع رباعي','بيك أب','باغي رالي'][i]));});}
+function langApply(){document.documentElement.lang=lang;document.body.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('lang').textContent=lang==='ar'?'EN':'عربي'}
+function showWarning(){const s=JADSave.status();$('storage-warning').hidden=s.durable;$('storage-warning').textContent=tr('Storage unavailable: progress is held for this session only.','الحفظ غير متاح: التقدم لهذه الجلسة فقط.')}
+function updateMenu(rebuild=false){data=JADSave.get();lang=data.lang;quality=data.quality;langApply();syncSound();quickVehicles();let st=JADSave.stats(data),n=st.next;let l=config(n);$('continue-label').textContent=st.completed===60?tr('CAMPAIGN COMPLETE · REPLAY','اكتملت الحملة · أعد اللعب'):tr('NEXT STAGE','المرحلة التالية');$('continue-name').textContent=pad(n)+' · '+stageName(l);$('continue-info').textContent=vehicleName(vehicles[data.vehicle])+' · '+worldName(l.theme);$('location').textContent=worldName(l.theme).toUpperCase()+' · '+tr('JORDAN','الأردن');$('stage-number').textContent=pad(n);$('stage-progress').textContent=st.completed+'/60';$('star-count').textContent=st.stars;$('coin-count').textContent=st.coins;showWarning();if(mode==='menu'&&(rebuild||level.id!==n||p.vehicle!==data.vehicle)){level=l;p=state(level,data.vehicle,data.tune);JADRenderer.load(level,quality);$('weather').className=level.weather;JADRenderer.resetCamera()}}
+JADSave.subscribe(d=>{data=d;if(mode==='menu'&&ready)updateMenu(false)});
+let returnFocus=null,closeAction=null,dialogKey='';
+function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function add(parent,tag,cls,text){const n=node(tag,cls,text);parent.append(n);return n}
+function button(parent,label,fn,cl='',disabled=false){let b=add(parent,'button',cl,label);b.type='button';b.disabled=disabled;b.onclick=fn;return b}
+function modal(title,content,actions=[],options={}){if($('modal').hidden)returnFocus=document.activeElement;dialogKey=options.key||'';$('mt').textContent=title;$('dialog').className=options.wide?'wide':'';$('mb').replaceChildren();$('actions').replaceChildren();if(typeof content==='function')content($('mb'));else add($('mb'),'p','',content);for(const a of actions)button($('actions'),a[0],a[1],a[2]?'alt':'',!!a[3]);$('modal').hidden=false;closeAction=options.close||hideModal;$('close').onclick=closeAction;$('dialog').scrollTop=0;try{$('close').focus({preventScroll:true})}catch(e){}}
+function hideModal(){$('modal').hidden=true;dialogKey='';const f=returnFocus;returnFocus=null;if(f&&f.isConnected&&!f.closest('[hidden]'))try{f.focus({preventScroll:true})}catch(e){}}
+$('modal').addEventListener('keydown',e=>{if(e.key==='Tab'){let a=[...$('dialog').querySelectorAll('button:not(:disabled),a,select,input')].filter(el=>el.offsetParent!==null);if(!a.length)return;let i=a.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();a.at(-1).focus()}else if(!e.shiftKey&&i===a.length-1){e.preventDefault();a[0].focus()}}});
+function info(title,lines){modal(title,box=>{for(const s of lines)add(box,'p','',s)},[[tr('Back','رجوع'),hideModal]])}
+$('how').onclick=()=>info(tr('How to play','طريقة اللعب'),[
+ tr('Hold DRIVE or W / ↑ to move. Use the arrows or A/D to steer. Hold BRAKE or S / ↓ to slow down or reverse. R or ↺ restores your last checkpoint.','اضغط تحرك أو W / ↑ للتسارع. استخدم الأسهم أو A/D للتوجيه. اضغط فرامل أو S / ↓ للإبطاء أو الرجوع. استخدم R أو ↺ لنقطة الحفظ.'),
+ tr('Follow the marked lane. Golden gates mark your route; gold tokens are optional collectibles. Teal arches are checkpoints. Build speed before a signed gap. Avoid moving barriers and keep your cargo intact.','اتبع المسار المحدد. البوابات الذهبية تحدد الطريق، والرموز الذهبية اختيارية. الأقواس الفيروزية نقاط حفظ. تسارع قبل الفجوة وتجنب الحواجز وحافظ على الحمولة.'),
+ tr('Earn one star for reaching the finish, one for collecting every token, and one for a clean run within the par time (all gates, no reset or collision).','احصل على نجمة للإنهاء، ونجمة لجمع كل الرموز، ونجمة لجولة نظيفة ضمن الزمن المطلوب (كل البوابات دون إعادة أو اصطدام).'),
+ tr('Each stage unlocks the next. Replaying never repeats one-time rewards. All stages can be completed with Explorer; garage tuning only changes steering response.','كل مرحلة تفتح التالية. إعادة اللعب لا تكرر المكافآت. يمكن إكمال جميع المراحل بسيارة إكسبلورر؛ التعديلات تغير استجابة التوجيه فقط.')
+]);
+$('about').onclick=()=>modal(tr('About & Legal','حول اللعبة والخصوصية'),box=>{
+ add(box,'p','',tr('Jordan Adventure Drive is an original fictional off-road adventure inspired by Jordan. 60 stages across Wadi Rum, Petra, Ajloun, the Dead Sea, Karak and Aqaba. The routes and monuments are stylized, not real driving directions.','لعبة قيادة خيالية أصلية مستوحاة من الأردن. 60 مرحلة في وادي رم والبتراء وعجلون والبحر الميت والكرك والعقبة. المسارات والمعالم تمثيل فني وليست إرشادات قيادة حقيقية.'));
+ add(box,'p','',tr('Privacy: no accounts, ads, analytics, paid purchases or external gameplay services. Progress and preferences are kept in this browser (IndexedDB, localStorage or session memory). Clearing site data or browser privacy policies can remove them. No cross-device synchronization. GitHub Pages hosts the site.','الخصوصية: لا حسابات أو إعلانات أو تحليلات أو مدفوعات أو خدمات خارجية للعب. يُحفظ التقدم والإعدادات في المتصفح عبر IndexedDB أو localStorage أو ذاكرة الجلسة. قد تحذف إعدادات الخصوصية أو مسح البيانات التقدم. لا مزامنة بين الأجهزة. تستضيف GitHub Pages الموقع.'));
+ add(box,'p','',tr('Original vehicle geometry and game sound effects. © 2026 Mohammed Al-Oqleh. Do not attempt these fictional obstacles in real life.','رسومات المركبات ومؤثرات اللعبة الصوتية أصلية. © 2026 محمد العقلة. لا تحاول تنفيذ العقبات الخيالية في الواقع.'));
+ let a=add(box,'a','',tr('Designed by Mohammed Al-Oqleh','تصميم محمد العقلة'));a.href='https://moqleh.github.io/mohammed-al-oqleh-official/';
+},[[tr('Back','رجوع'),hideModal]]);
+function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal(tr('Choose a world','اختر العالم'),box=>{
+ let tabs=add(box,'div','tabs');worlds.forEach((o,i)=>button(tabs,worldName(o),()=>worldMenu(i),w===i?'active':''));
+ add(box,'p','',tr(worlds[w].subtitle,worlds[w].arabic));const grid=add(box,'div','level-grid');
+ for(let id=w*10+1;id<=w*10+10;id++){const l=config(id),r=data.stages[id],ok=JADSave.allowed(data,id),b=button(grid,'',()=>stageDetails(id),'level-card'+(id===st.next?' next':''),!ok);add(b,'b','',pad(id));add(b,'span','',stageName(l));add(b,'em','',ok?'★'.repeat(r?.stars||0)+'☆'.repeat(3-(r?.stars||0)):tr('Locked','مقفل'));if(r)add(b,'span','',fmt(r.best))}
+ },[[tr('Back','رجوع'),hideModal,true]],{wide:true,key:'worlds'})}
+ function stageDetails(id){const l=config(id),r=data.stages[id];modal(pad(id)+' · '+stageName(l),box=>{add(box,'p','',worldName(l.theme)+' · '+tr('Par time: ','الزمن المستهدف: ')+fmt(l.par));for(let f of l.flags.filter(x=>mechanics[x]))add(box,'p','',tr(...mechanics[f]));if(l.deadline)add(box,'p','',tr('Deadline: ','الوقت المحدد: ')+fmt(l.deadline));add(box,'p','',tr('Collect ','اجمع ')+l.tokens.length+' '+tr('gold tokens.','رموز ذهبية.'));if(r)add(box,'p','',tr('Best: ','الأفضل: ')+fmt(r.best)+' · '+'★'.repeat(r.stars))},[[tr('Play','العب'),()=>start(id)],[tr('Worlds','العوالم'),()=>worldMenu(l.world),true]],{close:()=>worldMenu(l.world),key:'stage'})}
+ $('worlds').onclick=()=>worldMenu(Math.floor((JADSave.stats(data).next-1)/10));
+ const paintColors=['#cfbd8b','#318c71','#90bdd3','#a5443d','#47515d'];
+ function showGarage(message=''){modal(tr('Garage','المرآب'),box=>{
+ let st=JADSave.stats(data);add(box,'p','notice',tr('Balance: ','الرصيد: ')+st.coins+' '+tr('coins · All three vehicles available','عملة · جميع المركبات الثلاث متاحة'));if(message)add(box,'p','notice',message);
+ let grid=add(box,'div','vehicle-grid');vehicles.forEach((v,i)=>{let ok=JADSave.vehicleAvailable(data,i),b=button(grid,'',async()=>{try{await JADSave.selectVehicle(i);updateMenu(true);showGarage()}catch(e){showGarage(tr('Vehicle is locked.','المركبة مقفلة.'))}},'vehicle-card'+(data.vehicle===i?' selected':''),!ok);let img=add(b,'img','garage-image');img.src='./vehicle-card-'+i+'-v300.webp';img.alt='';add(b,'b','',vehicleName(v));add(b,'span','',data.vehicle===i?tr('Selected','مختارة'):ok?tr('Select','اختر'):v.unlock+' ★');add(b,'small','',tr(v.desc,v.arDesc));add(b,'span','mini',tr('Steering ','التوجيه ')+Math.round(v.steer*100)+'%')});
+ add(box,'div','section-title',tr('Paint','اللون'));let sw=add(box,'div','swatches');paints.forEach((o,i)=>{let b=button(sw,'',()=>buyItem('paint',i,tr(o.name,o.ar),o.cost),' '+(data.paint===i?'selected':''));let tile=add(b,'i','swatch');tile.style.background=paintColors[i];add(b,'span','',tr(o.name,o.ar)+' · '+(data.paints.includes(i)?tr('Owned','مملوك'):o.cost))});
+ add(box,'div','section-title',tr('Steering tuning','ضبط التوجيه'));let tunes=add(box,'div','swatches');['Standard','Firm','Precision'].forEach((name,i)=>button(tunes,tr(name,['قياسي','ثابت','دقيق'][i])+' · '+(data.tunes.includes(i)?tr('Owned','مملوك'):JADSave.tuneCost[i]),()=>buyItem('tune',i,tr(name,['قياسي','ثابت','دقيق'][i]),JADSave.tuneCost[i]),data.tune===i?'selected':''));
+ add(box,'p','result-rule',tr('Tuning changes damping only. Max speed, jumping and stage access stay equal.','الضبط يغيّر التخميد فقط. السرعة القصوى والقفز وإتاحة المراحل متساوية.'));
+ },[[tr('Back','رجوع'),hideModal,true]],{wide:true,key:'garage'})}
+ function buyItem(kind,i,name,cost){let owned=(kind==='paint'?data.paints:data.tunes).includes(i);async function purchase(){try{let r=await JADSave.buy(kind,i);data=r.state;updateMenu(true);showGarage(r.durable?tr('Selected.','تم الاختيار.'):tr('Selected for this session only.','تم الاختيار لهذه الجلسة فقط.'))}catch(e){showGarage(e.message?.includes('Not enough')?tr('Not enough coins.','العملات غير كافية.'):tr('Purchase unavailable: storage or transaction issue.','الشراء غير متاح بسبب مشكلة الحفظ.'))}}
+ if(owned)return purchase();modal(tr('Unlock ','فتح ')+name,tr('Spend ','أنفق ')+cost+' '+tr('earned game coins? No real money.','عملة من اللعبة؟ لا توجد أموال حقيقية.'),[[tr('Unlock','فتح'),purchase],[tr('Cancel','إلغاء'),()=>showGarage(),true]],{close:()=>showGarage()})}
+ $('garage').onclick=()=>showGarage();
+ function settingsMenu(){modal(tr('Settings','الإعدادات'),box=>{
+ let row=add(box,'div','settings-row');add(row,'span','',tr('Language','اللغة'));button(row,lang==='ar'?'English':'العربية',async()=>{await toggleLang();settingsMenu()});
+ row=add(box,'div','settings-row');add(row,'span','',tr('Sound effects','المؤثرات الصوتية'));button(row,data.sound?tr('On','تشغيل'):tr('Off','إيقاف'),async()=>{await JADSave.prefs({sound:!data.sound});if(data.sound)unlockSound();settingsMenu()});
+ row=add(box,'div','settings-row');add(row,'span','',tr('Graphics quality','جودة الرسومات'));let sel=add(row,'select');sel.setAttribute('aria-label',tr('Graphics quality','جودة الرسومات'));for(let [v,e,a] of [['auto','Auto','تلقائي'],['low','Low','منخفض'],['high','High','مرتفع']]){let o=add(sel,'option','',tr(e,a));o.value=v}sel.value=data.quality;sel.onchange=async()=>{await JADSave.prefs({quality:sel.value});updateMenu(true);settingsMenu()};
+ add(box,'p','result-rule',JADRenderer.renderer+' · '+tr('Storage: ','الحفظ: ')+JADSave.status().backend);
+ row=add(box,'div','settings-row');add(row,'span','',tr('Device diagnostics','تشخيص الجهاز'));button(row,tr('View','عرض'),diagnosticsMenu);
+ },[[tr('Back','رجوع'),hideModal,true]],{key:'settings'})}
+ $('settings').onclick=settingsMenu;
+ async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
+ $('lang').onclick=toggleLang;
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.0.0',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
+ function clearInput(){keyboard.clear();pressedPointers.clear();for(const k in keys)keys[k]=false;document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))}
+ function syncKey(k){keys[k]=keyboard.has(k)||[...pressedPointers.values()].includes(k);document.querySelectorAll('[data-key="'+k+'"]').forEach(b=>b.classList.toggle('pressed',keys[k]))}
+ const km={w:'gas',arrowup:'gas',s:'brake',arrowdown:'brake',a:'left',arrowleft:'left',d:'right',arrowright:'right'};
+ function markInput(){if(mode==='play'&&!inputMark)inputMark=performance.now()}
+ document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;
+ if(!window.PointerEvent){const down=e=>{if(mode!=='play')return;e.preventDefault();for(let t of e.changedTouches)pressedPointers.set(t.identifier,k);syncKey(k);markInput()};const end=e=>{e.preventDefault();for(let t of e.changedTouches)pressedPointers.delete(t.identifier);syncKey(k);markInput()};b.addEventListener('touchstart',down,{passive:false});b.addEventListener('touchend',end,{passive:false});b.addEventListener('touchcancel',end,{passive:false});}
+ b.onpointerdown=e=>{if(mode!=='play')return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}pressedPointers.set(e.pointerId,k);syncKey(k);markInput()};const up=e=>{pressedPointers.delete(e.pointerId);syncKey(k);markInput()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=up});
+ addEventListener('keydown',e=>{const k=km[e.key.toLowerCase()];if(k&&mode==='play'){e.preventDefault();keyboard.add(k);syncKey(k);markInput()}if(e.repeat)return;if(e.key.toLowerCase()==='r'&&mode==='play')restore();if(e.key==='Escape'){e.preventDefault();if(mode==='play')pause();else if(!$('modal').hidden)closeAction?.()}});
+ addEventListener('keyup',e=>{let k=km[e.key.toLowerCase()];if(k){keyboard.delete(k);syncKey(k);markInput()}});addEventListener('blur',()=>{clearInput()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(mode==='play')pause()}});
+ const noticeMap={jump:['Build speed for the jump!','تسارع قبل القفزة!'],fall:['Checkpoint restored · stay on the route','تمت العودة · ابقَ على المسار'],rail:['Keep inside the bridge rails','ابقَ داخل حواجز الجسر'],wall:['Stay inside the canyon lane','ابقَ داخل الممر'],hit:['Collision · slow down','اصطدام · خفف السرعة'],gate:['Gate passed','تم عبور البوابة'],token:['Token collected','تم جمع الرمز'],checkpoint:['Checkpoint reached','تم الوصول لنقطة الحفظ']};
+ function say(en,ar,t=2.1){$('hint').textContent=tr(en,ar);$('hint').classList.add('show');noticeTime=t}
+ function start(id=JADSave.stats(data).next){data=JADSave.get();if(!ready||lost||!JADRenderer.available||!JADSave.allowed(data,id))return;try{unlockSound();JADAudio.cue('ignition')}catch(e){console.warn('Audio:',e)};session++;mode='play';let next=config(id);if(level.id!==id||quality!==data.quality){level=next;JADRenderer.load(level,data.quality)}else level=next;quality=data.quality;p=state(level,data.vehicle,data.tune);runTrace=[];inputTimes=[];firstFrameMs=null;inputMark=0;startMark=performance.now();acc=0;lastFrame=performance.now();lastNotice='';clearInput();hideModal();document.body.classList.add('playing');$('menu').hidden=true;$('hud').hidden=false;$('weather').className=level.weather;JADRenderer.resetCamera();say(...(mechanics[level.flags[0]]||['Reach the finish','صل إلى النهاية']),3.2);updateHUD()}
+ $('start').onclick=()=>start();$('pause').onclick=pause;$('reset').onclick=restore;
+ function restore(){if(mode!=='play')return;cue('impact');reset(level,p,'checkpoint');clearInput();JADRenderer.resetCamera();say('Checkpoint restored','تمت العودة لنقطة الحفظ')}
+ function pause(){if(mode!=='play')return;JADAudio.stop();mode='pause';clearInput();modal(tr('Paused','توقف مؤقت'),stageName(level),[[tr('Resume','متابعة'),resume],[tr('Restart','إعادة'),()=>start(level.id),true],[tr('Main menu','القائمة'),menu,true]],{close:resume})}
+ function resume(){if(mode!=='pause')return;unlockSound();hideModal();mode='play';lastFrame=performance.now();acc=0}
+ function menu(){JADAudio.stop();mode='menu';clearInput();hideModal();document.body.classList.remove('playing');$('menu').hidden=false;$('hud').hidden=true;updateMenu(true)}
+ function updateHUD(){let nt=p.tokens.filter(Boolean).length;$('world-label').textContent=worldName(level.theme).toUpperCase()+' · '+pad(level.id);$('speed').textContent=Math.round(Math.abs(p.speed)*3.6);$('timer').textContent=fmt(p.time);$('tokens').textContent=nt+'/'+level.tokens.length;$('progress').style.width=clamp(p.s/level.end*100,0,100)+'%';
+ const next=level.structures.find(q=>q.a>p.s-3&&q.a-p.s<17);let objective=next?(next.type==='gap'?tr('Full throttle for the jump','تسارع للقفزة'):next.type==='platform'?tr('Cross the moving platform','اعبر المنصة المتحركة'):next.type==='water'?tr('Stay in the shallow lane','ابق في الممر الضحل'):tr('Cross the bridge','اعبر الجسر')):level.obstacles.some(q=>q.s>p.s-2&&q.s-p.s<15)?tr('Watch moving obstacles','انتبه للعقبات المتحركة'):tr('Reach the finish','صل إلى النهاية');$('objective').textContent=objective;
+ let extra=$('extra-metric');extra.hidden=!(level.deadline||level.has('cargo')||level.gates.length);if(level.deadline){$('extra-label').textContent=tr('LEFT','المتبقي');$('extra-value').textContent=fmt(Math.max(0,level.deadline-p.time))}else if(level.has('cargo')){$('extra-label').textContent=tr('CARGO','الحمولة');$('extra-value').textContent=Math.max(0,100-Math.round(p.damage))+'%'}else if(level.gates.length){$('extra-label').textContent=tr('GATES','البوابات');$('extra-value').textContent=p.gates.filter(Boolean).length+'/'+level.gates.length}}
+ async function finish(){if(mode!=='play')return;mode='finish';JADAudio.stop();clearInput();const rid=session,l=level,r=result(l,p),prior=JADSave.stats(data);runReports.push({id:l.id,result:r,metrics:{...metrics(),reports:[],rawFrameMs:undefined,inputToSubmissionMs:undefined}});if(runReports.length>60)runReports.shift();
+ if(!r.completed){modal(tr('Challenge failed','لم يكتمل التحدي'),l.deadline?tr('The time limit expired. Retry the stage.','انتهى الوقت المحدد. أعد المرحلة.'):tr('Cargo damage exceeded the limit. Retry the stage.','تجاوز ضرر الحمولة الحد. أعد المرحلة.'),[[tr('Retry','إعادة'),()=>start(l.id)],[tr('Main menu','القائمة'),menu,true]],{close:menu});return}
+ cue('complete');modal(tr(l.id===60?'Jordan finale complete!':'Stage complete!',l.id===60?'اكتمل نهائي الأردن!':'اكتملت المرحلة!'),box=>{
+ add(box,'div','result-stars','★'.repeat(r.stars)+'☆'.repeat(3-r.stars));add(box,'p','',stageName(l));let grid=add(box,'div','result-grid');for(let [value,label] of [[fmt(r.time),tr('Time','الوقت')],[r.tokens.filter(Boolean).length+'/'+l.tokens.length,tr('Tokens','الرموز')],[String(r.resets),tr('Resets','الإعادات')]]){let c=add(grid,'div');add(c,'strong','',value);add(c,'span','',label)}
+ add(box,'p','result-rule',tr('Par: ','المستهدف: ')+fmt(l.par)+' · '+tr('Gates: ','البوابات: ')+r.gates+'/'+l.gates.length+' · '+tr('Hits: ','الاصطدامات: ')+r.hits);
+ let msg=add(box,'p','notice',tr('Saving result…','حفظ النتيجة…'));msg.id='save-message';
+ },[[tr('Next stage','المرحلة التالية'),()=>start(l.id+1),false,true],[tr('Replay','إعادة'),()=>start(l.id),true,true],[tr('Main menu','القائمة'),menu,true,true]],{close:()=>{},key:'result'});
+ try{let out=await JADSave.finish(l.id,r);if(rid!==session)return;data=out.state;let earned=JADSave.stats(data).coins-prior.coins,m=$('save-message');if(m)m.textContent=(earned>0?'+'+earned+' '+tr('coins · ','عملة · '):'')+(out.durable?tr('Progress saved.','تم حفظ التقدم.'):tr('Session only — storage unavailable.','لهذه الجلسة فقط — الحفظ غير متاح.'))}catch(e){let m=$('save-message');if(m)m.textContent=tr('Could not save result. Retry this stage.','تعذر حفظ النتيجة. أعد المرحلة.')}
+ if(rid!==session)return;let b=$('actions').querySelectorAll('button');b[0].disabled=l.id===60||!JADSave.allowed(data,l.id+1);if(l.id===60){b[0].textContent=tr('Worlds','العوالم');b[0].disabled=false;b[0].onclick=()=>{menu();worldMenu(5)}}b[1].disabled=b[2].disabled=false;closeAction=menu;$('close').onclick=menu
+ }
+ function frame(t){requestAnimationFrame(frame);let raw=t-lastFrame;lastFrame=t;let dt=clamp(raw/1000,0,.25);
+ if(mode==='play'){if(raw>0&&runTrace.length<18000)runTrace.push(raw);if(noticeTime>0){noticeTime-=dt;if(noticeTime<=0)$('hint').classList.remove('show')}acc=Math.min(acc+dt,.25);while(acc>=1/120&&mode==='play'){let old=p.resets,oldAir=p.air;step(level,p,keys,1/120);if(oldAir&&!p.air&&p.resets===old)cue('landing');acc-=1/120;if(p.resets>old){JADRenderer.resetCamera();clearInput()}if(p.notice){let n=noticeMap[p.notice];if(n)say(...n);if(p.notice==='token'||p.notice==='gate')cue('token');if(['hit','wall','rail','fall'].includes(p.notice))cue('impact');p.notice=''}if(p.done||p.failed){finish();break}}try{JADAudio.update(p,keys,dt)}catch(e){console.warn('Audio:',e);JADAudio.stop()};metricsTimer+=dt;if(metricsTimer>.065){updateHUD();metricsTimer=0}}
+ if(mode==='play'||mode==='menu'||firstFrameMs===null&&mode==='finish'){try{JADRenderer.render(level,p,mode,dt,data.paint,t/1000)}catch(e){console.error('Render:',e);if(mode==='play'){pause();say('Drawing error. Resume or restart.','خطأ في العرض، تابع أو أعد التشغيل.')}return};if(mode==='play'&&startMark){if(firstFrameMs===null)firstFrameMs=performance.now()-startMark;if(inputMark){inputTimes.push(performance.now()-inputMark);inputMark=0}}}
+ }
+ $('view').addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;JADAudio.stop();clearInput();if(mode==='play')mode='pause';modal(tr('Graphics interrupted','توقف العرض'),tr('Restart using the lightweight compatibility renderer. Your saved progress is kept; the unfinished run must be restarted.','أعد التشغيل بالعرض الخفيف المتوافق. يبقى تقدمك المحفوظ، وتُعاد الجولة غير المكتملة.'),[[tr('Compatibility mode','وضع التوافق'),()=>{let u=new URL(location.href);u.searchParams.set('renderer','canvas');location.href=u.href}]],{close:()=>{}})});
+ window.jadDiagnostics=()=>({mode,stage:level.id,car:p.vehicle,s:p.s,x:p.x,y:p.y,speed:p.speed,elapsed:p.time,resets:p.resets,tokens:[...p.tokens],gates:[...p.gates],stars:p.done?result(level,p).stars:0,audio:JADAudio.status(),storage:JADSave.status(),progress:JADSave.stats(data),...metrics()});
+ JADRenderer.load(level,quality);langApply();updateMenu(true);$('start').disabled=!JADRenderer.available;
+ if(!JADRenderer.available)info(tr('Graphics unavailable','العرض غير متاح'),[tr('Canvas could not start. Open this page in Chrome or Safari.','تعذر فتح Canvas. افتح الصفحة في Chrome أو Safari.')]);
+ requestAnimationFrame(frame);
+ setTimeout(()=>{try{JADRenderer.startAssets()}catch(e){console.warn(e)}},50);
+ JADSave.init().catch(e=>console.warn('Storage:',e));
+ if('serviceWorker' in navigator)setTimeout(()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),2500);
+
+</script>
+</body></html>
