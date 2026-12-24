@@ -143,8 +143,9 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 <p id="storage-warning" class="warning" hidden></p></section>
 <div id="hud" hidden><div class="hudtop"><div><small id="world-label">WADI RUM</small><strong id="objective">Reach the finish</strong></div><div class="hud-actions"><button id="auto-drive" aria-pressed="false" aria-label="Automatic accelerator">AUTO OFF</button><button id="race-sound" aria-label="Sound">♪</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><div class="metrics"><div><b id="speed">0</b><small>KM/H</small></div><div><b id="timer">00:00</b><small data-en="TIME" data-ar="الوقت">TIME</small></div><div><b id="tokens">0/3</b><small id="token-label">ALL GOLD</small></div><div id="extra-metric" hidden><b id="extra-value">0</b><small id="extra-label">CARGO</small></div></div><div class="track"><i id="progress"></i></div><div id="missionbar" aria-label="Challenge goals"><span id="mission-sector">Sector 1/6</span><span id="mission-gold">L ○ · R ○</span><span id="mission-gates" hidden>Gates 0/2</span><span id="mission-hits">CLEAN RUN</span><span id="mission-resets" hidden>Resets 0/3</span></div><div id="hint" role="status" aria-live="polite"></div><div id="drive-help" role="status">Hold DRIVE · touch arrows to steer</div><div class="drivebar"><div class="steer"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><button id="reset" class="reset" aria-label="Restart stage">↺</button><div class="pedal"><button data-key="brake" aria-label="Brake or reverse"><span>▥</span><small data-en="BRAKE" data-ar="فرامل">BRAKE</small></button><button data-key="gas" aria-label="Accelerate"><span>▴</span><small data-en="DRIVE" data-ar="تحرك">DRIVE</small></button></div></div><div class="keys" data-en="W / ↑ drive · A D steer · S brake · R reset · Esc pause" data-ar="W / ↑ قيادة · A D توجيه · S فرامل · R إعادة · Esc إيقاف">W / ↑ drive · A D steer · S brake · R reset · Esc pause</div></div>
 <div id="modal" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" aria-label="Close">×</button><h2 id="mt"></h2><div id="mb"></div><div id="actions"></div></article></div>
-<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.4.0</span></div></footer>
+<footer id="footer"><a href="https://moqleh.github.io/mohammed-al-oqleh-official/" data-en="Designed by Mohammed Al-Oqleh" data-ar="تصميم محمد العقلة">Designed by Mohammed Al-Oqleh</a><div><button id="about" data-en="About & Legal" data-ar="حول اللعبة والخصوصية">About &amp; Legal</button><span>© 2026 · v3.4.1</span></div></footer>
 </main>
+
 
 
 
@@ -369,8 +370,8 @@ const JADRenderer=(()=>{
   let portrait=W/H<.87,menu=mode==='menu',rtl=document.body.dir==='rtl';
   const shift=menu&&!portrait?(rtl?-.19:.19)*W:0,seam=seamByWorld[l.world]||.49;
   // A shared photographic ground plane and camera vanishing point; keep the
-  // tyre contact point at ~74% of the viewport on both phones and desktop.
-  const back=6.8,f=H*.79,vertical=(.743-seam)*back/.79;
+  // tyre contact point lower in the viewport while revealing more road ahead.
+  const back=portrait&&!menu?8.9:menu?6.8:7.7,f=H*.79,contact=menu?.743:portrait?.779:.765,vertical=(contact-seam)*back/.79;
   const desired={x:p.x,y:p.y+vertical,s:p.s-back,hz:H*seam,f,cx:W/2+shift};
   if(!cam||menu||Math.abs(desired.s-cam.s)>6)cam=desired;else{let k=clamp(dt*12,.08,.70);for(let key of ['x','y','hz','f','cx'])cam[key]=mix(cam[key],desired[key],k);cam.s=desired.s}
   return portrait
@@ -421,7 +422,7 @@ const JADRenderer=(()=>{
   const r3=groundPoint(s1,c1+offset-width, q?.type==='gap'?y1:surface(l,s1-.003,c1+offset,p.time));
   if(q?.type==='gap'){poly([r0[0],r0[1],r1[0],r1[1],r2[0],r2[1],r3[0],r3[1]],'#392920');ctx.globalAlpha=1;return}
   const zone=l.slow.find(o=>mid>=o.a&&mid<o.b),wood=q?.type==='bridge'||q?.type==='platform',wet=q?.type==='water';
-  const roadColor=l.theme.road.map((v,i)=>mix(l.theme.land[i],v,.72));
+  const roadColor=l.theme.road.map((v,i)=>mix(l.theme.land[i],v,.85));
   let rc=wood?'#81634d':wet?'#6797a0':tint(roadColor,zone?.type==='grip'?.87:.99+grade*.12+Math.sin(mid*.42)*.016);
   const pxy=[r0[0],r0[1],r1[0],r1[1],r2[0],r2[1],r3[0],r3[1]];
   // Irregular, graded dirt shoulders blend road and ground; no white rails
@@ -500,7 +501,7 @@ const JADRenderer=(()=>{
   return a.sort((x,y)=>y.s-x.s)
  }
  function drawCar(l,p,portrait,mode,paint){
-  let g=point(p.s,p.x,p.y);let width=Math.min(portrait?W*.50:W*(mode==='menu'?.29:.23),H*(mode==='menu'?.41:.30))* (p.vehicle===1?1.06:p.vehicle===2?.97:1),x=g[0],y=g[1];if(mode==='menu'&&portrait)y=H*.47;
+  let g=point(p.s,p.x,p.y);let isMenu=mode==='menu',width=Math.min(portrait?W*(isMenu?.50:.30):W*(isMenu?.29:.205),H*(isMenu?.41:.238))*(p.vehicle===1?1.06:p.vehicle===2?.97:1),x=g[0],y=g[1];if(mode==='menu'&&portrait)y=H*.47;
   // Centered shadow follows the car and remains on the ground if airborne.
   if(!p.air){let sh=ctx.createRadialGradient(x,y-width*.04,0,x,y-width*.04,width*.52);sh.addColorStop(0,'rgba(12,11,9,.50)');sh.addColorStop(1,'rgba(12,11,9,0)');ell(x,y-width*.03,width*.52,width*.17,sh)}
   let im=valid(cars)&&carFrames?cars:fallbackCars[p.vehicle];let src=im===cars?carFrames&&carFrames[p.vehicle]:null;
@@ -536,7 +537,7 @@ const JADRenderer=(()=>{
   let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
   lastMs=performance.now()-started;frameCount++;if(mode==='play'){slowFrames=lastMs>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=12&&adaptive>.66){adaptive=Math.max(.66,adaptive*.84);slowFrames=0}}
  }
- return {available:!!ctx,renderer:'Canvas perspective 3.4.0',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
+ return {available:!!ctx,renderer:'Canvas perspective 3.4.1',load,render,resetCamera,startAssets,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive})}
 })();
 
 </script>
@@ -634,7 +635,7 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  $('settings').onclick=settingsMenu;
  async function toggleLang(){let next=lang==='en'?'ar':'en';lang=next;langApply();await JADSave.prefs({lang:next});updateMenu(false)}
  $('lang').onclick=toggleLang;
- function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.4.0',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
+ function metrics(){const a=runTrace.filter(x=>x>0),sort=[...a].sort((x,y)=>x-y),percent=(v,p)=>v.length?v[Math.min(v.length-1,Math.ceil(v.length*p)-1)]:null;return {build:'campaign-3.4.1',stage:level.id,renderer:JADRenderer.renderer,averageFps:a.length?1000/(a.reduce((x,y)=>x+y,0)/a.length):null,p95FrameMs:percent(sort,.95),firstFrameSubmissionMs:firstFrameMs,inputToSubmissionP95:percent([...inputTimes].sort((x,y)=>x-y),.95),render:JADRenderer.metrics(),storage:JADSave.status(),reports:runReports,rawFrameMs:a.slice(-18000),inputToSubmissionMs:inputTimes.slice(-1000),device:{userAgent:navigator.userAgent,width:innerWidth,height:innerHeight,devicePixelRatio}}}
  function diagnosticsMenu(){let d=metrics();modal(tr('Device diagnostics','تشخيص الجهاز'),box=>{add(box,'p','',d.renderer+' · '+tr('Current browser measurements; not physical-device certification.','قياسات المتصفح الحالي؛ لا تعتبر اعتماداً لجهاز فعلي.'));for(let [name,value] of [[tr('Average FPS','متوسط FPS'),d.averageFps?.toFixed(1)||'—'],['p95 frame ms',d.p95FrameMs?.toFixed(1)||'—'],[tr('First frame submission','إرسال أول إطار'),d.firstFrameSubmissionMs?.toFixed(1)||'—'],[tr('Input to submitted frame','الإدخال حتى إرسال الإطار'),d.inputToSubmissionP95?.toFixed(1)||'—'],[tr('Draw calls / triangles','الرسم / المثلثات'),d.render.draws+' / '+d.render.triangles]]){let row=add(box,'div','settings-row');add(row,'span','',name);add(row,'b','',String(value))}add(box,'p','result-rule',tr('Raw intervals measure animation callbacks, not display latency. Download after running a course.','الفترات الخام تقيس استدعاءات الرسم وليس تأخير الشاشة. نزّل التقرير بعد القيادة.'));},[[tr('Download JSON','تنزيل JSON'),()=>{const blob=new Blob([JSON.stringify(metrics(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jordan-Drive-Campaign-QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}],[tr('Back','رجوع'),settingsMenu,true]],{close:settingsMenu})}
  function updateAuto(){const b=$('auto-drive');b.textContent=autoDrive?tr('AUTO ON','تلقائي ✓'):tr('AUTO OFF','يدوي');b.setAttribute('aria-pressed',String(autoDrive));b.setAttribute('aria-label',tr('Automatic accelerator','التسارع التلقائي'));$('hud').classList.toggle('auto-running',autoDrive);$('drive-help').textContent=autoDrive?tr('Touch either side to steer · Brake to slow','المس يمين أو يسار الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه');}
  $('auto-drive').onclick=()=>{autoOverride=true;autoDrive=!autoDrive;updateAuto();markInput()};
