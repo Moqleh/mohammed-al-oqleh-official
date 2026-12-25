@@ -137,3 +137,22 @@ body[data-page-kind] #projectTiles>.project-category-title{grid-column:1/-1;colo
 body[data-page-kind] #projectTiles>.project-category-title[data-project-group="apps"]{margin:0;padding:0;border:0}
 #projectTiles>.project-category-title[hidden]{display:none!important}
 @media(max-width:600px){body[data-page-kind] #projectTiles>.project-category-title{margin-block-start:12px;padding-block-start:14px}}
+
+
+/* Final portfolio polish: readable bilingual cards and a clear image-only zoom affordance. */
+body[data-page-kind] .tile-copy{min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:start}
+body[data-page-kind] .tile-copy .tile-note{font-size:.8125rem;line-height:1.5;color:#ced2db;margin-top:6px;border-inline-start:2px solid #b88e42;padding-inline-start:8px}
+body[data-page-kind] .tile-copy .tile-visit{margin-top:auto}
+.image-zoom-icon{width:30px;height:30px;border-radius:7px;border:1px solid #a78952;background:#0a0b0ed9}
+.image-zoom-icon::before{content:"";width:14px;height:14px;background:
+  linear-gradient(currentColor,currentColor) left top/6px 1.5px no-repeat,
+  linear-gradient(currentColor,currentColor) left top/1.5px 6px no-repeat,
+  linear-gradient(currentColor,currentColor) right top/6px 1.5px no-repeat,
+  linear-gradient(currentColor,currentColor) right top/1.5px 6px no-repeat,
+  linear-gradient(currentColor,currentColor) left bottom/6px 1.5px no-repeat,
+  linear-gradient(currentColor,currentColor) left bottom/1.5px 6px no-repeat,
+  linear-gradient(currentColor,currentColor) right bottom/6px 1.5px no-repeat,
+  linear-gradient(currentColor,currentColor) right bottom/1.5px 6px no-repeat}
+.image-preview-trigger:hover .image-zoom-icon,.image-preview-trigger:focus-visible .image-zoom-icon{background:#252017;color:#ffe0a4}
+body.home-redesign[data-page-kind] .minimal-hero .hero-copy{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){body[data-page-kind] .tile-copy .tile-note{font-size:.8125rem;line-height:1.5}.image-zoom-icon{width:28px;height:28px;inset-inline-end:8px;bottom:8px}}
