@@ -569,8 +569,8 @@ const JADRenderer=(()=>{
   const shift=menu&&!portrait?(rtl?-.19:.19)*W:0,seam=seamByWorld[l.world]||.49;
   // A shared photographic ground plane and camera vanishing point; keep the
   // tyre contact point lower in the viewport while revealing more road ahead.
-  const back=portrait&&!menu?8.9:menu?6.8:7.7,f=H*.79,contact=menu?.743:portrait?.779:.765,vertical=(contact-seam)*back/.79;
-  const shake=menu?0:(p.shake||0)*Math.sin(p.time*47)*.085;const desired={x:p.x,y:p.y+vertical+shake,s:p.s-back,hz:H*seam,f,cx:W/2+shift};
+  const pace=menu?0:clamp(p.speed/24,0,1),back=portrait&&!menu?8.9:menu?6.8:7.7,f=H*(.79-.042*pace),contact=menu?.743:portrait?.779:.765,vertical=(contact-seam)*back*H/f;
+  const shake=menu?0:(p.shake||0)*Math.sin(p.time*47)*.085;const desired={x:p.x,y:p.y+vertical+shake,s:p.s-back,hz:H*seam,f,cx:W/2+shift-pace*clamp((l.C(p.s+15)-l.C(p.s))*H*.012,-W*.042,W*.042)};
   if(!cam||menu||Math.abs(desired.s-cam.s)>6)cam=desired;else{let k=clamp(dt*12,.08,.70);for(let key of ['x','y','hz','f','cx'])cam[key]=mix(cam[key],desired[key],k);cam.s=desired.s}
   return portrait
  }
@@ -628,6 +628,17 @@ const JADRenderer=(()=>{
   if(!wood&&!wet){let b0=.33+.08*Math.sin(s0*.6),b1=.33+.08*Math.sin(s1*.6),e0=groundPoint(s0,c0-width-b0,y0),e1=groundPoint(s0,c0+width+b0,y0),e2=groundPoint(s1,c1+width+b1,y1),e3=groundPoint(s1,c1-width-b1,y1);ctx.globalAlpha=roadAlpha*.53;poly([e0[0],e0[1],e1[0],e1[1],e2[0],e2[1],e3[0],e3[1]],tint(roadColor,.94));ctx.globalAlpha=roadAlpha}
   poly(pxy,rc);
   if(tex[tile]&&!wood&&!wet&&!reducedDetail()&&z<50){projectTexture(tex[tile],g0,g1,s0,s1);ctx.globalAlpha=.47*roadAlpha*smooth((50-z)/30);poly(pxy,tex[tile]);ctx.globalAlpha=roadAlpha}
+  if(!wood&&!wet&&!q&&z<38&&!reducedDetail()){
+    const band=(a,b,col)=>poly([r0[0]+a*r0[2],r0[1],r0[0]+b*r0[2],r0[1],r3[0]+b*r3[2],r3[1],r3[0]+a*r3[2],r3[1]],col);
+    ctx.globalAlpha=roadAlpha*smooth((38-z)/18);
+    for(const side of [-1,1]){
+      let d=width+side*(.86+.045*Math.sin(mid*.32));
+      band(d-.29,d+.29,'rgba(62,39,21,.075)');
+      band(d+.11,d+.19,'rgba(255,231,180,.14)');
+    }
+    band(0,.18,'rgba(53,32,18,.13)');band(2*width-.2,2*width,'rgba(53,32,18,.13)');
+    ctx.globalAlpha=roadAlpha
+  }
   const w=Math.max(.7,Math.min(3.3,r0[2]*.035));
   if(wood||wet){line(r0[0],r0[1],r3[0],r3[1],w,wood?'#b09c79':'rgba(211,227,219,.5)');line(r1[0],r1[1],r2[0],r2[1],w,wood?'#b09c79':'rgba(211,227,219,.5)')}
   if(wood){line(r0[0],r0[1],r1[0],r1[1],Math.max(1,r0[2]*.045),'#422c20');for(let k of [-1,1]){let a=groundPoint(s0,c0+offset+k*width,y0+.48),b=groundPoint(s1,c1+offset+k*width,y1+.48),g=groundPoint(s0,c0+offset+k*width,y0);line(g[0],g[1],a[0],a[1],w*1.6,'#463225');line(a[0],a[1],b[0],b[1],w*1.6,'#57412f')}}
@@ -758,8 +769,65 @@ const JADRenderer=(()=>{
   const g=point(s,x,p.y),speed=clamp(Math.abs(p.speed)/28,0,1),dust=k==='water'?.26:k==='sand'||k==='loose'?.82:k==='rock'?.26:.50,color=k==='water'?'183,218,225':l.world===3?'226,216,184':l.world===2?'128,113,77':'214,161,111';
   for(let i=0;i<(reducedDetail()?4:8);i++){const side=i%2?1:-1,age=((p.time*2.6+i*.13)%1),w=H*(.011+.025*age),dx=side*(W*.105+age*W*.045)+Math.sin(i*3+p.time*4)*w*.45,dy=age*H*.095;ell(g[0]+dx,g[1]+dy,w,w*.36,'rgba('+color+','+(dust*speed*.28*(1-age))+')')}
  }
+ // Local, reusable silhouettes with sunlit faces and broken edges.
+ const relief=new Map();
+ function verge(l,n,pine){
+  const key=l.world*20+(pine?10:0)+n;
+  if(relief.has(key))return relief.get(key);
+  const img=document.createElement('canvas');img.width=192;img.height=192;
+  const c=img.getContext('2d'),rand=JAD.rngSeed(800+key);
+  if(pine){
+   c.fillStyle='#4c3929';c.fillRect(92,110,8,80);
+   for(let i=0;i<550;i++){
+    const y=12+rand()*157,x=(rand()-.5)*y*.72;
+    c.fillStyle=x>rand()*28-19?['#536938','#77854a','#435932'][i%3]:['#253e32','#314632','#1e332a'][i%3];
+    c.beginPath();c.moveTo(96+x,y-8);c.lineTo(96+x*1.21+6,y+9);c.lineTo(90+x,y+4);c.fill()
+   }
+  }else{
+   for(let i=0;i<8;i++){
+    const x=i?20+rand()*154:96,w=i?8+rand()*27:66,h=i?10+rand()*52:65+rand()*92;
+    const grad=c.createLinearGradient(x-w,180,x+w,180-h);
+    for(let j=0;j<4;j++)grad.addColorStop(j/3,tint(l.theme.rock,[.48,.69,.96,1.32][j]));
+    c.fillStyle=grad;c.beginPath();c.moveTo(x-w,184);c.lineTo(x-w*.77,180-h*.69);c.lineTo(x-w*.27,180-h);c.lineTo(x+w*.62,180-h*.91);c.lineTo(x+w,184);c.fill();
+    c.save();c.clip();
+    for(let j=0;j<90;j++){
+      c.fillStyle=j%2?'#31171026':'#fff0c127';c.fillRect(x-w+rand()*w*2,180-h*rand(),rand()*w*.61,1+rand()*3)
+    }c.restore()
+   }
+  }
+  relief.set(key,img);return img
+ }
+ function atmosphere(l,p){
+  const night=l.weather==='night',rain=l.weather==='rain',h=cam.hz;
+  const mist=ctx.createLinearGradient(0,h-H*.23,0,h+H*.17);
+  const color=night?'41,65,94':rain?'170,193,205':l.weather==='dust'?'230,180,127':'251,224,190';
+  mist.addColorStop(0,'rgba('+color+',0)');mist.addColorStop(.56,'rgba('+color+','+(rain?.32:.21)+')');mist.addColorStop(1,'rgba('+color+',0)');
+  rect(0,h-H*.23,W,H*.4,mist);
+  if(night||rain||reducedDetail())return;
+  const x=W*.82-(l.C(p.s+20)-p.x)*H*.006,y=H*.16;
+  const glow=ctx.createRadialGradient(x,y,0,x,y,H*.47);
+  glow.addColorStop(0,'#ffefc566');glow.addColorStop(.27,'#ffe2a736');glow.addColorStop(1,'#ffe5bf00');
+  rect(x-H*.47,0,H*.94,H*.64,glow)
+ }
  function roadObjects(l,p){
   const a=[],add=(s,fn,range=44)=>{if(s>cam.s+1.0&&s<p.s+range)a.push({s,fn})};
+  const lite=reducedDetail();
+  for(let i=Math.max(1,Math.floor((cam.s+2)/6));i*6<p.s+65;i++){
+   for(const sign of [-1,1]){
+    const s=i*6+(sign===1?2:0)+Math.sin(i*14)*1.2;
+    if((lite&&i%2)||s>l.end||l.structures.some(o=>s>o.a-2&&s<o.b+2))continue;
+    add(s,()=>{
+     const n=(i*7+sign+6)%6,pine=l.world===2&&n!==0;
+     const x=l.C(s)+sign*(l.road+2.1+n*.79),g=anchored(s,x,l.base(s));if(!g)return;
+     const w=g[2]*(pine?2.6:1.1+n*.32),h=pine?w*1.94:w*(l.world<2?.86:.43);
+     if(g[0]<-w||g[0]>W+w)return;
+     ctx.save();ctx.globalAlpha=smooth((65-s+p.s)/34)*smooth((g[1]-cam.hz-H*.019)/(H*.034));
+     ell(g[0]-w*.27,g[1],w*.69,w*.092,'rgba(35,22,14,.23)');
+     ell(g[0],g[1],w*.42,w*.043,'rgba(30,19,10,.32)');
+     ctx.drawImage(verge(l,n,pine),g[0]-w*.5,g[1]-h*(pine?.985:.95),w,h);draws++;ctx.restore()
+    },65)
+   }
+  }
   // Do not draw decorative rocks in the skyline. All props sit on the actual surface.
   for(let s=Math.floor((p.s-2)/5)*5;s<p.s+40;s+=5){if(s<4||s>l.end+4||l.structures.some(q=>s>q.a-1&&s<q.b+1))continue;for(let k of [-1,1]){const x=l.C(s)+k*(l.road+.36);add(s,()=>{let y=surface(l,s,x,p.time),g=anchored(s,x,y);if(!g)return;let h=point(s,x,y+.45),w=Math.max(.5,g[2]*.075);h[1]+=g[1]-point(s,x,y)[1];line(g[0],g[1],h[0],h[1],w*1.5,'#292c29');line(h[0]-w*.3,h[1],h[0]+w*.3,h[1],w*1.5,'#f1ca73')})}}
   // Landmark-specific roadside detail, always below the horizon and beyond the driveable edge.
@@ -884,6 +952,16 @@ const JADRenderer=(()=>{
  function drawCar(l,p,portrait,mode,paint){
   let g=point(p.s,p.x,p.y);let isMenu=mode==='menu',width=Math.min(portrait?W*(isMenu?.50:.30):W*(isMenu?.29:.205),H*(isMenu?.41:.238))*(p.vehicle===1?1.06:p.vehicle===2?.97:1),x=g[0],y=g[1];if(mode==='menu'&&portrait)y=H*.47;
   // Centered shadow follows the car and remains on the ground if airborne.
+  if(!isMenu){
+    const floor=surface(l,p.s,p.x,p.time);
+    if(Number.isFinite(floor)){
+      const contact=groundPoint(p.s,p.x,floor),lift=clamp(p.y-floor,0,3);
+      ctx.save();ctx.globalAlpha=1-lift*.23;
+      ell(x-width*.14,contact[1]-width*.045,width*.55,width*.104,'rgba(30,18,11,.24)');
+      for(const k of [-1,1])ell(x+k*width*.36,contact[1]-width*.012,width*.117,width*.035,'rgba(16,11,8,.52)');
+      ctx.restore()
+    }
+  }
   if(!p.air){let sh=ctx.createRadialGradient(x,y-width*.04,0,x,y-width*.04,width*.52);sh.addColorStop(0,'rgba(12,11,9,.50)');sh.addColorStop(1,'rgba(12,11,9,0)');ell(x,y-width*.03,width*.52,width*.17,sh)}
   const source=carSource(p.vehicle),im=source?.im,src=source?.src;
   const steer=clamp(p.angle*.9,-.08,.08);ctx.save();ctx.translate(x,y);ctx.rotate(steer);
@@ -917,7 +995,7 @@ const JADRenderer=(()=>{
   // Painter order: a nearer terrain strip hides props behind a crest. This eliminates the disconnected sky props.
   const props=roadObjects(l,p);let j=0;
   for(let i=cuts.length-2;i>=0;i--){strip(l,p,cuts[i],cuts[i+1]);while(j<props.length&&props[j].s>=cuts[i])props[j++].fn()}
-  trackFX(l,p,mode);
+  atmosphere(l,p);trackFX(l,p,mode);
   if(mode!=='crash'||(p.blastAge||0)<.32)drawCar(l,p,portrait,mode,paint);if(mode==='crash')drawBlast(l,p);
   if(l.weather==='night'){rect(0,0,W,H,'rgba(15,32,56,.43)');if(mode==='play'){const g=point(p.s,p.x,p.y),lamp=ctx.createRadialGradient(g[0],g[1]-H*.24,0,g[0],g[1]-H*.24,H*.36);lamp.addColorStop(0,'rgba(255,234,174,.13)');lamp.addColorStop(1,'rgba(255,234,174,0)');rect(0,0,W,H,lamp)}}
   else if(l.weather==='dust')rect(0,0,W,H,'rgba(191,142,83,.14)');
@@ -925,7 +1003,7 @@ const JADRenderer=(()=>{
   let vign=ctx.createRadialGradient(W*.5,H*.44,Math.min(W,H)*.30,W*.5,H*.5,Math.max(W,H)*.65);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(9,13,17,.21)');rect(0,0,W,H,vign);
   lastMs=performance.now()-started;frameCount++;if(mode==='play'&&quality==='auto'){const slow=lastMs>24||dt>.052;slowFrames=slow?slowFrames+1:Math.max(0,slowFrames-2);fastFrames=!slow&&lastMs<12&&dt<.025?fastFrames+1:0;if(slowFrames>=9&&adaptive>.66){adaptive=Math.max(.66,adaptive*.83);slowFrames=fastFrames=0}else if(fastFrames>=300&&adaptive<1){adaptive=Math.min(1,adaptive+.08);fastFrames=0}}
  }
- return {available:!!ctx,renderer:'Canvas perspective 3.5.7',load,render,resetCamera,startAssets,paintPreview,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive,detail:reducedDetail()?'reduced':'full'})}
+ return {available:!!ctx,renderer:'Canvas perspective 3.5.8',load,render,resetCamera,startAssets,paintPreview,metrics:()=>({draws,triangles,renderMs:lastMs,assetCount,loadErrors,resolution:W+'x'+H,scale:adaptive,detail:reducedDetail()?'reduced':'full'})}
 })();
 
 </script>
