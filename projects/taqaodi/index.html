@@ -291,9 +291,28 @@ function render(){
  if(a.reason)s+='<p>'+(en?errors[a.reason]||'Please consult SSC.':a.reason)+'</p>';
  if(a.status==='wages')s+='<p>'+t('استخدم أجوراً موجبة حتى 3 منازل عشرية. العدد المطلوب |Use positive wages with up to three decimal places. Required count ')+a.required+'</p>';
  if(a.age!=null)s+=row('أشهر إضافية متوقعة|Projected additional months','+'+p.added)+row('الإجمالي المتوقع عند التقاعد|Projected total months',p.total)+row('العمر • تاريخ التقاعد المتوقع|Age • expected retirement date',a.age+' · '+p.asOf);
- if(a.routes?.length>1)s+='<p>'+t('يكفي تحقق مسار واحد للعمر والمدة. المسارات التالية بدائل.|Only one age and contribution route needs to be met.')+'</p>';
- for(const r of a.routes||[])s+='<div class=rule><b style="color:'+(r.ok?'#95efc6':'#ffdb9b')+'">'+t(r.ok?'✓ اكتمل العمر والعدد|✓ Age and counts met':'○ شرط غير مكتمل|○ Requirement outstanding')+'</b><small>'+t('السن |Age ')+r.years+' · '+t('فعلي |Actual ')+p.actual+'/'+r.n+(r.minTotal?' · '+t('إجمالي |Total ')+p.total+'/'+r.minTotal:'')+(r.missingHazard!=null?' · '+t('خطر |Hazardous ')+p.hazardMonths+'/60':'')+'<br>'+t('القانون |Law ')+'<bdi>'+r.source.law+'</bdi>'+(r.source.regulation?' · '+t('النظام |Regulation ')+'<bdi>'+r.source.regulation+'</bdi>':'')+'</small></div>';
- if(a.projection)s+='<p>'+t('توقع مشروط بثبات القواعد.|Projection assumes unchanged rules.')+'</p>';
+ const paths=[...(a.routes||[])].sort((x,y)=>Number(y.ok)-Number(x.ok));
+ if(paths.length>1)s+='<p>'+t('يكفي أن تستوفي شروط أحد الخيارات التالية. كل خيار له عمر وعدد اشتراكات محدّدان.|You only need to meet one of the following combinations of age and contributions.')+'</p>';
+ function cite(id){
+ const [article,part,item]=id.split('/');
+ if(en)return 'Article '+article+'('+part+')'+(item?'('+item+')':'');
+ const letter={a:'أ',b:'ب',c:'ج'}[part];
+ return letter?'المادة '+article+'، الفقرة ('+letter+')'+(item?'، البند '+item:''):'<bdi>'+id+'</bdi>'
+ }
+ for(const r of paths){
+ const ageOK=a.age>=r.years;
+ const title=en?'Retirement from age '+r.years:'التقاعد من عمر '+r.years+' سنة';
+ s+='<div class="rule"><b>'+title+'</b><div style="margin:6px 0;color:'+(r.ok?'#95efc6':'#ffdb9b')+'">'+t(r.ok?'✓ تستوفي شروط العمر والاشتراكات في الموعد المتوقع|✓ Age and contributions met at the projected date':'هذا الخيار غير مكتمل في الموعد المتوقع|Requirements not met at the projected date')+'</div>';
+ s+='<div>'+(en?'Projected age '+a.age+' years. Minimum age '+r.years+'.':'عمرك المتوقع '+a.age+' سنة، والمطلوب '+r.years+' سنة.')+(!ageOK?t(' لم تبلغ العمر المطلوب بعد.| You are below the required age.'):'')+'</div>';
+ function counts(name,n,need){
+ return '<div>'+t(name)+(en?' — expected '+n+', required '+need+'.':' المتوقعة '+n+'، والمطلوب '+need+'.')+(n<need?(en?' Short by '+(need-n)+' months.':' ينقصك '+(need-n)+' من الأشهر.'):t(' ✓ العدد كافٍ| ✓ Count met'))+'</div>'
+ }
+ s+=counts('الاشتراكات الفعلية|Actual contributions',p.actual,r.n);
+ if(r.minTotal)s+=counts('جميع الاشتراكات|Total contributions',p.total,r.minTotal);
+ if(r.missingHazard!=null)s+=counts('اشتراكات المهنة الخطرة|Hazardous contributions',p.hazardMonths,60);
+ s+='<details style="background:transparent;color:inherit;padding:6px 0;border:0;font-size:.88rem"><summary>'+t('المرجع القانوني|Legal references')+'</summary>'+t('قانون الضمان الاجتماعي، |Social Security Law, ')+cite(r.source.law)+(r.source.regulation?'<br>'+t('نظام المنافع التأمينية، |Insurance Benefits Regulation, ')+cite(r.source.regulation):'')+'</details></div>'
+ }
+ if(a.projection)s+='<p>'+t('قد يتغيّر الموعد والمبلغ إذا تغيّرت شروط التقاعد.|Projection assumes unchanged rules.')+'</p>';
  $('out').innerHTML=s+'<small>'+t('تقدير مستقل • مشروع 2026 مستبعد • مراجعة 28 ديسمبر 2026|Independent estimate • 2026 draft excluded • Reviewed 28 Dec 2026')+'</small>';
 }
 function translate(){
