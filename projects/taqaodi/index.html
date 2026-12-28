@@ -121,7 +121,7 @@ const fields=[
 ['actual','الاشتراكات الفعلية (بالأشهر)|Actual contributions (months)','numeric'],
 ['total','إجمالي الاشتراكات (بالأشهر)|Total contributions (months)','numeric'],
 ['unknown','ما بعرف عدد الأشهر قبل آذار 2014|I don’t know my pre-March 2014 count','check',1],
-['prior','أشهر الاشتراك حتى نهاية شباط 2014|Months through February 2014','numeric',1],
+['prior','أشهر الاشتراك حتى نهاية شباط 2014 (إذا طُلبت)|Months through February 2014 (if requested)','numeric',1],
 ['dependents','المعالون المستحقون|Eligible dependants',[0,1,2,3].map(n=>[n,String(n)])],
 ['ended','هل ستنتهي خدمتك قبل شهر طلب التقاعد؟|Will service have ended before the application month?',[['no','لا أو لست متأكداً|No or unsure'],['yes','نعم|Yes']],1],
 ['hm','أشهر المهنة الخطرة خلال آخر عشر سنوات قبل الطلب|Hazardous months in the ten years before application','numeric',1],
@@ -166,7 +166,7 @@ function bounds(){
 }
 function priorValue(){
  if(v('first')>='2014-03-01')return 0;
- if(!$('unknown').checked)return number('prior');
+ if(!$('unknown').checked&&v('prior').trim())return number('prior');
  const {max,min,limit}=bounds();
  return min<=max&&(max<limit||min>=limit)?min:NaN
 }
@@ -174,6 +174,7 @@ let customTotal=false;
 $('actual').oninput=()=>{if(!customTotal)$('total').value=v('actual')};
 $('total').oninput=()=>{customTotal=v('total')!==v('actual')&&v('total')!==''};
 $('lended').insertAdjacentHTML('beforebegin','<div id="blockDate" class="full"><label><input type="checkbox" id="manual">'+tr('اختيار التاريخ يدوياً للمقارنة|Choose a date manually to compare')+'</label><span id="when" role="status"></span></div>');
+$('asOf').insertAdjacentHTML('afterend','<span id="autoDate" role="status" style="display:block;font-size:1.45rem;font-weight:bold;color:var(--gold)"></span>');
 $('blockDate').prepend($('lasOf'));
 $('lverified').after($('blockDate'));
 $('blockDate').after($('lended'));
@@ -210,6 +211,9 @@ function automatic(){
  if(manual)return;
  $('asOf').value='';
  function explain(x){$('when').textContent=t(x)}
+ if(!target)return explain('أدخل تاريخ الميلاد.|Enter your birth date.');
+ if(!v('first'))return explain('أدخل تاريخ أول شمول بالضمان.|Enter your first coverage date.');
+ if(!v('actual'))return explain('أدخل عدد الاشتراكات الفعلية بالأشهر.|Enter your actual contribution months.');
  if(!target||!v('first')||!c||!v('actual')||!v('total')||!Number.isFinite(priorValue()))return explain('أكمل تواريخك وأرصدة الاشتراك ليظهر الموعد.|Enter dates and contribution balances to see your date.');
  const idx=monthIndex(c),actual=number('actual'),total=number('total'),prior=priorValue();
  if(c>amman||c<v('first').slice(0,7)||c<'2014-02'||actual>idx-monthIndex(v('first'))+1||prior>actual||actual-prior>idx-monthIndex('2014-02')||total<actual||!Number.isSafeInteger(total)||!Number.isSafeInteger(actual))return explain('تحقق من تاريخ الكشف وأرصدة الاشتراك.|Check the statement month and balances.');
@@ -246,12 +250,17 @@ function sync(){
  if(isOld&&v('category')==='hazardous')$('category').value='ordinary';
  $('category').options[1].disabled=isOld;
  automatic();
+ const autoDate=$('autoDate'),manual=$('manual').checked;
+ $('asOf').style.display=manual?'block':'none';
+ autoDate.style.display=manual?'none':'block';
+ autoDate.textContent=manual?'':v('asOf')?new Intl.DateTimeFormat(en?'en-GB':'ar-JO-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(v('asOf'))):t('بانتظار البيانات|Awaiting details');
+ if(!manual&&!v('asOf')&&v('birth')&&v('first')&&v('actual')&&v('total')&&v('cutoff')&&!Number.isFinite(priorValue()))$('when').textContent=t('نحتاج عدد أشهر الاشتراك حتى نهاية شباط 2014 لتحديد الموعد. أدخله في الخانة أعلاه.|Enter your contribution count through February 2014 above to determine the date.');
  $('forecast').textContent=v('asOf')&&v('cutoff')&&v('asOf').slice(0,7)>=v('cutoff')?t('الاشتراكات الإضافية المتوقعة • |Projected additional months • ')+extra():'';
 
  const haz=v('category')==='hazardous',list=v('mode')==='series',old=isOld;
  const hide=(id,h)=>{$('l'+id).hidden=$(id).disabled=!!h};
  const past=v('first')&&v('first')<'2014-03-01';
- hide('unknown',!past);hide('prior',!past||$('unknown').checked);
+ hide('unknown',!past);hide('prior',!past||$('unknown').checked);$('prior').required=!Number.isFinite(priorValue());
  $('maximum').textContent=past?t('إذا لم تنقطع عن الاشتراك، فالعدد |If continuously covered, the count is ')+(monthIndex('2014-03')-monthIndex(v('first')))+t(' شهراً.| months.'):'';
  hide('ended',old);hide('hm',!haz);hide('verified',!haz);hide('salary',list);hide('history',!list);
  $('count').textContent=t('المطلوب من الكشف |Required entries ')+(old?48:60);
@@ -327,7 +336,7 @@ $('f').onsubmit=e=>{
  }
  const c=v('cutoff'),idx=monthIndex(c),prior=priorValue();
  for(const id of ['actual','total','prior','hm']){
-  if(!$(id).disabled&&!Number.isSafeInteger(number(id)))return problem(t('أدخل عدد أشهر صحيحاً في خانة |Enter whole months for ')+$('l'+id).querySelector('span').textContent,$(id))
+  if(!$(id).disabled&&!Number.isSafeInteger(id==='prior'?prior:number(id)))return problem(t('أدخل عدد أشهر صحيحاً في خانة |Enter whole months for ')+$('l'+id).querySelector('span').textContent,$(id))
  }
  if(v('birth')>today||v('first')>today||v('first')<birthday(16))return problem(t('راجع تاريخ الميلاد وأول اشتراك. لا يمكن أن يكون أول اشتراك قبل عمر 16 أو في المستقبل.|Check birth and first coverage dates. Coverage must start at age 16 or later and not in the future.'),$('first'));
  if(!/^\d{4}-(0[1-9]|1[012])$/.test(c)||c>amman||c<v('first').slice(0,7)||(v('asOf')&&c>v('asOf').slice(0,7))||c<'2014-02')return problem(t('اختر شهر كشف من شباط 2014 فصاعداً بين أول شمول والتقاعد، ولا يتجاوز الشهر الحالي.|Choose a statement month from February 2014 onwards, between first coverage and retirement, no later than this month.'),$('cutoff'));
@@ -341,7 +350,7 @@ $('f').onsubmit=e=>{
  }catch(err){show=false;problem(t('تعذّر إكمال التقدير. راجع البيانات وجرّب مجدداً. لم تُمسح مدخلاتك.|Unable to calculate. Check your entries and retry. Your inputs are still here.'));console.error(err)}
 };
 $('clear').onclick=()=>{resetError();$('f').reset();customTotal=false;example=false;$('validation').textContent='';show=false;sync();render()};
-$('demo').onclick=()=>{$('clear').click();Object.entries({birth:'1976-12-28',first:'2004-12-01',cutoff:'2026-11',asOf:'2026-12-28',actual:252,total:252,prior:111,ended:'yes',salary:1000}).forEach(([i,x])=>$(i).value=x);$('manual').checked=true;example=true;sync();$('f').requestSubmit()};
+$('demo').onclick=()=>{$('clear').click();Object.entries({birth:'1976-12-28',first:'2004-12-01',cutoff:'2026-11',asOf:'2026-12-28',actual:252,total:252,prior:111,ended:'yes',salary:1000}).forEach(([i,x])=>$(i).value=x);$('manual').checked=false;example=true;sync();$('f').requestSubmit()};
 $('print').onclick=()=>window.print();translate();
 
 </script></html>
