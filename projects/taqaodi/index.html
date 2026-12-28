@@ -5,11 +5,11 @@ main{width:min(1110px,93%);margin:auto}header,.line,footer,nav{display:flex;just
 @media(max-width:780px){.layout{grid-template-columns:100%}form,article{padding:16px}article{padding-bottom:133px;min-height:380px}.intro{padding:20px 0}#fields{gap:12px 9px}label{font-size:13px}button,input,select{padding:7px}nav{gap:6px}.brand{font-size:20px}.seal{width:32px;height:32px}header{padding:10px 0}footer{justify-content:center;text-align:center}}
 @media(max-width:410px){#fields{grid-template-columns:100%}.line{flex-wrap:wrap}}
 @media print{body,body.dark{--bg:white;--ink:black;--muted:#333}nav,.intro,form,details,button,article svg,footer>span{display:none}.layout{display:block}article{background:white;color:black;padding:10px}article *{color:black!important;background:white!important}article button{display:none!important}article .line{border-color:#ccc}}
-.warning{padding:10px;border:1px solid #ffffff55;border-radius:10px;margin-bottom:14px}#monthly{margin-top:18px}#monthly button{margin:8px 0}.notice{display:flex;align-items:center;gap:20px;justify-content:space-between;background:var(--paper);border-inline-start:5px solid #bd9150;margin:20px 0 10px;border-radius:15px;padding:19px 23px}.notice p{margin-top:6px}.noteLink{font-size:14px;font-weight:bold;text-underline-offset:4px;flex-shrink:0}#validation:not(:empty){color:var(--gold);font-weight:bold;margin-bottom:12px}#fields label{align-self:end}article a{color:#ffe3ac}html[lang=en] h1{letter-spacing:-1.2px}button{transition:box-shadow .2s}.go:hover{box-shadow:0 4px 14px #14554438}summary{padding:3px 0}@media(max-width:700px){.notice{display:block}.notice a{display:block;margin-top:10px}}@media print{.notice,.noteLink{display:none!important}} </style>
+.warning{padding:10px;border:1px solid #ffffff55;border-radius:10px;margin-bottom:14px}#monthly{margin-top:18px}#monthly button{margin:8px 0}.notice{display:flex;align-items:center;gap:20px;justify-content:space-between;background:var(--paper);border-inline-start:5px solid #bd9150;margin:20px 0 10px;border-radius:15px;padding:19px 23px}.notice p{margin-top:6px}.noteLink{font-size:14px;font-weight:bold;text-underline-offset:4px;flex-shrink:0}#validation:not(:empty){color:var(--gold);font-weight:bold;margin-bottom:12px}#fields label{align-self:end}article a{color:#ffe3ac}html[lang=en] h1{letter-spacing:-1.2px}button{transition:box-shadow .2s}.go:hover{box-shadow:0 4px 14px #14554438}summary{padding:3px 0}@media(max-width:700px){.notice{display:block}.notice a{display:block;margin-top:10px}}@media print{.notice,.noteLink{display:none!important}} #fields label{align-self:start}.hint{display:block;font-size:12.5px;font-weight:400;line-height:1.55;margin-top:4px}#maximum{color:var(--gold);font-weight:bold}</style>
 <main><header><div class=brand><svg class=seal viewBox="0 0 30 30" fill="none" stroke="#f7d08a" stroke-width="2"><path d="M4 22h22M7 18a8 8 0 0 1 16 0M15 3v4M3 9l3 3M27 9l-3 3M9 26h12"/></svg><span data-t="تقاعدي|Taqaodi"></span></div><nav><button id=theme></button><button id=lang>EN</button></nav></header>
 <div class=intro><span data-t="الضمان الاجتماعي • الأردن فقط　／　تجريبي|Social Security • Jordan only　／　Beta"></span><h1 data-t="كم رح يكون راتبك التقاعدي؟|Estimate your monthly pension"></h1><p data-t="لمشتركي الضمان الاجتماعي الأردني داخل المملكة وخارجها. بدون تسجيل أو رفع ملفات.|For members of Jordan’s Social Security system, in Jordan and abroad. No sign-up or uploads."></p></div>
 <div class=layout><form id=f novalidate autocomplete=off><div class=line><h2 data-t="بيانات الاشتراك|Your coverage"></h2><button type=button id=demo data-t="جرّب مثالاً|Try an example"></button></div><div id=fields></div><p role=alert id=validation></p>
-<small data-t="استخدم أرصدة وأجور تاريخ التقييم. تغيير التاريخ وحده لا يضيف اشتراكات. أدخل الأجور بالدينار المسجلة ضمن السقف المطبق عليك.|Use balances and insured wages in JOD at the assessment date. Changing the date adds no contributions."></small>
+<p id="forecast" role="status" style="font-weight:bold;color:var(--gold)"></p><small data-t="أدخل رصيد الكشف فقط. عند استمرار الاشتراك نضيف شهراً لكل شهر بعد الكشف وحتى نهاية الشهر السابق للتقاعد، ونفترض ثبات آخر أجر. لا نضيف أشهر المهنة الخطرة تلقائياً.|Enter statement balances only. Continuous coverage adds one contribution per month after the statement through the month before retirement, at the last insured wage. Hazardous months are not added automatically."></small>
 <div class="line actions"><button class=go data-t="احسب التقدير|Calculate estimate"></button><button type=button id=clear data-t="مسح الحقول|Clear form"></button></div></form>
 <article tabindex=-1 id=card><p class="warning" data-t="للأردن فقط • النتائج تقديرية. يُرجع إلى المؤسسة العامة للضمان الاجتماعي لتأكيد الاستحقاق والمبلغ.|Jordan only • Estimates are indicative. Confirm eligibility and payment with the Social Security Corporation."></p><div id=out aria-live=polite></div><a class="noteLink" style="display:block;margin-top:14px" href="note.html" data-t="ملاحظة حول أخطاء أمثلة النشرة ↗|Note on arithmetic errors in the brochure ↗"></a><button hidden id=print data-t="طباعة أو حفظ PDF|Print or save PDF"></button>
 <svg viewBox="0 0 460 140" preserveAspectRatio="none" aria-hidden=true><circle cx="115" cy="79" r="50" fill="#f4c67a"/><path fill="#508475" d="M0 67L52 83 91 64 160 99 212 57 273 81 363 53 460 75V140H0"/><path fill="#22594f" d="M0 91L75 101 141 84 204 103 242 90 341 106 460 71V140H0"/><g fill="#103f39" stroke="#e6c285" stroke-width="1.4"><path d="M259 50L322 18 385 50Z M256 53H388V60H256Z M250 109H394V115H250Z M245 116H400V122H245Z"/><path id=c d="M263 61h10v47h-10z"/><use href="#c" x="19"/><use href="#c" x="38"/><use href="#c" x="70"/><use href="#c" x="89"/><use href="#c" x="108"/></g><path fill="#082e2c" d="M0 104Q60 87 176 112T460 108V140H0"/></svg></article></div>
@@ -115,12 +115,15 @@ const fields=[
 ['sex','الجنس|Sex',[['M','ذكر|Male'],['F','أنثى|Female']]],
 ['birth','تاريخ الميلاد|Birth date','date'],
 ['first','تاريخ أول شمول|First coverage','date'],
-['asOf','تاريخ التقييم|Assessment date','date'],
-['actual','الاشتراكات الفعلية|Actual months','numeric'],
-['total','إجمالي الاشتراكات|Total months','numeric'],
-['prior','الفعلية قبل 1 آذار 2014|Actual before 1 Mar 2014','numeric'],
+['cutoff','آخر شهر يشمله كشف الضمان|Last month covered by statement','month'],
+['asOf','تاريخ التقاعد المتوقع|Expected retirement date','date'],
+['continue','الاشتراك حتى التقاعد|Coverage until retirement',[['yes','استمرار شهري حتى التقاعد|Continue monthly until retirement'],['no','توقف بعد آخر شهر في الكشف|Stop after statement month']],1],
+['actual','الاشتراكات الفعلية (بالأشهر)|Actual contributions (months)','numeric'],
+['total','إجمالي الاشتراكات (بالأشهر)|Total contributions (months)','numeric'],
+['unknown','ما بعرف عدد الأشهر قبل آذار 2014|I don’t know my pre-March 2014 count','check',1],
+['prior','أشهر الاشتراك حتى نهاية شباط 2014|Months through February 2014','numeric',1],
 ['dependents','المعالون المستحقون|Eligible dependants',[0,1,2,3].map(n=>[n,String(n)])],
-['ended','هل انتهت الخدمة قبل شهر الطلب؟|Did service end before the application month?',[['no','لا أو لست متأكداً|No or unsure'],['yes','نعم|Yes']],1],
+['ended','هل ستنتهي خدمتك قبل شهر طلب التقاعد؟|Will service have ended before the application month?',[['no','لا أو لست متأكداً|No or unsure'],['yes','نعم|Yes']],1],
 ['hm','أشهر المهنة الخطرة خلال آخر عشر سنوات قبل الطلب|Hazardous months in the ten years before application','numeric',1],
 ['verified','تحقّقت من اعتماد المهنة والمدة لدى الضمان|Occupation and period confirmed by SSC','check',1],
 ['mode','طريقة إدخال الأجر|Wage method',[['fixed','تقدير بأجر ثابت|Constant wage assumption'],['series','أجور من الكشف|Statement history']]],
@@ -129,12 +132,50 @@ const fields=[
 ];
 const tr=s=>'<span data-t="'+s+'"></span>';
 $('fields').innerHTML=fields.map(([id,name,k,full])=>{
- const input=Array.isArray(k)?'<select id='+id+'>'+k.map(([key,title])=>'<option value="'+key+'" data-t="'+title+'"></option>').join('')+'</select>':k==='text'?'<textarea id=history required dir=ltr></textarea>':'<input id='+id+' '+(k==='check'?'type=checkbox':'required '+(k==='date'?'type=date':'inputmode='+k+' dir=ltr'))+'>';
+ const input=Array.isArray(k)?'<select id='+id+'>'+k.map(([key,title])=>'<option value="'+key+'" data-t="'+title+'"></option>').join('')+'</select>':k==='text'?'<textarea id=history required dir=ltr></textarea>':'<input id='+id+' '+(k==='check'?'type=checkbox':'required '+(k==='date'||k==='month'?'type='+k+' placeholder=YYYY-MM':'inputmode='+k+' dir=ltr'))+'>';
  return '<label id=l'+id+(full?' class=full':'')+'>'+(k==='check'?input+tr(name):tr(name)+input)+(id==='history'?'<small id=count></small>':'')+'</label>'
 }).join('');
+const hints={
+ category:'اختر مدني إلا إذا كانت مهنتك معتمدة كخطرة أو لديك حالة خاصة.|Choose civilian unless your occupation is officially hazardous or your case is special.',
+ sex:'كما هو مسجّل لدى الضمان.|Use your SSC record.',
+ birth:'يوم وشهر وسنة ميلادك.|Your full date of birth.',
+ first:'تاريخ أول اشتراك بالضمان حتى لو غيّرت عملك.|Your first SSC contribution, even if you changed jobs.',
+ cutoff:'آخر شهر محسوب في رصيدك، وليس تاريخ طباعة الكشف.|Last month included in the balance, not the print date.',
+ asOf:'اليوم الذي تتوقع بدء تقاعدك فيه.|When you expect your pension to start.',
+ continue:'نضيف شهراً لكل شهر كامل بعد آخر شهر بالكشف وحتى الشهر السابق للتقاعد.|Adds each month after the statement through the month before retirement.',
+ actual:'عدد الأشهر المسجّلة كاشتراكات فعلية في كشفك حتى الآن.|Months recorded as actual contributions in your statement.',
+ total:'الفعلية مع أي مدد إضافية معتمدة. عدّل الرقم فقط إذا اختلف عن كشفك.|Actual months plus credited periods. Edit only if your statement differs.',
+ unknown:'نفحص إن كان العدد يؤثر على النتيجة قبل طلبه منك.|We check whether the exact count affects your result.',
+ prior:'احسب الأشهر الفعلية من أول اشتراك حتى 28/02/2014 واستبعد أشهر الانقطاع. نستخدمها لفحص الأحكام الانتقالية.|Count actual months from first coverage through 28 Feb 2014, excluding gaps. This checks transitional rules.',
+ dependents:'عدد من تنطبق عليهم شروط الإعالة، بحد أقصى ثلاثة.|Eligible dependants only, up to three.',
+ ended:'للتقاعد المبكر، حدّد إذا كانت الخدمة ستنتهي قبل شهر تقديم الطلب.|For early retirement, confirm whether service ends before the application month.',
+ hm:'منها فقط الأشهر التي اعتُمدت كمهنة خطرة في هذه الفترة.|Count only approved hazardous work during that period.',
+ verified:'راجع تصنيف المهنة في سجل الضمان.|Check the classification with SSC.',
+ mode:'اختر أجراً ثابتاً للتقدير السريع أو أدخل أجور الكشف.|Choose a fixed wage for a quick estimate or enter your wage history.',
+ salary:'الأجر الشهري الخاضع للضمان بالدينار الأردني، قبل الاقتطاعات.|Monthly insured pay in JOD before deductions.',
+ history:'تجاوز أشهر الانقطاع. نستخدم آخر أجر للأشهر المستقبلية.|Skip gaps. The last wage is carried forward for future months.'};
+for(const [id,hint] of Object.entries(hints)){
+ $('l'+id).insertAdjacentHTML('beforeend','<small class="hint" id="help'+id+'">'+tr(hint)+'</small>');
+ $(id).setAttribute('aria-describedby','help'+id)
+}
+$('lprior').insertAdjacentHTML('beforeend','<small class="hint" id="maximum"></small>');
+function bounds(){
+ const max=Math.min(number('actual'),monthIndex('2014-03')-monthIndex(v('first')));
+ const min=Math.max(0,number('actual')-(monthIndex(v('cutoff'))-monthIndex('2014-02')));
+ return {max,min,limit:v('sex')==='F'?180:216}
+}
+function priorValue(){
+ if(v('first')>='2014-03-01')return 0;
+ if(!$('unknown').checked)return number('prior');
+ const {max,min,limit}=bounds();
+ return min<=max&&(max<limit||min>=limit)?min:NaN
+}
+let customTotal=false;
+$('actual').oninput=()=>{if(!customTotal)$('total').value=v('actual')};
+$('total').oninput=()=>{customTotal=v('total')!==v('actual')&&v('total')!==''};
 $('asOf').min='2019-10-01';
 const questions=[
-['كيف أقرأ النتيجة؟|How do I read the estimate?','نفحص شروط العمر والمدة في تاريخ التقييم. المبلغ جزئي قبل الزيادات الثابتة والحد الأدنى والاقتطاعات. الأخضر يعني اكتمال شرط العمر والعدد فقط. المطابقة المالية الرسمية معلّقة.|Age and contribution checks apply on the assessment date. The subtotal excludes fixed increases, minimum pension adjustments and deductions. Green indicates age and count requirements only. Official reconciliation is pending.'],
+['كيف أقرأ النتيجة؟|How do I read the estimate?','نفحص شروط العمر والمدة في تاريخ التقاعد المتوقع. المبلغ جزئي قبل الزيادات الثابتة والحد الأدنى والاقتطاعات. الأخضر يعني اكتمال شرط العمر والعدد فقط. المطابقة المالية الرسمية معلّقة.|Age and contribution checks apply on the expected retirement date. The subtotal excludes fixed increases, minimum pension adjustments and deductions. Green indicates age and count requirements only. Official reconciliation is pending.'],
 ['المهن الخطرة ومشروع 2026|Hazardous occupations and the 2026 bill','يطبّق الفحص سن 45 و216 شهراً للذكر أو 180 للأنثى، منها 60 في المهنة خلال عشر سنوات قبل الطلب. ذكرت الأسباب الموجبة الحكومية في شباط 120 من آخر 132. توصية اللجنة في تقرير إقرار النواب تتدرج بالسن حتى 50 وبالإجمالي حتى 300 للذكر و240 للأنثى. من ضمن الإجمالي يُشترط 60 في المهنة من آخر 120. ثبات طريقة احتساب الراتب لا يحسم شروط الاستحقاق. جميع المقترحات مستبعدة.|The current check uses age 45, 216 months for men or 180 for women and 60 hazardous months in the preceding ten years. The February government proposal used 120 of 132. The committee text in the December House report phases in age 50 and totals of 300 for men and 240 for women. Within those totals, 60 of the last 120 contributions must be hazardous. Calculation and eligibility are separate. All draft rules are excluded.'],
 ['حول تقاعدي ومصادر الحساب|About and sources','أداة مستقلة لمشتركي الضمان الأردني. تعتمد المادتين 62 و64 والجدول 5 ونظام المنافع المادة 35. تاريخ مراجعة القواعد 28 كانون الأول 2026. راجع المؤسسة قبل اتخاذ أي قرار.|Independent Jordanian pension tool based on articles 62 and 64, table 5 and Benefits Regulation article 35. Reviewed 28 December 2026. Consult SSC before making decisions.'],
 ['ما الفرق بين الأجر الحالي ومتوسط الأجر؟|How do wages affect the estimate?','خيار الأجر الثابت يفترض أن أجرك لم يتغير. للمبكر أدخل آخر 60 أجراً. للشيخوخة أدخل 48 أجراً حتى نستخدم أولها لضبط حدود متوسط آخر 36 اشتراكاً. أدخل الأجور حسب ترتيب الاشتراك وتجاوز شهور الانقطاع.|Constant wage assumes no change in pay. Enter the last 60 insured wages for early retirement. For old-age retirement enter 48 wages so the first can be used to bound the average of the last 36. Skip gaps without contributions.'],
@@ -144,10 +185,22 @@ $('faq').innerHTML=questions.map(([q,a],i)=>'<details><summary>'+tr(q)+'</summar
 const norm=s=>s.trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/٫/g,'.');
 const number=i=>/^\d+$/.test(norm(v(i)))?Number(norm(v(i))):NaN;
 const fils=s=>/^\d+(\.\d{1,3})?$/.test(s)?Math.round(+s*1000):NaN;
+const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7));
+const amman=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Amman'}).format(new Date()).slice(0,7);
+$('cutoff').max=amman;
+function extra(){
+ const delta=monthIndex(v('asOf'))-monthIndex(v('cutoff'));
+ return v('continue')==='yes'?Math.max(0,delta-1):0;
+}
 function sync(){
+ $('forecast').textContent=v('asOf')&&v('cutoff')&&v('asOf').slice(0,7)>=v('cutoff')?t('الاشتراكات الإضافية المتوقعة • |Projected additional months • ')+extra():'';
+
  const haz=v('category')==='hazardous',list=v('mode')==='series',old=v('birth')&&v('asOf')>=String(+v('birth').slice(0,4)+(v('sex')==='F'?55:60))+v('birth').slice(4);
  const hide=(id,h)=>{$('l'+id).hidden=$(id).disabled=!!h};
- hide('prior',!v('first')||v('first')>='2014-03-01');hide('ended',old);hide('hm',!haz);hide('verified',!haz);hide('salary',list);hide('history',!list);
+ const past=v('first')&&v('first')<'2014-03-01';
+ hide('unknown',!past);hide('prior',!past||$('unknown').checked);
+ $('maximum').textContent=past?t('إذا لم تنقطع عن الاشتراك، فالعدد |If continuously covered, the count is ')+(monthIndex('2014-03')-monthIndex(v('first')))+t(' شهراً.| months.'):'';
+ hide('ended',old);hide('hm',!haz);hide('verified',!haz);hide('salary',list);hide('history',!list);
  $('count').textContent=t('المطلوب من الكشف |Required entries ')+(old?48:60);
  return old?48:60;
 }
@@ -155,14 +208,17 @@ function parse(){
  const size=sync(),p={};
  for(const id of ['category','sex','birth','first','asOf'])p[id]=v(id);
  for(const id of ['actual','total','dependents'])p[id]=number(id);
- p.prior=$('prior').disabled?0:number('prior');p.hazardMonths=number('hm');p.occupationVerified=$('verified').checked;p.ended=v('ended')==='yes';
- p.wages=v('mode')==='series'?norm(v('history')).split(/\s+/).map(fils):Array(size).fill(fils(norm(v('salary'))));return p
+ p.prior=priorValue();p.hazardMonths=number('hm');p.occupationVerified=$('verified').checked;p.ended=v('ended')==='yes';
+ p.wages=v('mode')==='series'?norm(v('history')).split(/\s+/).map(fils):Array(size).fill(fils(norm(v('salary'))));
+ p.added=extra();p.actual+=p.added;p.total+=p.added;
+ if(p.added&&v('mode')==='series'&&p.wages.length===size)p.wages=p.wages.concat(Array(Math.min(size,p.added)).fill(p.wages.at(-1))).slice(-size);
+ return p
 }
 const money=x=>(x/1000).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3}),row=(l,x)=>'<div class=line><span>'+t(l)+'</span><b dir=ltr>'+x+'</b></div>';
 const errors={"\u0631\u0627\u062c\u0639 \u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e \u0648\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u0647\u0631 \u0648\u0627\u0644\u0645\u0639\u0627\u0644\u064a\u0646.": "Check dates, contribution counts and dependants.", "\u064a\u0644\u0632\u0645 \u0641\u062d\u0635 \u062a\u0627\u0631\u064a\u062e\u064a \u0623\u0648 \u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0641\u0626\u0629 \u0627\u0644\u062e\u0627\u0635\u0629 \u0644\u062f\u0649 \u0627\u0644\u0645\u0624\u0633\u0633\u0629.": "This case requires historical or specialist review by SSC.", "\u062a\u062d\u0642\u0642 \u0645\u0646 \u0631\u0635\u064a\u062f \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643\u0627\u062a \u0627\u0644\u0641\u0639\u0644\u064a\u0629 \u0642\u0628\u0644 1 \u0622\u0630\u0627\u0631 2014.": "Check actual contributions before March 2014.", "\u062a\u062d\u062a\u0627\u062c \u0627\u0644\u062d\u0627\u0644\u0629 \u0644\u0641\u062d\u0635 \u0627\u0644\u062a\u0645\u062f\u064a\u062f \u0623\u0648 \u0627\u0644\u062d\u0642\u0648\u0642 \u0627\u0644\u0642\u062f\u064a\u0645\u0629.": "Extended service or legacy rights require review.", "\u062d\u0633\u0627\u0628 \u062e\u0627\u0635 \u0648\u0641\u0642 \u0627\u0644\u0645\u0627\u062f\u0629 64/\u0632. \u0644\u0627 \u062a\u0637\u0628\u0642 \u0645\u0639\u0627\u062f\u0644\u0629 \u0627\u0644\u0645\u0628\u0643\u0631 \u0627\u0644\u0639\u0627\u0645\u0629.": "Special formula under article 64/z. Consult SSC.", "\u064a\u0644\u0632\u0645 \u0625\u062b\u0628\u0627\u062a \u0627\u0644\u0645\u0647\u0646\u0629 \u0648\u0627\u0644\u0645\u062f\u0629 \u0641\u064a \u0627\u0644\u0633\u0646\u0648\u0627\u062a \u0627\u0644\u0639\u0634\u0631 \u0642\u0628\u0644 \u0627\u0644\u0637\u0644\u0628\u060c \u0623\u0648 \u0645\u0631\u0627\u062c\u0639\u0629 \u0645\u0633\u0627\u0631 \u0627\u0644\u0634\u064a\u062e\u0648\u062e\u0629.": "Confirm hazardous occupation and months, or check the old-age route.", "\u062a\u062d\u0642\u0642\u062a \u0634\u0631\u0648\u0637 \u0627\u0644\u0645\u062f\u0629 \u0648\u0627\u0644\u0639\u0645\u0631 \u0644\u0645\u0633\u0627\u0631\u060c \u0644\u0643\u0646 \u062d\u0633\u0627\u0628 \u0645\u0628\u0644\u063a \u0627\u0644\u0645\u062f\u062f \u063a\u064a\u0631 \u0627\u0644\u0641\u0639\u0644\u064a\u0629 \u064a\u062d\u062a\u0627\u062c \u0645\u0631\u0627\u062c\u0639\u0629.": "Non-actual periods need separate calculation.", "\u062a\u062d\u0642\u0642 \u0645\u0646 \u062e\u0635\u0645 \u064a\u0648\u0645 \u0628\u0644\u0648\u063a \u0627\u0644\u062d\u062f \u0627\u0644\u0623\u062f\u0646\u0649 \u0644\u0644\u0645\u0634\u0645\u0648\u0644 \u0627\u0644\u062c\u062f\u064a\u062f.": "Verify age reduction on the exact birthday with SSC."};
 function render(){
  $('print').hidden=true;
- if(!show){$('out').innerHTML='<span class=badge>'+t('تقدير شخصي • شهري|Monthly estimate')+'</span><h2>'+t('نتيجتك بتظهر هون|Your result will appear here')+'</h2><p>'+t('جهّز تاريخ أول شمول وعدد الاشتراكات والأجر المسجّل. أو جرّب المثال لتشوف تفاصيل الحساب.|Have your first coverage date, contribution counts and insured wage ready, or try the example.')+'</p><br>'+row('العمر عند التقييم|Age at assessment','—')+row('شروط المدة|Contribution check','—')+row('المبلغ التقديري|Estimated subtotal','—');return}
+ if(!show){$('out').innerHTML='<span class=badge>'+t('تقدير شخصي • شهري|Monthly estimate')+'</span><h2>'+t('نتيجتك بتظهر هون|Your result will appear here')+'</h2><p>'+t('جهّز تاريخ أول شمول وعدد الاشتراكات والأجر المسجّل. أو جرّب المثال لتشوف تفاصيل الحساب.|Have your first coverage date, contribution counts and insured wage ready, or try the example.')+'</p><br>'+row('العمر المتوقع عند التقاعد|Expected retirement age','—')+row('شروط المدة|Contribution check','—')+row('المبلغ التقديري|Estimated subtotal','—');return}
  const p=parse(),a=calculate(p),ok=a.status==='estimate',early=a.type==='early';
  const msg={short:'شروط غير مكتملة|Requirements not met',service:'يلزم انتهاء الخدمة|Service must end',review:'مراجعة مطلوبة|Review needed',wages:'تحقّق من الأجور|Check wage entries',estimate:'تقدير جزئي • المطابقة معلّقة|Partial estimate • verification pending'};
  let s=(example?'<p>'+t('بيانات توضيحية|Sample data')+'</p>':'')+'<span class="badge '+(ok?'':'bad')+'">'+t(msg[a.status])+'</span>';
@@ -172,7 +228,7 @@ function render(){
  if(a.reason)s+='<p>'+(en?errors[a.reason]||'Please consult SSC.':a.reason)+'</p>';
  if(a.status==='wages')s+='<p>'+t('استخدم أجوراً موجبة حتى 3 منازل عشرية. العدد المطلوب |Use positive wages with up to three decimal places. Required count ')+a.required+'</p>';
  if(a.status==='service')s+='<p>'+t('أكّد انتهاء الخدمة قبل شهر الطلب لتقدير المبكر.|Confirm that service ended before the application month.')+'</p>';
- if(a.age!=null)s+=row('العمر • تاريخ التقييم|Age • assessment date',a.age+' · '+p.asOf);
+ if(a.age!=null)s+=row('أشهر إضافية متوقعة|Projected additional months','+'+p.added)+row('الإجمالي المتوقع عند التقاعد|Projected total months',p.total)+row('العمر • تاريخ التقاعد المتوقع|Age • expected retirement date',a.age+' · '+p.asOf);
  if(a.routes?.length>1)s+='<p>'+t('يكفي تحقق مسار واحد للعمر والمدة. المسارات التالية بدائل.|Only one age and contribution route needs to be met.')+'</p>';
  for(const r of a.routes||[])s+='<div class=rule><b style="color:'+(r.ok?'#95efc6':'#ffdb9b')+'">'+t(r.ok?'✓ اكتمل العمر والعدد|✓ Age and counts met':'○ شرط غير مكتمل|○ Requirement outstanding')+'</b><small>'+t('السن |Age ')+r.years+' · '+t('فعلي |Actual ')+p.actual+'/'+r.n+(r.minTotal?' · '+t('إجمالي |Total ')+p.total+'/'+r.minTotal:'')+(r.missingHazard!=null?' · '+t('خطر |Hazardous ')+p.hazardMonths+'/60':'')+'<br>'+t('القانون |Law ')+'<bdi>'+r.source.law+'</bdi>'+(r.source.regulation?' · '+t('النظام |Regulation ')+'<bdi>'+r.source.regulation+'</bdi>':'')+'</small></div>';
  if(a.projection)s+='<p>'+t('توقع مشروط بثبات القواعد.|Projection assumes unchanged rules.')+'</p>';
@@ -192,9 +248,16 @@ $('f').oninput=()=>{$('validation').textContent='';show=false;sync();render()};
 $('f').onsubmit=e=>{e.preventDefault();sync();
  const invalid=Array.from($('f').elements).find(x=>x.willValidate&&!x.validity.valid);
  if(invalid){$('validation').textContent=t('راجع الحقل التالي أو أكمله • |Complete or correct this field • ')+invalid.parentElement.querySelector('span').textContent;invalid.focus();return}
+ const c=v('cutoff'),idx=monthIndex(c),prior=priorValue();
+ if(!/^\d{4}-(0[1-9]|1[012])$/.test(c)||c>amman||c<v('first').slice(0,7)||c>v('asOf').slice(0,7)||c<'2014-02'){
+ $('validation').textContent=t('اختر شهر كشف من شباط 2014 فصاعداً بين أول شمول والتقاعد، ولا يتجاوز الشهر الحالي.|Choose a statement month from February 2014 onwards, between first coverage and retirement, no later than this month.');return}
+ if(!Number.isFinite(prior)){
+ $('validation').textContent=t('قد يتغير الحكم حسب رصيد 2014. راجع كشفك وأدخل العدد الفعلي حتى نهاية شباط 2014.|The 2014 balance could change the applicable rules. Check your statement and enter the actual count through February 2014.');return}
+ if(number('actual')>idx-monthIndex(v('first'))+1||prior>number('actual')||number('actual')-prior>idx-monthIndex('2014-02')){
+ $('validation').textContent=t('عدد الاشتراكات الفعلية لا يتوافق مع فترة الكشف.|Actual contributions are inconsistent with the statement period.');return}
  show=true;render();if(innerWidth<781)$('card').focus()};
-$('clear').onclick=()=>{$('f').reset();example=false;$('validation').textContent='';show=false;sync();render()};
-$('demo').onclick=()=>{$('clear').click();Object.entries({birth:'1976-12-28',first:'2005-01-01',asOf:'2026-12-28',actual:252,total:252,prior:110,ended:'yes',salary:1000}).forEach(([i,x])=>$(i).value=x);example=true;sync();$('f').requestSubmit()};
+$('clear').onclick=()=>{$('f').reset();customTotal=false;example=false;$('validation').textContent='';show=false;sync();render()};
+$('demo').onclick=()=>{$('clear').click();Object.entries({birth:'1976-12-28',first:'2004-12-01',cutoff:'2026-11',asOf:'2026-12-28',actual:252,total:252,prior:111,ended:'yes',salary:1000}).forEach(([i,x])=>$(i).value=x);example=true;sync();$('f').requestSubmit()};
 $('print').onclick=()=>window.print();translate();
 
 </script></html>
