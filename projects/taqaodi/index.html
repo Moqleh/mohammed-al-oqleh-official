@@ -115,7 +115,7 @@ const fields=[
 ['sex','الجنس|Sex',[['M','ذكر|Male'],['F','أنثى|Female']]],
 ['birth','تاريخ الميلاد|Birth date','date'],
 ['first','تاريخ أول شمول|First coverage','date'],
-['cutoff','آخر شهر يشمله كشف الضمان|Last month covered by statement','month'],
+['cutoff','آخر شهر اشتراك مسجّل بالضمان|Last recorded contribution month','month'],
 ['asOf','تاريخ التقاعد المتوقع|Expected retirement date','date'],
 ['continue','الاشتراك حتى التقاعد|Coverage until retirement',[['yes','استمرار شهري حتى التقاعد|Continue monthly until retirement'],['no','توقف بعد آخر شهر في الكشف|Stop after statement month']],1],
 ['actual','الاشتراكات الفعلية (بالأشهر)|Actual contributions (months)','numeric'],
@@ -140,7 +140,7 @@ const hints={
  sex:'كما هو مسجّل لدى الضمان.|Use your SSC record.',
  birth:'يوم وشهر وسنة ميلادك.|Your full date of birth.',
  first:'تاريخ أول اشتراك بالضمان حتى لو غيّرت عملك.|Your first SSC contribution, even if you changed jobs.',
- cutoff:'آخر شهر محسوب في رصيدك، وليس تاريخ طباعة الكشف.|Last month included in the balance, not the print date.',
+ cutoff:'اختر آخر شهر ظهر فيه اشتراكك بكشف الضمان. إذا اشتراك الشهر الحالي لسه ما ظهر، اختَر آخر شهر مسجّل.|Select the latest contribution month shown on your SSC statement. If this month is still missing, choose the last recorded month.',
  asOf:'اليوم الذي تتوقع بدء تقاعدك فيه.|When you expect your pension to start.',
  continue:'نضيف شهراً لكل شهر كامل بعد آخر شهر بالكشف وحتى الشهر السابق للتقاعد.|Adds each month after the statement through the month before retirement.',
  actual:'عدد الأشهر المسجّلة كاشتراكات فعلية في كشفك حتى الآن.|Months recorded as actual contributions in your statement.',
@@ -188,6 +188,8 @@ const fils=s=>/^\d+(\.\d{1,3})?$/.test(s)?Math.round(+s*1000):NaN;
 const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7));
 const amman=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Amman'}).format(new Date()).slice(0,7);
 $('cutoff').max=amman;
+$('cutoff').defaultValue=amman;
+$('cutoff').value=amman;
 function extra(){
  const delta=monthIndex(v('asOf'))-monthIndex(v('cutoff'));
  return v('continue')==='yes'?Math.max(0,delta-1):0;
