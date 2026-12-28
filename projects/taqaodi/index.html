@@ -17,7 +17,7 @@ main{max-width:740px}.intro{padding:16px 0}.intro p{display:none}h1{font-size:cl
 #noticeBoard{display:none}#faq details{padding:14px}#card .warning{font-size:13px}
 @media(max-width:520px){#f{padding:16px}#progress span{font-size:12px}.step{font-size:16px}#demo{padding:6px;font-size:13px}}
 @media print{#card #out>details{display:block}}
-</style>
+</style><body class="dark"><script>try{if(localStorage.getItem('taqaodi.theme')==='light')document.body.classList.remove('dark')}catch{}</script>
 <main><header><div class=brand><svg class=seal viewBox="0 0 30 30" fill="none" stroke="#f7d08a" stroke-width="2"><path d="M4 22h22M7 18a8 8 0 0 1 16 0M15 3v4M3 9l3 3M27 9l-3 3M9 26h12"/></svg><span data-t="تقاعدي|Taqaodi"></span></div><nav><button id=theme></button><button id=lang>EN</button></nav></header>
 <div class=intro><span data-t="الضمان الاجتماعي • الأردن فقط　／　تجريبي|Social Security • Jordan only　／　Beta"></span><h1 data-t="كم رح يكون راتبك التقاعدي؟|Estimate your monthly pension"></h1><p data-t="لمشتركي الضمان الاجتماعي الأردني داخل المملكة وخارجها. بدون تسجيل أو رفع ملفات.|For members of Jordan’s Social Security system, in Jordan and abroad. No sign-up or uploads."></p></div>
 <div class=layout><form id=f novalidate autocomplete=off><nav id="progress"><span data-t="1 · بياناتك|1 · About you"></span><span data-t="2 · الاشتراكات|2 · Coverage"></span><span data-t="3 · الراتب|3 · Wage"></span></nav><div class=line><h2 class=step><b>1</b><span data-t="نوع التقاعد وبياناتك|Retirement type and personal details"></span></h2><button type=button id=demo data-t="جرّب مثالاً|Try an example"></button></div><fieldset><legend data-t="نوع التقاعد|Retirement type"></legend><div class="tabs"><label><input type=radio name=plan id=early checked><span data-t="تقاعد مبكر|Early retirement"></span></label><label><input type=radio name=plan id=old><span data-t="تقاعد وجوبي (الشيخوخة)|Mandatory (old-age)"></span></label></div><small data-t="اختر النوع لحساب أقرب موعد متوقع وفق العمر ومدة الاشتراك.|Select a type to estimate the earliest date based on age and contributions."></small></fieldset><div id=fields></div>
@@ -359,7 +359,7 @@ function translate(){
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));
  $('lang').textContent=en?'عربي':'EN';$('theme').textContent=t(document.body.classList.contains('dark')?'☀ فاتح|☀ Light':'☾ داكن|☾ Dark');sync();render();
 }
-$('lang').onclick=()=>{en=!en;try{window.history.replaceState(null,'','?lang='+(en?'en':'ar'))}catch{}translate()};$('theme').onclick=()=>{document.body.classList.toggle('dark');translate()};
+$('lang').onclick=()=>{en=!en;try{window.history.replaceState(null,'','?lang='+(en?'en':'ar'))}catch{}translate()};$('theme').onclick=()=>{const dark=document.body.classList.toggle('dark');try{localStorage.setItem('taqaodi.theme',dark?'dark':'light')}catch{}translate()};
 function resetError(){
  $('validation').textContent='';
  $('f').querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
