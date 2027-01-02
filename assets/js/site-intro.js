@@ -1,10 +1,9 @@
 (() => {
   'use strict';
   if (document.body?.dataset.pageKind !== 'home') return;
-  if (location.hash && location.hash !== '#home') return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-  const key = 'mo-home-intro:20261223-v3';
-  try { if (sessionStorage.getItem(key)) return; } catch (_) {}
+  const trigger = document.getElementById('playIntro');
+  if (!trigger) return;
+  trigger.addEventListener('click', () => {
   if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
 
   const ar = document.documentElement.lang === 'ar';
@@ -37,6 +36,7 @@
     video.load();
     document.documentElement.classList.remove('site-intro-open');
     dialog.remove();
+    trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});
     window.removeEventListener('pagehide', dismiss);
   }
   function syncSound() {
@@ -76,23 +76,17 @@
   });
 
   function open() {
-    if (location.hash && location.hash !== '#home') return;
+
     document.body.append(dialog);
     try { dialog.showModal(); } catch (_) { dialog.remove(); return; }
     document.documentElement.classList.add('site-intro-open');
-    try { sessionStorage.setItem(key, '1'); } catch (_) {}
+    trigger.setAttribute('aria-expanded', 'true');
     window.addEventListener('pagehide', dismiss);
     video.defaultMuted = false;
     video.muted = false;
     video.src = 'assets/video/site-intro.mp4';
     start();
   }
-  if (document.visibilityState === 'hidden') {
-    const onVisible = () => {
-      if (document.visibilityState !== 'visible') return;
-      document.removeEventListener('visibilitychange', onVisible);
-      open();
-    };
-    document.addEventListener('visibilitychange', onVisible);
-  } else open();
+    open();
+  });
 })();

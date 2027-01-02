@@ -207,10 +207,10 @@ body.playing #view{user-select:none;-webkit-user-select:none}
 .equipment-options .garage-option{white-space:normal;min-height:100px}
 @media(max-width:365px){#hud .hud-actions #auto-drive{min-width:73px;max-width:89px;font-size:9px}#hud .hudtop>div:not(.hud-actions){padding:7px}}
 @media(max-height:480px) and (orientation:landscape){#detail-toggle{min-height:25px}.how-link{min-height:19px;font-size:10px;padding:1px 0}}
-</style></head>
+</style><meta property="og:title" content="Jordan Adventure Drive | مغامرة الأردن"><meta property="og:image" content="https://moqleh.github.io/mohammed-al-oqleh-official/projects/jordan-adventure-drive/cover-v310.webp"><meta property="og:url" content="https://moqleh.github.io/mohammed-al-oqleh-official/projects/jordan-adventure-drive/play.html?v=357"><meta name="twitter:card" content="summary_large_image"></head>
 <body><main id="app">
 <noscript><p style="position:relative;z-index:10;padding:20px">Please enable JavaScript to play. فعّل JavaScript لتشغيل اللعبة.</p></noscript><canvas id="view" aria-label="Off-road driving course"></canvas><div id="weather" aria-hidden="true"></div><div id="shade"></div>
-<header id="header"><a class="brand" href="https://moqleh.github.io/mohammed-al-oqleh-official/"><span class="mark">MO</span><span><b>JORDAN ADVENTURE</b><small>DRIVE</small></span></a><div class="header-actions"><button id="lang" class="quiet" aria-label="Language">عربي</button><button id="sound-toggle" class="quiet sound-control" aria-label="Sound">Sound On</button><button id="settings" class="quiet" data-en="Settings" data-ar="الإعدادات">Settings</button></div></header>
+<header id="header"><a class="brand" href="https://moqleh.github.io/mohammed-al-oqleh-official/"><span class="mark">MO</span><span><b>JORDAN ADVENTURE</b><small>DRIVE</small></span></a><div class="header-actions"><button id="lang" class="quiet" aria-label="Language">عربي</button><button id="sound-toggle" class="quiet sound-control" aria-label="Sound">Sound Off</button><button id="settings" class="quiet" data-en="Settings" data-ar="الإعدادات">Settings</button></div></header>
 <section id="menu" class="menu"><div class="location"><i></i><span id="location">WADI RUM · JORDAN</span></div><h1>Jordan<br><em>Adventure Drive</em></h1><p class="tagline" data-en="Explore Jordan. Master the terrain." data-ar="استكشف الأردن وأتقن القيادة.">Explore Jordan. Master the terrain.</p>
 <div class="continue-card"><div><span id="continue-label">NEXT STAGE</span><b id="continue-name">01 · Desert Arrival</b><small id="continue-info">Explorer · Wadi Rum</small></div><span class="stage-number" id="stage-number">01</span></div>
 <div class="picker-heading"><b data-en="Choose your vehicle" data-ar="اختر مركبتك">Choose your vehicle</b><span data-en="3 available" data-ar="٣ متاحة">3 available</span></div><div id="quick-vehicles" class="quick-vehicles" role="group" aria-label="Select vehicle"></div><button id="start" class="primary"><span data-en="Play now" data-ar="العب الآن">Play now</span><span aria-hidden="true">➜</span></button>
@@ -410,8 +410,9 @@ if(typeof module!=='undefined')module.exports=JAD;
 </script>
 <script>
 'use strict';
+const prefersSound=profile=>profile.sound===true;
 const JADSave=(()=>{
- const DB='jad-campaign-v1', KEY='jad.campaign.v1', blank=()=>({version:1,stages:{},paints:[0],tunes:[0],vehicle:0,paint:0,tune:0,setup:0,records:{},lang:'en',quality:'auto',sound:true,checkpoint:null,checkpointRev:0,rev:0});
+ const DB='jad-campaign-v1', KEY='jad.campaign.v1', blank=()=>({version:1,stages:{},paints:[0],tunes:[0],vehicle:0,paint:0,tune:0,setup:0,records:{},lang:'en',quality:'auto',sound:false,checkpoint:null,checkpointRev:0,rev:0});
  const clone=v=>JSON.parse(JSON.stringify(v));
  let db=null, backend='memory', durable=false, current=blank(), queue=Promise.resolve(), listeners=[];
  const validTime=x=>Number.isFinite(x)&&x>0&&x<=36000?x:null;
@@ -427,7 +428,7 @@ const JADSave=(()=>{
   b.tunes=[...new Set([0,...(Array.isArray(s.tunes)?s.tunes:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<=2)])];
   for(const [k,r] of Object.entries(s.records||{}).filter(([k])=>recordKey(k)).sort(([a],[b])=>b.localeCompare(a)).slice(0,120)){if(!r||!validTime(r.bestTime))continue;b.records[k]={bestTime:r.bestTime,bestClean:validTime(r.bestClean)}} 
   b.setup=setupAvailable(b,s.setup)?s.setup:0;b.paint=b.paints.includes(s.paint)?s.paint:0;b.tune=b.tunes.includes(s.tune)?s.tune:0;
-  b.lang=s.lang==='ar'?'ar':'en';b.sound=s.sound!==false;b.quality=['auto','low','high'].includes(s.quality)?s.quality:'auto';b.rev=Math.floor(bounded(s.rev,0,1e10));b.vehicle=vehicleAvailable(b,s.vehicle)?s.vehicle:0;
+  b.lang=s.lang==='ar'?'ar':'en';b.sound=prefersSound(s);b.quality=['auto','low','high'].includes(s.quality)?s.quality:'auto';b.rev=Math.floor(bounded(s.rev,0,1e10));b.vehicle=vehicleAvailable(b,s.vehicle)?s.vehicle:0;
   // Preserve a validated current run, independently of completed stage rewards.
   b.checkpointRev=Math.floor(bounded(s.checkpointRev,0,1e14));b.checkpoint=validCheckpoint(b,s.checkpoint);
   // Recover an inconsistent/corrupt purchase list without manufacturing currency.
@@ -1273,12 +1274,12 @@ function worldMenu(w=activeWorld){activeWorld=w;let st=JADSave.stats(data);modal
  $('drive-help').textContent=missed>=0?tr('Optional gold behind · continue or reverse','ذهب اختياري خلفك · تابع أو ارجع'):p.time<8?(autoDrive?tr('Touch either side to steer · Brake to slow','المس جانبي الطريق للتوجيه · الفرامل للإبطاء'):tr('Hold DRIVE · touch arrows to steer','اضغط البنزين · الأسهم للتوجيه')):'';
  $('drive-help').classList.toggle('missed',missed>=0);$('drive-help').classList.toggle('quiet-help',missed<0&&p.time>=8);
  if(hudDetails)updateGuide();
- if(mine){let off=JAD.obstacleOff(mine,p.time),safe=off>.05?'←':off<-.05?'→':p.x-level.C(p.s)<0?'←':'→';objective=tr('⚠ MINE ','⚠ لغم ')+safe+' '+Math.max(0,Math.round(mine.s-p.s))+' m'}
+ if(mine){let off=JAD.obstacleOff(mine,p.time),safe=off>.05?'←':off<-.05?'→':p.x-level.C(p.s)<0?'←':'→';objective=tr('⚠ MINE ','⚠ لغم ')+'\u2066'+safe+' '+Math.max(0,Math.round(mine.s-p.s))+'\u2069 '+tr('m','م')}
  else if(next)objective=next.type==='gap'?tr('Jump ahead','قفزة أمامك'):next.type==='platform'?tr('Moving platform','منصة متحركة'):next.type==='water'?tr('Shallow water','مياه ضحلة'):tr('Cross the bridge','اعبر الجسر');
  else if(hazard)objective=tr('Avoid obstacle!','تجنب العقبة!');
- else if(cpAhead!==undefined)objective=tr('✓ CHECKPOINT ','✓ نقطة حفظ ')+(level.cps.indexOf(cpAhead)+1)+' · '+Math.max(0,Math.round(cpAhead-p.s))+' m';
- else if(target){let d=target.off-(p.x-level.C(p.s)),arrow=d<-.45?'←':d>.45?'→':'↑';objective=(target.kind==='gold'?tr('Gold','ذهب'):tr('Gate','بوابة'))+' '+arrow+' '+Math.max(0,Math.round(target.s-p.s))+' m'}
- else objective=p.s>=level.end&&Math.abs(p.x-level.C(p.s))>level.road?tr('Steer through FINISH','وجّه السيارة عبر النهاية'):tr('FINISH ','النهاية ')+Math.max(0,Math.round(level.end-p.s))+' m';
+ else if(cpAhead!==undefined)objective=tr('✓ CHECKPOINT ','✓ نقطة حفظ ')+(level.cps.indexOf(cpAhead)+1)+' · '+Math.max(0,Math.round(cpAhead-p.s))+' '+tr('m','م');
+ else if(target){let d=target.off-(p.x-level.C(p.s)),arrow=d<-.45?'←':d>.45?'→':'↑';objective=(target.kind==='gold'?tr('Gold','ذهب'):tr('Gate','بوابة'))+' '+arrow+' '+Math.max(0,Math.round(target.s-p.s))+' '+tr('m','م')}
+ else objective=p.s>=level.end&&Math.abs(p.x-level.C(p.s))>level.road?tr('Steer through FINISH','وجّه السيارة عبر النهاية'):tr('FINISH ','النهاية ')+Math.max(0,Math.round(level.end-p.s))+' '+tr('m','م');
  if(level.has('cargo')&&p.damage>6&&!mine&&!hazard&&!next&&Math.abs(p.speed)>10&&['rough','loose'].includes(p.groundKind))objective=tr('⚠ Cargo · slow down','⚠ الحمولة · خفف السرعة')+' '+Math.max(0,100-Math.round(p.damage))+'%';
  $('objective').textContent=objective;$('objective').classList.toggle('mine-alert',!!mine);$('objective').classList.toggle('missed-alert',missed>=0&&!mine);
  const cargo=$('cargo-status');cargo.hidden=!level.has('cargo');cargo.textContent=tr('Cargo ','الحمولة ')+Math.max(0,100-Math.round(p.damage))+'%';cargo.classList.toggle('danger',p.damage>15);
